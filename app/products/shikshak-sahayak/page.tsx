@@ -4,6 +4,8 @@ import { ArrowLink, ButtonLink, Container, DetailRow, Eyebrow, Section, SectionH
 import { Horizon } from "@/components/horizon";
 import { product } from "@/lib/content";
 import { site } from "@/lib/site";
+import { PipelineInteractive } from "@/components/pipeline-interactive";
+import { CapabilitiesInteractive } from "@/components/capabilities-interactive";
 
 export const metadata: Metadata = {
   title: product.name,
@@ -91,16 +93,8 @@ export default function ShikshakSahayakPage() {
             className="reveal"
           />
 
-          <div className="stagger mt-14 grid gap-px bg-hair sm:grid-cols-2 lg:grid-cols-3">
-            {product.capabilities.map((capability) => (
-              <div key={capability.title} className="reveal bg-ink p-7 md:p-8">
-                <h3 className="text-base font-medium text-fg">{capability.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-fg-secondary">{capability.body}</p>
-                <p className="mt-4 border-t border-hair pt-4 text-sm leading-relaxed text-fg-muted">
-                  {capability.detail}
-                </p>
-              </div>
-            ))}
+          <div className="reveal">
+            <CapabilitiesInteractive />
           </div>
         </Container>
       </Section>
@@ -108,27 +102,18 @@ export default function ShikshakSahayakPage() {
       {/* ------------------------------------------------------------ pipeline */}
       <Section bordered>
         <Container>
-          <div className="grid gap-12 md:grid-cols-[0.75fr_1fr] md:gap-20">
-            <div className="reveal">
-              <Eyebrow className="mb-7">How it runs</Eyebrow>
-              <h2 className="text-display-2 text-balance">On the device, in the room.</h2>
-              <p className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-fg-secondary">
-                The interesting engineering is not the model. It is everything that has to be true for the model
-                to be useful at 9:15 in the morning on a connection that may not exist.
-              </p>
-            </div>
+          <div className="reveal mb-12 max-w-3xl">
+            <Eyebrow className="mb-7">How it runs</Eyebrow>
+            <h2 className="text-display-2 text-balance">On the device, in the room.</h2>
+            <p className="mt-6 text-[0.9375rem] leading-relaxed text-fg-secondary">
+              The interesting engineering is not the model. It is everything that has to be true for the model
+              to be useful at 9:15 in the morning on a connection that may not exist. Scrub through the 4-stage
+              pipeline below to inspect the latency, memory footprint, and architectural guarantees at each step.
+            </p>
+          </div>
 
-            <ol className="reveal">
-              {product.pipeline.map((stage, i) => (
-                <li key={stage.step} className="grid gap-3 border-t border-hair py-7 last:border-b md:grid-cols-[3rem_1fr]">
-                  <p className="text-micro text-fg-muted">{String(i + 1).padStart(2, "0")}</p>
-                  <div>
-                    <h3 className="text-base font-medium text-fg">{stage.step}</h3>
-                    <p className="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-fg-secondary">{stage.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="reveal">
+            <PipelineInteractive />
           </div>
         </Container>
       </Section>
