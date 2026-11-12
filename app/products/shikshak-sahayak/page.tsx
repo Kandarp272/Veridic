@@ -10,10 +10,10 @@ import { CapabilitiesInteractive } from "@/components/capabilities-interactive";
 export const metadata: Metadata = {
   title: product.name,
   description:
-    "Shikshak Sahayak is Veridic's classroom layer for Indian schools: face-based attendance, syllabus-aligned content generation, an engagement signal, and lecture capture — all working offline.",
+    "Shikshak Sahayak is Veridic's classroom layer for Indian schools: face-based attendance, syllabus-aligned content generation, an engagement signal, and lecture capture - all working offline.",
   alternates: { canonical: "/products/shikshak-sahayak" },
   openGraph: {
-    title: `${product.name} — ${site.name}`,
+    title: `${product.name} - ${site.name}`,
     description: product.summary,
     url: "/products/shikshak-sahayak",
   },
@@ -42,7 +42,7 @@ const softwareApplicationSchema = {
 export default function ShikshakSahayakPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-hair pt-16 pb-20 md:pt-24 md:pb-28">
+      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-18 md:pb-20">
         <Container className="relative z-10">
           <Reveal>
             <nav aria-label="Breadcrumb" className="font-mono text-eyebrow text-fg-muted uppercase">
@@ -87,7 +87,6 @@ export default function ShikshakSahayakPage() {
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="What it does"
               title="Six jobs, taken off a teacher's day."
               lede="Each of these exists because it was eating time that belonged to teaching."
             />
@@ -104,7 +103,6 @@ export default function ShikshakSahayakPage() {
         <Container>
           <div className="mb-12 max-w-3xl">
             <Reveal>
-              <Eyebrow className="mb-4">How it runs</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">On the device,</span>{" "}
                 <span className="font-serif font-normal text-fg/85">in the room.</span>
@@ -128,7 +126,6 @@ export default function ShikshakSahayakPage() {
         <Container>
           <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <Reveal>
-              <Eyebrow className="mb-4">Biometrics</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">Where we draw</span>{" "}
                 <span className="font-serif font-normal text-fg/85">the line.</span>
@@ -150,7 +147,7 @@ export default function ShikshakSahayakPage() {
               </ul>
 
               <p className="mt-8 text-small leading-relaxed text-fg-muted">
-                The binding details — retention periods, the school's obligations, and how consent is recorded —
+                The binding details (retention periods, the school's obligations, and how consent is recorded)
                 live in the product's own privacy policy and the pilot agreement.{" "}
                 <a
                   href={`${site.product.url}/privacy`}
@@ -171,7 +168,6 @@ export default function ShikshakSahayakPage() {
         <Container>
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <Reveal>
-              <Eyebrow className="mb-4">Status</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">Alpha,</span>{" "}
                 <span className="font-serif font-normal text-fg/85">with a first cohort.</span>
@@ -188,7 +184,7 @@ export default function ShikshakSahayakPage() {
                   schools report, not by a roadmap written in an office.
                 </DetailRow>
                 <DetailRow title="What we expect to change">
-                  Features will move. If you need a frozen, guaranteed-forever product today, this is not it yet —
+                  Features will move. If you need a frozen, guaranteed-forever product today, this is not it yet,
                   and we would rather say so.
                 </DetailRow>
                 <DetailRow title="Where the product lives">
@@ -200,7 +196,7 @@ export default function ShikshakSahayakPage() {
                   >
                     {site.product.url.replace(/^https?:\/\//, "")}
                   </a>{" "}
-                  — with its own demo console, FAQ and privacy policy.
+                  with its own demo console, FAQ and privacy policy.
                 </DetailRow>
 
                 <div className="mt-10 flex flex-wrap items-center gap-6">

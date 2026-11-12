@@ -2,7 +2,7 @@
  * Transactional email via Resend's REST API.
  *
  * Deliberately dependency-free: one POST, no SDK. If the key is missing the
- * request fails loudly rather than pretending a message was delivered —
+ * request fails loudly rather than pretending a message was delivered -
  * silently dropping a school's enquiry is worse than an error message.
  */
 
@@ -81,7 +81,7 @@ export function esc(value: string): string {
 
 /** Consistent, readable notification email for both forms. */
 export function renderNotification(heading: string, rows: Array<[string, string]>): { text: string; html: string } {
-  const text = [heading, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "— Sent from veridic site"].join("\n");
+  const text = [heading, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "- Sent from veridic site"].join("\n");
 
   const html = `<!doctype html>
 <html><body style="margin:0;background:#050506;padding:28px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif">

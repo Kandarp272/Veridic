@@ -18,7 +18,7 @@ const shippingTests = [
   },
   {
     title: "Does it survive the field?",
-    body: "It has to hold up on the hardware and connection a school actually has — not the one we wish it had.",
+    body: "It has to hold up on the hardware and connection a school actually has - not the one we wish it had.",
   },
   {
     title: "Would we defend it?",
@@ -30,7 +30,7 @@ export default function ProductsPage() {
   return (
     <>
       {/* ---------------------------------------------------------------- head */}
-      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-20 md:pb-20">
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">PRODUCTS</Eyebrow>
@@ -51,7 +51,6 @@ export default function ProductsPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <Reveal>
-              <Eyebrow className="mb-4">01 · SHIPPING TEST</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">Three questions</span>{" "}
                 <span className="font-serif font-normal text-fg/85">before anything ships.</span>
@@ -81,7 +80,6 @@ export default function ProductsPage() {
       <Section bordered>
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">02 · SHIPPED</Eyebrow>
             <div className="flex flex-wrap items-center gap-3">
               <StatusPill>ALPHA · 50 PILOT SCHOOLS · GUJARAT PRIORITY</StatusPill>
             </div>
@@ -89,7 +87,7 @@ export default function ProductsPage() {
               <span className="font-sans font-bold text-fg">{product.name}.</span>{" "}
               <span className="font-serif font-normal text-fg/85">A classroom operating layer for Indian schools.</span>
             </h2>
-            <p className="font-serif italic text-lg text-accent mt-2">{product.byline}</p>
+            <p className="font-serif italic text-lg text-accent mt-2 pb-0.5 leading-[1.2]">{product.byline}</p>
             <p className="mt-4 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               {product.summary}
             </p>
@@ -130,7 +128,6 @@ export default function ProductsPage() {
         <Container>
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20 items-start">
             <Reveal>
-              <Eyebrow className="mb-4">03 · IN THE LAB</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">The next one</span>{" "}
                 <span className="font-serif font-normal text-fg/85">is not public yet.</span>

@@ -305,7 +305,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     badge: "ASYNC WAL",
     badgeTone: "silver",
     summary:
-      "Attendance bitmasks and aggregate lecture signals are appended to an encrypted local Write-Ahead Log. When a network connection appears — whether minutes later, or when the teacher walks home — signed binary chunks reconcile with school systems.",
+      "Attendance bitmasks and aggregate lecture signals are appended to an encrypted local Write-Ahead Log. When a network connection appears (whether minutes later, or when the teacher walks home), signed binary chunks reconcile with school systems.",
     metrics: {
       latency: { value: "0.0", unit: "ms", desc: "Non-blocking background sync" },
       memory: { value: "12", unit: "KB", desc: "Queued WAL delta log" },

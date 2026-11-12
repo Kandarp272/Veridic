@@ -50,7 +50,7 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     badge: "CBSE & GSEB NATIVE",
     badgeTone: "silver",
     telemetry: [
-      { label: "Syllabus Range", value: "Std 6 – 12" },
+      { label: "Syllabus Range", value: "Std 6-12" },
       { label: "Pacing", value: "35 or 45-min blocks" },
       { label: "Review Gate", value: "100% Teacher Edit" },
     ],

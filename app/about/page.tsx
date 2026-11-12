@@ -41,7 +41,7 @@ export default function AboutPage() {
   return (
     <>
       {/* ---------------------------------------------------------------- head */}
-      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-20 md:pb-20">
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">ABOUT</Eyebrow>
@@ -51,7 +51,7 @@ export default function AboutPage() {
             </h1>
             <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               {site.name} is an applied AI research lab in {site.location.label}. We build for the conditions that
-              exist here — the hardware, the bandwidth, the languages — and we treat shipping as part of the method
+              exist here (the hardware, the bandwidth, the languages) and we treat shipping as part of the method
               rather than the reward for it.
             </p>
           </Reveal>
@@ -67,7 +67,7 @@ export default function AboutPage() {
                 <p className="drop-cap">
                   The lab began with a straightforward observation: a great deal of applied AI in India is built
                   somewhere else, for someone else, and then adapted on arrival. The adaptation is where the value
-                  leaks out — a model tuned on ideal footage, an interface that assumes a fast connection, a product
+                  leaks out: a model tuned on ideal footage, an interface that assumes a fast connection, a product
                   that assumes the user reads English comfortably.
                 </p>
                 <p>
@@ -108,7 +108,6 @@ export default function AboutPage() {
       <Section bordered>
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">02 · OPERATING PRINCIPLES</Eyebrow>
             <h2 className="text-display-md text-fg text-balance leading-[1.12]">
               <span className="font-sans font-bold text-fg">What we hold to.</span>{" "}
               <span className="font-serif font-normal text-fg/85">Operating discipline for real-world deployment.</span>
@@ -144,7 +143,6 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
-              <Eyebrow className="mb-4">03 · WORKING WITH US</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">The people</span>{" "}
                 <span className="font-serif font-normal text-fg/85">we want to hear from.</span>

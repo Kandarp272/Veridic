@@ -72,7 +72,7 @@ describe("POST /api/apply", () => {
     expect(body.errors.email).toBe("That email address does not look right.");
     expect(body.errors.area).toBe("Pick the closest area.");
     expect(body.errors.link).toBe("That needs to be a full URL, starting with https://");
-    expect(body.errors.message).toBe("Tell us a little more — a couple of sentences is fine.");
+    expect(body.errors.message).toBe("Tell us a little more: a couple of sentences is fine.");
   });
 
   it("returns 503 when mail credentials are not configured", async () => {

@@ -49,13 +49,13 @@ export async function POST(request: Request) {
   const rows: Array<[string, string]> = [
     ["Name", name],
     ["Email", email],
-    ["Organisation", organisation || "—"],
-    ["Reason", reason || "—"],
+    ["Organisation", organisation || "-"],
+    ["Reason", reason || "-"],
     ["Message", message],
   ];
 
   try {
-    const rendered = renderNotification(`New enquiry — ${site.name}`, rows);
+    const rendered = renderNotification(`New enquiry - ${site.name}`, rows);
     await sendMail({
       subject: `Enquiry from ${name}${organisation ? ` (${organisation})` : ""}`,
       replyTo: email,

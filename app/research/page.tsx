@@ -30,7 +30,7 @@ export default function ResearchPage() {
   return (
     <>
       {/* ---------------------------------------------------------------- head */}
-      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-20 md:pb-20">
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">RESEARCH</Eyebrow>
@@ -50,7 +50,6 @@ export default function ResearchPage() {
       <Section>
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">01 · ACTIVE THREADS</Eyebrow>
             <h2 className="text-display-md text-fg text-balance leading-[1.12]">
               <span className="font-sans font-bold text-fg">The questions</span>{" "}
               <span className="font-serif font-normal text-fg/85">that decide our roadmap.</span>
@@ -94,7 +93,6 @@ export default function ResearchPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
-              <Eyebrow className="mb-4">02 · PUBLISHING</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">We publish</span>{" "}
                 <span className="font-serif font-normal text-fg/85">when there is something to say.</span>
@@ -105,8 +103,8 @@ export default function ResearchPage() {
               <div className="space-y-6 text-body-lg leading-relaxed text-fg-secondary">
                 <p className="drop-cap">
                   There is no paper-per-quarter quota here, and no preprint written to look busy. When a thread
-                  produces a result that is genuinely useful to someone outside {site.name} — a method, a dataset, a
-                  negative result worth knowing — we will put it out in full.
+                  produces a result that is genuinely useful to someone outside {site.name} (a method, a dataset, a
+                  negative result worth knowing), we will put it out in full.
                 </p>
                 <p>
                   In the meantime the honest record of our work is the software. Lab notes will appear on this site
@@ -125,7 +123,6 @@ export default function ResearchPage() {
       <Section bordered>
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">03 · COLLABORATE</Eyebrow>
             <h2 className="text-display-md text-fg text-balance leading-[1.12]">
               <span className="font-sans font-bold text-fg">Three ways</span>{" "}
               <span className="font-serif font-normal text-fg/85">to work on this with us.</span>

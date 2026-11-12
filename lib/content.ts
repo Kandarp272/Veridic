@@ -74,7 +74,7 @@ export const product = {
   status: "Alpha",
   statusDetail: "First cohort of 50 pilot schools, priority to Gujarat.",
   summary:
-    "Shikshak Sahayak takes the administrative weight off a teacher's day — attendance, content, and a read on whether the room is following — and keeps working when the school's connection does not.",
+    "Shikshak Sahayak takes the administrative weight off a teacher's day (attendance, content, and a read on whether the room is following) and keeps working when the school's connection does not.",
   capabilities: [
     {
       title: "Face-based attendance",
@@ -122,7 +122,7 @@ export const product = {
     },
     {
       step: "Sync",
-      body: "Results reach the teacher's console when there is a connection — minutes later, or the next morning.",
+      body: "Results reach the teacher's console when there is a connection: minutes later, or the next morning.",
     },
   ],
   // Framed as a design position rather than a legal guarantee; the binding text
@@ -137,7 +137,7 @@ export const product = {
 
 export const hiring = {
   intro:
-    "We are a small team in Ahmedabad working across research and product. There are no separate research and engineering tracks here — the people who train a model are close enough to the classroom to watch it fail.",
+    "We are a small team in Ahmedabad working across research and product. There are no separate research and engineering tracks here: the people who train a model are close enough to the classroom to watch it fail.",
   lookingFor: [
     {
       title: "Applied ML",
@@ -159,7 +159,7 @@ export const hiring = {
     { step: "Offer", body: "Usually inside two weeks of the first call." },
   ],
   note:
-    "If there is no role listed that fits, that is expected — we hire ahead of the org chart. Apply to the general pool.",
+    "If there is no role listed that fits, that is expected. We hire ahead of the org chart. Apply to the general pool.",
 } as const;
 
 export type LabNote = {
@@ -171,7 +171,7 @@ export type LabNote = {
 };
 
 /**
- * Lab notes. Empty until there is something real to publish — an empty state is
+ * Lab notes. Empty until there is something real to publish - an empty state is
  * more honest than three invented posts. Add entries here and the index,
  * sitemap and metadata pick them up.
  */

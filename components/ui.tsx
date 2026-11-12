@@ -18,20 +18,19 @@ export function Section({
   className?: string;
   id?: string;
   bordered?: boolean;
-  band?: "default" | "soft" | "sunken" | "espresso";
+  band?: "default" | "soft" | "sunken";
 }) {
   const bandClass = {
     default: "",
     soft: "bg-ink-soft",
     sunken: "bg-ink-sunken",
-    espresso: "bg-espresso text-espresso-fg",
   }[band];
 
   return (
     <section
       id={id}
       className={cn(
-        "relative py-20 md:py-32",
+        "relative py-16 md:py-24",
         bordered && "border-t border-hair",
         bandClass,
         className,
@@ -75,7 +74,7 @@ type ButtonProps = {
 
 export function ButtonLink({ href, children, variant = "primary", className, external }: ButtonProps) {
   const base =
-    "group relative inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[12px] px-6 py-3 text-[15px] font-sans font-medium transition-all duration-200 ease-enter active:translate-y-px";
+    "group relative inline-flex whitespace-nowrap min-h-[46px] items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-[15px] font-sans font-medium transition-all duration-200 ease-enter active:translate-y-px";
 
   const styles = {
     primary:
@@ -187,7 +186,7 @@ export function SectionHeading({
   );
 }
 
-/** Pull quote component in Fraunces italic with terracotta left rule. */
+/** Pull quote component in literary Newsreader serif italic with terracotta left rule. */
 export function PullQuote({
   children,
   className,
@@ -197,8 +196,8 @@ export function PullQuote({
 }) {
   return (
     <blockquote className={cn("border-l-2 border-accent pl-6 py-2 my-5", className)}>
-      <p className="font-display italic text-display-md text-fg leading-snug">
-        "{children}"
+      <p className="font-display italic text-display-md text-fg leading-snug pb-1">
+        &ldquo;{children}&rdquo;
       </p>
     </blockquote>
   );

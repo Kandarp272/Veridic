@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 /**
  * The arc of light from the logo, rebuilt in CSS: a shallow curved hairline with
  * a bloom above it, fading out at both ends so it reads as an endless horizon.
- * Purely decorative — aria-hidden, and it costs no JavaScript.
+ * Purely decorative: aria-hidden, and it costs no JavaScript.
  */
 export function Horizon({
   className,
@@ -24,7 +24,7 @@ export function Horizon({
         className,
       )}
     >
-      {/* Bloom sitting above the line — ambient, and slow enough that you never
+      {/* Bloom sitting above the line: ambient, and slow enough that you never
           catch the loop. */}
       <div
         className="breathe absolute inset-x-0 bottom-0 h-full"

@@ -17,13 +17,13 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-const title = `${site.name} — ${site.tagline}`;
+const title = `${site.name} - ${site.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: `%s — ${site.name}`,
+    template: `%s - ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name} - ${site.tagline}` }],
   },
   twitter: {
     card: "summary_large_image",

@@ -13,9 +13,12 @@ const updated = "November 2026";
 
 export default function PrivacyPage() {
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="py-14 md:py-20">
       <Eyebrow>LEGAL</Eyebrow>
-      <h1 className="font-display text-display-lg mt-6 max-w-3xl text-balance text-fg">Privacy notice</h1>
+      <h1 className="text-display-lg mt-6 max-w-3xl text-balance text-fg leading-[1.1]">
+        <span className="font-sans font-bold text-fg">Privacy</span>{" "}
+        <span className="font-serif font-normal text-fg/85">notice.</span>
+      </h1>
       <p className="text-body-lg mt-6 max-w-2xl text-fg-secondary leading-relaxed">
         This site is run by {site.legalName} in {site.location.label}. It does not track you. Here is exactly what
         it does collect, and what happens to it.
@@ -55,8 +58,8 @@ export default function PrivacyPage() {
 
         <h3>Technical information</h3>
         <p>
-          Like any website, our hosting provider records standard request logs — IP address, user agent, the page
-          requested and the time of the request — to serve the site, prevent abuse and diagnose faults. These logs
+          Like any website, our hosting provider records standard request logs (IP address, user agent, the page
+          requested and the time of the request) to serve the site, prevent abuse and diagnose faults. These logs
           are not used to build profiles of visitors, and we do not combine them with form submissions.
         </p>
 
@@ -67,7 +70,7 @@ export default function PrivacyPage() {
             which does not use cookies, does not identify you, and does not build profiles.
           </li>
           <li>No cross-site identifiers or fingerprinting.</li>
-          <li>No payment details — we do not take payments through this site.</li>
+          <li>No payment details: we do not take payments through this site.</li>
         </ul>
 
         <h2>Why we process it</h2>
@@ -112,12 +115,12 @@ export default function PrivacyPage() {
 
         <h2>Children</h2>
         <p>
-          This website is aimed at adults — school administrators, researchers, journalists and candidates. We do
+          This website is aimed at adults: school administrators, researchers, journalists and candidates. We do
           not knowingly accept personal information about children through it, and we ask that you do not send any.
         </p>
         <p>
           Our product, {site.product.name}, is used by schools and does involve student data. That data is governed
-          by the product's own privacy policy and by the agreement between the school and us — not by this notice.
+          by the product's own privacy policy and by the agreement between the school and us, not by this notice.
           Schools remain responsible for the consent they collect from parents. If your question concerns a
           specific school's deployment, write to us and we will point you to the right document.
         </p>

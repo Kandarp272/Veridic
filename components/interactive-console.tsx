@@ -885,7 +885,7 @@ export function InteractiveConsole() {
         </div>
         <div className="flex items-center gap-2">
           <span>RUNS OFFLINE:</span>
-          <span className="text-emerald-400 font-semibold">YES — 100% LOCAL COMPUTE</span>
+          <span className="text-emerald-700 font-semibold">YES: 100% LOCAL COMPUTE</span>
         </div>
       </div>
     </div>

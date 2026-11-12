@@ -221,7 +221,7 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
   if (status === "sent") {
     return (
       <SentPanel title="That reached us.">
-        Thank you — a real person reads every one of these. Expect a reply within two working days. If it is
+        Thank you. A real person reads every one of these. Expect a reply within two working days. If it is
         urgent, WhatsApp is faster.
       </SentPanel>
     );
@@ -345,7 +345,7 @@ export function ApplyForm() {
     return (
       <SentPanel title="Application received.">
         We read applications ourselves, usually within a week. If there is a fit, the next step is a
-        conversation about a real problem — no take-home puzzle.
+        conversation about a real problem, with no take-home puzzle.
       </SentPanel>
     );
   }
@@ -415,7 +415,7 @@ export function ApplyForm() {
           id={`${uid}-link`}
           label="Work or CV link"
           error={errors.link}
-          hint="A URL is enough — we do not need files."
+          hint="A URL is enough. We do not need files."
         >
           <input
             id={`${uid}-link`}

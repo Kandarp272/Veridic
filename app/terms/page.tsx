@@ -12,9 +12,12 @@ const updated = "November 2026";
 
 export default function TermsPage() {
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="py-14 md:py-20">
       <Eyebrow>LEGAL</Eyebrow>
-      <h1 className="font-display text-display-lg mt-6 max-w-3xl text-balance text-fg">Terms of use</h1>
+      <h1 className="text-display-lg mt-6 max-w-3xl text-balance text-fg leading-[1.1]">
+        <span className="font-sans font-bold text-fg">Terms</span>{" "}
+        <span className="font-serif font-normal text-fg/85">of use.</span>
+      </h1>
       <p className="text-body-lg mt-6 max-w-2xl text-fg-secondary leading-relaxed">
         These terms cover this website only. Using a {site.name} product is governed by a separate agreement.
       </p>
@@ -42,7 +45,7 @@ export default function TermsPage() {
           commitments.
         </p>
         <p>
-          Nothing on this site is advice — technical, legal or otherwise — and nothing here is an offer capable of
+          Nothing on this site is advice (technical, legal or otherwise) and nothing here is an offer capable of
           acceptance. Commercial terms are agreed in writing, separately, and that agreement prevails over anything
           on this page.
         </p>

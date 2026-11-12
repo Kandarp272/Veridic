@@ -14,7 +14,7 @@ export async function SiteHeader() {
 
   return (
     <header className="header-solidify sticky top-0 z-50 border-b border-hair bg-ink/85 backdrop-blur-md">
-      {/* Runs while the header is still parsing — before the lockup appears —
+      {/* Runs while the header is still parsing - before the lockup appears -
           so the draw starts at first paint instead of after hydration. Once
           per session; if storage is unavailable nothing is hidden and the
           static mark simply renders. */}
@@ -37,7 +37,7 @@ export async function SiteHeader() {
         <Link
           href="/"
           className="inline-flex shrink-0 items-center py-2"
-          aria-label="Veridic — home"
+          aria-label="Veridic - home"
         >
           <Logo height={30} className="logo-lockup" variant="light" />
         </Link>

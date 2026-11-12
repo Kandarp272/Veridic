@@ -8,7 +8,7 @@ import { mailtoHref, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Veridic hires ahead of the org chart: applied ML, mobile and frontend, and field deployment in Ahmedabad. No take-home puzzles — a paid piece of real work instead.",
+    "Veridic hires ahead of the org chart: applied ML, mobile and frontend, and field deployment in Ahmedabad. No take-home puzzles - a paid piece of real work instead.",
   alternates: { canonical: "/careers" },
 };
 
@@ -39,7 +39,7 @@ export default function CareersPage() {
   return (
     <>
       {/* ---------------------------------------------------------------- head */}
-      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-20 md:pb-20">
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">CAREERS</Eyebrow>
@@ -58,7 +58,6 @@ export default function CareersPage() {
       <Section>
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">01 · ROLES</Eyebrow>
             <h2 className="text-display-md text-fg text-balance leading-[1.12]">
               <span className="font-sans font-bold text-fg">Three kinds of people</span>{" "}
               <span className="font-serif font-normal text-fg/85">we build with.</span>
@@ -91,7 +90,6 @@ export default function CareersPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
-              <Eyebrow className="mb-4">02 · THE PROCESS</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">Four steps,</span>{" "}
                 <span className="font-serif font-normal text-fg/85">no puzzles.</span>
@@ -141,7 +139,6 @@ export default function CareersPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 items-start">
             <Reveal>
-              <Eyebrow className="mb-4">03 · APPLY</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">No role listed?</span>{" "}
                 <span className="font-serif font-normal text-fg/85">Apply anyway.</span>

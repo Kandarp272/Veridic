@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   if (!isEmail(email)) errors.email = "That email address does not look right.";
   if (!area || !AREAS.includes(area as (typeof AREAS)[number])) errors.area = "Pick the closest area.";
   if (link && !isHttpUrl(link)) errors.link = "That needs to be a full URL, starting with https://";
-  if (message.length < 20) errors.message = "Tell us a little more — a couple of sentences is fine.";
+  if (message.length < 20) errors.message = "Tell us a little more: a couple of sentences is fine.";
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ error: "Please check the highlighted fields.", errors }, { status: 422 });
@@ -47,14 +47,14 @@ export async function POST(request: Request) {
     ["Name", name],
     ["Email", email],
     ["Area", area],
-    ["Link", link || "—"],
+    ["Link", link || "-"],
     ["Message", message],
   ];
 
   try {
-    const rendered = renderNotification(`New application — ${site.name}`, rows);
+    const rendered = renderNotification(`New application - ${site.name}`, rows);
     await sendMail({
-      subject: `Application: ${name} — ${area}`,
+      subject: `Application: ${name} - ${area}`,
       replyTo: email,
       ...rendered,
     });

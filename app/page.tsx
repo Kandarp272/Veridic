@@ -37,7 +37,7 @@ export default function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- hero */}
-      <section className="relative overflow-hidden pt-20 pb-16 md:pt-28 md:pb-24">
+      <section className="relative overflow-hidden pt-14 pb-14 md:pt-20 md:pb-20">
         <Container className="relative z-10">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 items-center">
             {/* Left: Editorial Hero Content with Claude Hybrid Typography */}
@@ -59,7 +59,7 @@ export default function HomePage() {
 
               <Reveal delay={160}>
                 <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
-                  {site.name} works on computer vision, on-device inference and Indian-language speech — then turns the
+                  {site.name} works on computer vision, on-device inference and Indian-language speech, then turns the
                   parts that hold up into products people actually use. Our first, {product.name}, runs in classrooms
                   where the WiFi does not.
                 </p>
@@ -142,7 +142,6 @@ export default function HomePage() {
             {/* Sticky Left Column */}
             <div className="lg:sticky lg:top-28 self-start">
               <Reveal>
-                <Eyebrow className="mb-4">01 · PRODUCT</Eyebrow>
                 <div className="flex flex-wrap items-center gap-3">
                   <StatusPill>{product.status}</StatusPill>
                   <span className="font-mono text-xs text-fg-muted">50 PILOT SCHOOLS · GUJARAT PRIORITY</span>
@@ -192,13 +191,12 @@ export default function HomePage() {
       <Section bordered id="research">
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">02 · RESEARCH</Eyebrow>
             <h2 className="text-display-lg text-fg leading-[1.08]">
               <span className="font-sans font-bold text-fg">Four problems</span>{" "}
               <span className="font-serif font-normal text-fg/85">we keep returning to.</span>
             </h2>
             <p className="mt-4 text-body-lg text-fg-secondary max-w-2xl leading-relaxed">
-              Not a portfolio of capabilities — a short list of questions that our products keep forcing us to answer properly.
+              Not a portfolio of capabilities: a short list of questions that our products keep forcing us to answer properly.
             </p>
           </Reveal>
 
@@ -233,7 +231,6 @@ export default function HomePage() {
       <Section bordered id="principles">
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">03 · HOW WE WORK</Eyebrow>
             <h2 className="text-display-lg text-fg leading-[1.08]">
               <span className="font-sans font-bold text-fg">Four habits</span>{" "}
               <span className="font-serif font-normal text-fg/85">that decide what we build.</span>
@@ -268,7 +265,6 @@ export default function HomePage() {
       <Section bordered id="collaborate">
         <Container>
           <Reveal>
-            <Eyebrow className="mb-4">04 · WORK WITH US</Eyebrow>
             <h2 className="text-display-lg text-fg leading-[1.08]">
               <span className="font-sans font-bold text-fg">Three doors,</span>{" "}
               <span className="font-serif font-normal text-fg/85">all of them open.</span>

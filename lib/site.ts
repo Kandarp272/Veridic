@@ -1,7 +1,7 @@
 /**
  * Single source of truth for company details, navigation and contact routes.
  *
- * ⚠️ PLACEHOLDERS TO CONFIRM BEFORE LAUNCH — everything marked with TODO below is
+ * ⚠️ PLACEHOLDERS TO CONFIRM BEFORE LAUNCH - everything marked with TODO below is
  * a reasonable assumption, not a fact supplied by the company. Swap in the real
  * values and the whole site updates.
  */
@@ -20,7 +20,7 @@ export const site = {
     city: "Ahmedabad",
     region: "Gujarat",
     country: "India",
-    // TODO: confirm. Kept deliberately coarse — no street address is published.
+    // TODO: confirm. Kept deliberately coarse - no street address is published.
     label: "Ahmedabad, Gujarat, India",
   },
 

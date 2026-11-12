@@ -21,7 +21,7 @@ const channels = [
   {
     label: "WhatsApp",
     value: site.contact.whatsappLabel,
-    href: whatsappHref("Hello Veridic — I would like to talk about a pilot."),
+    href: whatsappHref("Hello Veridic - I would like to talk about a pilot."),
     external: true,
   },
 ];
@@ -48,7 +48,7 @@ export default function ContactPage() {
   return (
     <>
       {/* ---------------------------------------------------------------- head */}
-      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-20 md:pb-20">
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">CONTACT</Eyebrow>
@@ -132,7 +132,6 @@ export default function ContactPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
-              <Eyebrow className="mb-4">WHAT TO EXPECT</Eyebrow>
               <h2 className="text-display-md text-fg text-balance leading-[1.12]">
                 <span className="font-sans font-bold text-fg">Pick the closest door.</span>{" "}
                 <span className="font-serif font-normal text-fg/85">We reply within two working days.</span>

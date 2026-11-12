@@ -98,7 +98,7 @@ export function HeaderCta({ variant = "pill" }: { variant?: "pill" | "text" }) {
   if (onContact) {
     return (
       <a
-        href={whatsappHref("Hello Veridic — I would like to talk about a pilot.")}
+        href={whatsappHref("Hello Veridic - I would like to talk about a pilot.")}
         target="_blank"
         rel="noreferrer noopener"
         className={variant === "pill" ? pill : text}
