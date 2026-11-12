@@ -52,8 +52,9 @@ export default function ContactPage() {
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">CONTACT</Eyebrow>
-            <h1 className="font-display text-display-lg text-fg max-w-3xl text-balance">
-              Tell us what you are trying to do.
+            <h1 className="text-display-lg text-fg max-w-3xl text-balance leading-[1.1]">
+              <span className="font-sans font-bold text-fg">Tell us</span>{" "}
+              <span className="font-serif font-normal text-fg/85">what you are trying to do.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               A real person reads everything that arrives here. {site.contact.responseTime}
@@ -69,7 +70,10 @@ export default function ContactPage() {
             {/* Form Column */}
             <Reveal>
               <div>
-                <h2 className="font-display text-display-md text-fg">Send a message</h2>
+                <h2 className="text-display-md text-fg leading-[1.12]">
+                  <span className="font-sans font-bold text-fg">Send a message</span>{" "}
+                  <span className="font-serif font-normal text-fg/85">directly to the team.</span>
+                </h2>
                 <p className="mt-3 max-w-lg text-body text-fg-secondary leading-relaxed">
                   The form goes straight to our inbox. If you would rather use your own mail client, the direct
                   addresses are beside it.
@@ -83,7 +87,10 @@ export default function ContactPage() {
             {/* Direct Channels Column */}
             <Reveal delay={120}>
               <div>
-                <h2 className="font-display text-display-md text-fg">Direct</h2>
+                <h2 className="text-display-md text-fg leading-[1.12]">
+                  <span className="font-sans font-bold text-fg">Direct channels</span>{" "}
+                  <span className="font-serif font-normal text-fg/85">without the form.</span>
+                </h2>
                 <p className="mt-3 text-body text-fg-secondary leading-relaxed">
                   Reach out through whichever medium you prefer.
                 </p>
@@ -96,7 +103,7 @@ export default function ContactPage() {
                         <a
                           href={channel.href}
                           {...(channel.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                          className="font-display text-lg text-fg hover:text-accent-deep transition-colors"
+                          className="font-serif text-lg text-fg hover:text-accent-deep transition-colors"
                         >
                           {channel.value}
                         </a>
@@ -107,7 +114,7 @@ export default function ContactPage() {
                   <div className="py-6">
                     <dt className="font-mono text-eyebrow text-fg-muted uppercase">Where we are</dt>
                     <dd className="mt-2">
-                      <span className="block font-display text-lg text-fg">{site.location.label}</span>
+                      <span className="block font-serif text-lg text-fg">{site.location.label}</span>
                       <span className="mt-2 block text-small leading-relaxed text-fg-muted">
                         We work IST (UTC+5:30). Visits to the lab are welcome by arrangement.
                       </span>
@@ -126,7 +133,10 @@ export default function ContactPage() {
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
               <Eyebrow className="mb-4">WHAT TO EXPECT</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">Pick the closest door.</h2>
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">Pick the closest door.</span>{" "}
+                <span className="font-serif font-normal text-fg/85">We reply within two working days.</span>
+              </h2>
             </Reveal>
 
             <div className="divide-y divide-hair border-y border-hair">

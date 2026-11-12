@@ -34,8 +34,9 @@ export default function ProductsPage() {
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">PRODUCTS</Eyebrow>
-            <h1 className="font-display text-display-lg text-fg max-w-3xl text-balance">
-              Built to be used, not demonstrated.
+            <h1 className="text-display-lg text-fg max-w-3xl text-balance leading-[1.1]">
+              <span className="font-sans font-bold text-fg">Built to be used,</span>{" "}
+              <span className="font-serif font-normal text-fg/85">not demonstrated.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               Research leaves this lab as software. We would rather have one product running in fifty real
@@ -51,8 +52,9 @@ export default function ProductsPage() {
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <Reveal>
               <Eyebrow className="mb-4">01 · SHIPPING TEST</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">
-                Three questions before anything ships.
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">Three questions</span>{" "}
+                <span className="font-serif font-normal text-fg/85">before anything ships.</span>
               </h2>
               <p className="mt-4 text-body text-fg-secondary leading-relaxed max-w-md">
                 The standard for what leaves the lab is not technical elegance. It is whether the people in the room are better off for it being there.
@@ -83,8 +85,11 @@ export default function ProductsPage() {
             <div className="flex flex-wrap items-center gap-3">
               <StatusPill>ALPHA · 50 PILOT SCHOOLS · GUJARAT PRIORITY</StatusPill>
             </div>
-            <h2 className="font-display text-display-lg text-fg mt-5">{product.name}</h2>
-            <p className="font-display italic text-lg text-accent mt-2">{product.byline}</p>
+            <h2 className="text-display-lg text-fg mt-5 leading-[1.1]">
+              <span className="font-sans font-bold text-fg">{product.name}.</span>{" "}
+              <span className="font-serif font-normal text-fg/85">A classroom operating layer for Indian schools.</span>
+            </h2>
+            <p className="font-serif italic text-lg text-accent mt-2">{product.byline}</p>
             <p className="mt-4 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               {product.summary}
             </p>
@@ -126,8 +131,9 @@ export default function ProductsPage() {
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20 items-start">
             <Reveal>
               <Eyebrow className="mb-4">03 · IN THE LAB</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">
-                The next one is not public yet.
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">The next one</span>{" "}
+                <span className="font-serif font-normal text-fg/85">is not public yet.</span>
               </h2>
             </Reveal>
 

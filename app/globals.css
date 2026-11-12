@@ -6,31 +6,32 @@
    and hairline structure.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #F7F3EB;
-  --color-ink-sunken: #EFE7D8;
-  --color-ink-soft: #FBF8F1;
+  --color-ink: #FAF8F5;
+  --color-ink-sunken: #F3EFE8;
+  --color-ink-soft: #F6F2EB;
   --color-ink-raised: #FFFFFF;
 
-  --color-fg: #211B14;
-  --color-fg-secondary: #5D554A;
-  --color-fg-muted: #8B8172;
-  --color-fg-placeholder: #A89E8E;
+  --color-fg: #191716;
+  --color-fg-secondary: #5E574E;
+  --color-fg-muted: #8C8479;
+  --color-fg-placeholder: #A9A196;
 
-  --color-hair: #E7DFCD;
-  --color-hair-strong: #D8CCB2;
+  --color-hair: #E7E0D5;
+  --color-hair-strong: #D9D1C3;
   --color-danger: #B3402A;
 
-  --color-accent: #BC5A28;
-  --color-accent-deep: #96431C;
-  --color-accent-soft: #F3E2D3;
-  --color-accent-wash: #FAF1E7;
-  --color-espresso: #211B14;
-  --color-espresso-fg: #F1EAE0;
-  --color-espresso-hair: rgba(241, 234, 224, 0.14);
+  --color-accent: #C36437;
+  --color-accent-deep: #A04A20;
+  --color-accent-soft: #F4E7DD;
+  --color-accent-wash: #FAF3EC;
+  --color-espresso: #181615;
+  --color-espresso-fg: #F3EFEA;
+  --color-espresso-hair: rgba(243, 239, 234, 0.14);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
-  --font-display: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-serif: var(--font-display), "Newsreader", "Playfair Display", Georgia, serif;
+  --font-display: var(--font-serif);
 
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
@@ -42,39 +43,39 @@
   font-family: var(--font-display);
 }
 
+@utility font-serif {
+  font-family: var(--font-serif);
+}
+
+@utility font-sans {
+  font-family: var(--font-sans);
+}
+
 @utility text-display-xl {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 1.1rem + 6.2vw, 5rem);
-  line-height: 1.03;
-  letter-spacing: -0.025em;
-  font-weight: 480;
+  font-size: clamp(2.5rem, 1.1rem + 5vw, 4.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   font-optical-sizing: auto;
 }
 
 @utility text-display-lg {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 1rem + 4vw, 3.5rem);
-  line-height: 1.07;
-  letter-spacing: -0.02em;
-  font-weight: 480;
+  font-size: clamp(2rem, 1rem + 3.2vw, 3.25rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
   font-optical-sizing: auto;
 }
 
 @utility text-display-md {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  font-weight: 480;
+  font-size: clamp(1.65rem, 1.1rem + 1.8vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   font-optical-sizing: auto;
 }
 
 @utility text-title {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  line-height: 1.25;
+  font-size: 1.35rem;
+  line-height: 1.3;
   letter-spacing: -0.01em;
-  font-weight: 500;
   font-optical-sizing: auto;
 }
 

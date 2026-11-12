@@ -45,8 +45,9 @@ export default function AboutPage() {
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">ABOUT</Eyebrow>
-            <h1 className="font-display text-display-lg text-fg max-w-4xl text-balance">
-              A small lab with a shipping habit.
+            <h1 className="text-display-lg text-fg max-w-4xl text-balance leading-[1.1]">
+              <span className="font-sans font-bold text-fg">A small research lab</span>{" "}
+              <span className="font-serif font-normal text-fg/85">with a shipping habit.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               {site.name} is an applied AI research lab in {site.location.label}. We build for the conditions that
@@ -108,7 +109,10 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">02 · OPERATING PRINCIPLES</Eyebrow>
-            <h2 className="font-display text-display-md text-fg text-balance">What we hold to.</h2>
+            <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+              <span className="font-sans font-bold text-fg">What we hold to.</span>{" "}
+              <span className="font-serif font-normal text-fg/85">Operating discipline for real-world deployment.</span>
+            </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-px bg-hair sm:grid-cols-2 rounded-2xl overflow-hidden border border-hair">
@@ -116,7 +120,7 @@ export default function AboutPage() {
               <Reveal key={principle.title} delay={i * 70}>
                 <div className="bg-ink p-8 md:p-10 h-full flex flex-col justify-between hover:bg-ink-soft transition-colors duration-200">
                   <div>
-                    <span className="font-display text-4xl text-accent font-light">
+                    <span className="font-serif text-4xl text-accent font-light">
                       0{i + 1}
                     </span>
                     <h3 className="font-display text-title text-fg mt-4">{principle.title}</h3>
@@ -141,8 +145,9 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
               <Eyebrow className="mb-4">03 · WORKING WITH US</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">
-                The people we want to hear from.
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">The people</span>{" "}
+                <span className="font-serif font-normal text-fg/85">we want to hear from.</span>
               </h2>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <ButtonLink href="/contact">Talk to us</ButtonLink>

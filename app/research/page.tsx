@@ -34,8 +34,9 @@ export default function ResearchPage() {
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">RESEARCH</Eyebrow>
-            <h1 className="font-display text-display-lg text-fg max-w-4xl text-balance">
-              The questions our products keep asking.
+            <h1 className="text-display-lg text-fg max-w-4xl text-balance leading-[1.1]">
+              <span className="font-sans font-bold text-fg">Four problems</span>{" "}
+              <span className="font-serif font-normal text-fg/85">our products keep forcing us to answer properly.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               We do not run a research agenda next to the product work. The threads below exist because something we
@@ -50,8 +51,9 @@ export default function ResearchPage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">01 · ACTIVE THREADS</Eyebrow>
-            <h2 className="font-display text-display-md text-fg text-balance">
-              Four problems we keep returning to.
+            <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+              <span className="font-sans font-bold text-fg">The questions</span>{" "}
+              <span className="font-serif font-normal text-fg/85">that decide our roadmap.</span>
             </h2>
           </Reveal>
 
@@ -93,8 +95,9 @@ export default function ResearchPage() {
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
               <Eyebrow className="mb-4">02 · PUBLISHING</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">
-                We publish when there is something to say.
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">We publish</span>{" "}
+                <span className="font-serif font-normal text-fg/85">when there is something to say.</span>
               </h2>
             </Reveal>
 
@@ -123,8 +126,9 @@ export default function ResearchPage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">03 · COLLABORATE</Eyebrow>
-            <h2 className="font-display text-display-md text-fg text-balance">
-              Three ways to work on this with us.
+            <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+              <span className="font-sans font-bold text-fg">Three ways</span>{" "}
+              <span className="font-serif font-normal text-fg/85">to work on this with us.</span>
             </h2>
           </Reveal>
 

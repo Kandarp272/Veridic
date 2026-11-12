@@ -62,12 +62,10 @@ export default function ShikshakSahayakPage() {
               <p className="font-mono text-xs text-fg-muted">{product.statusDetail}</p>
             </div>
 
-            <h1 className="font-display text-display-lg text-fg mt-6">
-              {product.name}
+            <h1 className="text-display-lg text-fg mt-6 leading-[1.1]">
+              <span className="font-sans font-bold text-fg">{product.name}.</span>{" "}
+              <span className="font-serif font-normal text-fg/85">{product.byline}</span>
             </h1>
-            <p className="font-display italic text-display-md text-accent mt-3 max-w-2xl">
-              {product.byline}
-            </p>
             <p className="mt-6 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               {product.summary}
             </p>
@@ -107,7 +105,10 @@ export default function ShikshakSahayakPage() {
           <div className="mb-12 max-w-3xl">
             <Reveal>
               <Eyebrow className="mb-4">How it runs</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">On the device, in the room.</h2>
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">On the device,</span>{" "}
+                <span className="font-serif font-normal text-fg/85">in the room.</span>
+              </h2>
               <p className="mt-4 text-body-lg text-fg-secondary leading-relaxed">
                 The interesting engineering is not the model. It is everything that has to be true for the model
                 to be useful at 9:15 in the morning on a connection that may not exist. Scrub through the 4-stage
@@ -128,7 +129,10 @@ export default function ShikshakSahayakPage() {
           <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <Reveal>
               <Eyebrow className="mb-4">Biometrics</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">Where we draw the line.</h2>
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">Where we draw</span>{" "}
+                <span className="font-serif font-normal text-fg/85">the line.</span>
+              </h2>
               <p className="mt-4 max-w-md text-body text-fg-secondary leading-relaxed">
                 This is a product that looks at children's faces, so the rules have to be written down before it
                 is sold, not after.
@@ -168,7 +172,10 @@ export default function ShikshakSahayakPage() {
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <Reveal>
               <Eyebrow className="mb-4">Status</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">Alpha, with a first cohort.</h2>
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">Alpha,</span>{" "}
+                <span className="font-serif font-normal text-fg/85">with a first cohort.</span>
+              </h2>
             </Reveal>
 
             <Reveal delay={100}>

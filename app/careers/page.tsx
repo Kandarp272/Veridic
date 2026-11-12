@@ -43,8 +43,9 @@ export default function CareersPage() {
         <Container className="relative z-10">
           <Reveal>
             <Eyebrow className="mb-6">CAREERS</Eyebrow>
-            <h1 className="font-display text-display-lg text-fg max-w-3xl text-balance">
-              Hire ahead of the org chart.
+            <h1 className="text-display-lg text-fg max-w-3xl text-balance leading-[1.1]">
+              <span className="font-sans font-bold text-fg">Hire ahead</span>{" "}
+              <span className="font-serif font-normal text-fg/85">of the org chart.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
               {hiring.intro}
@@ -58,7 +59,10 @@ export default function CareersPage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">01 · ROLES</Eyebrow>
-            <h2 className="font-display text-display-md text-fg text-balance">Three kinds of people.</h2>
+            <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+              <span className="font-sans font-bold text-fg">Three kinds of people</span>{" "}
+              <span className="font-serif font-normal text-fg/85">we build with.</span>
+            </h2>
           </Reveal>
 
           <div className="mt-14 divide-y divide-hair">
@@ -88,7 +92,10 @@ export default function CareersPage() {
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
             <Reveal>
               <Eyebrow className="mb-4">02 · THE PROCESS</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">Four steps, no puzzles.</h2>
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">Four steps,</span>{" "}
+                <span className="font-serif font-normal text-fg/85">no puzzles.</span>
+              </h2>
               <p className="mt-6 max-w-md text-body text-fg-secondary leading-relaxed">
                 We do not use whiteboard puzzles, and we do not ask for free work. If we want to see how you
                 build, we pay for a scoped piece of it.
@@ -135,7 +142,10 @@ export default function CareersPage() {
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 items-start">
             <Reveal>
               <Eyebrow className="mb-4">03 · APPLY</Eyebrow>
-              <h2 className="font-display text-display-md text-fg text-balance">No role listed? Apply anyway.</h2>
+              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
+                <span className="font-sans font-bold text-fg">No role listed?</span>{" "}
+                <span className="font-serif font-normal text-fg/85">Apply anyway.</span>
+              </h2>
               <p className="mt-6 max-w-md text-body text-fg-secondary leading-relaxed">
                 We keep a general pool and read it before we write a job description. A link to something you have
                 built is worth more than a formatted CV.

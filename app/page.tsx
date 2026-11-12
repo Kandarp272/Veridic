@@ -4,6 +4,7 @@ import { ArrowLink, ButtonLink, Container, Eyebrow, IndexRow, PullQuote, Section
 import { Magnetic, Marquee, Reveal } from "@/components/motion";
 import { principles, product, researchThreads } from "@/lib/content";
 import { site } from "@/lib/site";
+import { ClaudeArtifactSpecimen } from "@/components/claude-specimen";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -39,16 +40,20 @@ export default function HomePage() {
       <section className="relative overflow-hidden pt-20 pb-16 md:pt-28 md:pb-24">
         <Container className="relative z-10">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 items-center">
-            {/* Left: Editorial Hero Content */}
+            {/* Left: Editorial Hero Content with Claude Hybrid Typography */}
             <div>
               <Reveal delay={0}>
                 <Eyebrow className="mb-6">APPLIED AI RESEARCH · {site.location.city.toUpperCase()}</Eyebrow>
               </Reveal>
 
               <Reveal delay={80}>
-                <h1 className="font-display text-display-xl text-fg max-w-3xl tracking-tight leading-[1.03] text-balance">
-                  Research that{" "}
-                  <span className="font-display italic text-accent font-normal">leaves the lab.</span>
+                <h1 className="text-display-xl text-fg max-w-3xl tracking-tight text-balance leading-[1.08]">
+                  <span className="font-sans font-bold text-fg">
+                    AI research and products that leave the lab.
+                  </span>{" "}
+                  <span className="font-serif font-normal text-fg/85">
+                    Perception models built for Indian classrooms, ₹8,000 Android phones, and the reality of a room with no steady bandwidth.
+                  </span>
                 </h1>
               </Reveal>
 
@@ -74,45 +79,9 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            {/* Right: Framed Specimen Card */}
+            {/* Right: Claude Artifact Specimen Panel */}
             <Reveal delay={300}>
-              <div className="relative rounded-2xl border border-hair bg-ink-soft p-8 md:p-10 shadow-warm-md transition-all duration-300 hover:border-hair-strong hover:shadow-warm-lg">
-                <div className="flex items-center justify-between border-b border-hair pb-4">
-                  <span className="font-mono text-eyebrow text-fg-muted uppercase">SPECIMEN // 01</span>
-                  <StatusPill>ALPHA · 50 PILOT SCHOOLS</StatusPill>
-                </div>
-
-                <div className="my-8 text-center sm:text-left">
-                  <div className="font-display text-4xl sm:text-5xl text-fg tracking-tight">
-                    शिक्षक सहायक
-                  </div>
-                  <div className="font-display italic text-base sm:text-lg text-accent mt-2">
-                    {product.name} — On-Device Classroom Layer
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-fg-secondary max-w-md">
-                    Engineered to function entirely offline on low-cost Android hardware while 40 students move naturally across a backlit classroom.
-                  </p>
-                </div>
-
-                <dl className="grid grid-cols-2 gap-4 border-t border-hair pt-5 font-mono text-xs">
-                  <div>
-                    <dt className="text-eyebrow text-fg-muted uppercase">HARDWARE TARGET</dt>
-                    <dd className="mt-1 font-medium text-fg">₹8,000 Android phones</dd>
-                  </div>
-                  <div>
-                    <dt className="text-eyebrow text-fg-muted uppercase">INFERENCE</dt>
-                    <dd className="mt-1 font-medium text-fg">100% on-device (Qualcomm/Arm)</dd>
-                  </div>
-                  <div>
-                    <dt className="text-eyebrow text-fg-muted uppercase">SPEED</dt>
-                    <dd className="mt-1 font-medium text-fg">&lt; 30s full-class roll</dd>
-                  </div>
-                  <div>
-                    <dt className="text-eyebrow text-fg-muted uppercase">PRIVACY</dt>
-                    <dd className="mt-1 font-medium text-fg">AES-256 · 0 photos stored</dd>
-                  </div>
-                </dl>
-              </div>
+              <ClaudeArtifactSpecimen />
             </Reveal>
           </div>
         </Container>
@@ -178,7 +147,10 @@ export default function HomePage() {
                   <StatusPill>{product.status}</StatusPill>
                   <span className="font-mono text-xs text-fg-muted">50 PILOT SCHOOLS · GUJARAT PRIORITY</span>
                 </div>
-                <h2 className="font-display text-display-lg text-fg mt-6">The first one out.</h2>
+                <h2 className="text-display-lg text-fg mt-6 leading-[1.08]">
+                  <span className="font-sans font-bold text-fg">The first one out.</span>{" "}
+                  <span className="font-serif font-normal text-fg/85">A classroom operating layer for Indian schools.</span>
+                </h2>
                 <p className="mt-4 text-body-lg text-fg-secondary leading-relaxed">
                   {product.summary}
                 </p>
@@ -221,7 +193,10 @@ export default function HomePage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">02 · RESEARCH</Eyebrow>
-            <h2 className="font-display text-display-lg text-fg">Four problems we keep returning to.</h2>
+            <h2 className="text-display-lg text-fg leading-[1.08]">
+              <span className="font-sans font-bold text-fg">Four problems</span>{" "}
+              <span className="font-serif font-normal text-fg/85">we keep returning to.</span>
+            </h2>
             <p className="mt-4 text-body-lg text-fg-secondary max-w-2xl leading-relaxed">
               Not a portfolio of capabilities — a short list of questions that our products keep forcing us to answer properly.
             </p>
@@ -259,7 +234,10 @@ export default function HomePage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">03 · HOW WE WORK</Eyebrow>
-            <h2 className="font-display text-display-lg text-fg">Four habits that decide what we build.</h2>
+            <h2 className="text-display-lg text-fg leading-[1.08]">
+              <span className="font-sans font-bold text-fg">Four habits</span>{" "}
+              <span className="font-serif font-normal text-fg/85">that decide what we build.</span>
+            </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-px bg-hair sm:grid-cols-2 rounded-2xl overflow-hidden border border-hair">
@@ -267,7 +245,7 @@ export default function HomePage() {
               <Reveal key={principle.title} delay={i * 70}>
                 <div className="bg-ink p-8 md:p-10 h-full flex flex-col justify-between hover:bg-ink-soft transition-colors duration-200">
                   <div>
-                    <span className="font-display text-4xl text-accent font-light">
+                    <span className="font-serif text-4xl text-accent font-light">
                       0{i + 1}
                     </span>
                     <h3 className="font-display text-title text-fg mt-4">{principle.title}</h3>
@@ -291,7 +269,10 @@ export default function HomePage() {
         <Container>
           <Reveal>
             <Eyebrow className="mb-4">04 · WORK WITH US</Eyebrow>
-            <h2 className="font-display text-display-lg text-fg">Three doors, all of them open.</h2>
+            <h2 className="text-display-lg text-fg leading-[1.08]">
+              <span className="font-sans font-bold text-fg">Three doors,</span>{" "}
+              <span className="font-serif font-normal text-fg/85">all of them open.</span>
+            </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -327,8 +308,9 @@ export default function HomePage() {
         <Container>
           <div className="max-w-2xl">
             <Reveal>
-              <h2 className="font-display text-display-md text-fg">
-                Tell us what you are trying to do.
+              <h2 className="text-display-md text-fg leading-[1.08]">
+                <span className="font-sans font-bold text-fg">Tell us</span>{" "}
+                <span className="font-serif font-normal text-fg/85">what you are trying to do.</span>
               </h2>
               <p className="mt-4 text-body-lg text-fg-secondary leading-relaxed">
                 Whether you run a school, work on Indian-language speech, or want to build things that survive the real world.

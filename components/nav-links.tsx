@@ -64,7 +64,7 @@ export function MobileNavLinks() {
             aria-current={here ? "page" : undefined}
             className={cn(
               "flex items-center justify-between border-b py-4 text-base transition-colors",
-              here ? "border-white/25 text-fg" : "border-hair text-fg-secondary hover:text-fg",
+              here ? "border-accent text-fg font-medium" : "border-hair text-fg-secondary hover:text-fg",
             )}
           >
             {item.label}
