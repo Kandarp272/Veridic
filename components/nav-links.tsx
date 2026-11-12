@@ -31,16 +31,15 @@ export function NavLinks() {
               // py-1, not a taller look: a landscape phone gets this nav, and a
               // 20px-tall link is under the 24px target minimum.
               "relative py-1 text-sm transition-colors duration-200",
-              here ? "text-fg" : "text-fg-secondary hover:text-fg",
+              here ? "text-fg font-medium" : "text-fg-secondary hover:text-fg",
             )}
           >
             {item.label}
-            {/* The rule under the current section, in the same hairline language
-                as everything else. Transform only, so it costs no layout. */}
+            {/* The rule under the current section in terracotta */}
             <span
               aria-hidden="true"
               className={cn(
-                "absolute -bottom-1 left-0 h-px w-full origin-left bg-fg/45 transition-transform duration-200 ease-enter",
+                "absolute -bottom-1 left-0 h-0.5 w-full origin-left bg-accent transition-transform duration-200 ease-enter",
                 here ? "scale-x-100" : "scale-x-0",
               )}
             />
@@ -93,8 +92,8 @@ export function HeaderCta({ variant = "pill" }: { variant?: "pill" | "text" }) {
   const onContact = isHere(pathname, "/contact");
 
   const pill =
-    "inline-flex min-h-11 items-center rounded-full border border-hair-strong px-4 py-2 text-sm font-medium text-fg transition-colors duration-200 hover:border-white/35 hover:bg-white/5";
-  const text = "text-base font-medium text-fg transition-colors hover:text-silver-2";
+    "inline-flex min-h-[42px] items-center rounded-[12px] bg-accent-deep px-5 py-2 text-sm font-sans font-medium text-[#FBF8F1] shadow-warm-sm transition-all duration-200 hover:bg-[#7C3512] hover:shadow-terracotta active:translate-y-px";
+  const text = "text-base font-medium text-accent transition-colors hover:text-accent-deep";
 
   if (onContact) {
     return (

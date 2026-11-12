@@ -8,17 +8,22 @@ const MARK_H = 472;
 
 /**
  * Full lockup: chrome mark, divider and wordmark, as drawn in the source art.
- *
- * The width and height attributes alone size this. An extra `w-auto` or inline
- * height is a CSS override of one axis, which makes next/image warn on every
- * route that it cannot verify the aspect ratio — and Preflight already sets
- * `height: auto`, so the attributes are the single source of truth.
+ * Supports "light" (warm ink for paper) and "dark" (silver for espresso footer).
  */
-export function Logo({ height = 32, className }: { height?: number; className?: string }) {
+export function Logo({
+  height = 32,
+  className,
+  variant = "light",
+}: {
+  height?: number;
+  className?: string;
+  variant?: "light" | "dark";
+}) {
   const width = Math.round((height * LOCKUP_W) / LOCKUP_H);
+  const src = variant === "dark" ? "/brand/veridic-lockup.png" : "/brand/veridic-lockup-ink.png";
   return (
     <Image
-      src="/brand/veridic-lockup.png"
+      src={src}
       alt="Veridic"
       width={width}
       height={height}
@@ -29,11 +34,20 @@ export function Logo({ height = 32, className }: { height?: number; className?: 
 }
 
 /** The mark on its own, for tight spaces. */
-export function Mark({ height = 24, className }: { height?: number; className?: string }) {
+export function Mark({
+  height = 24,
+  className,
+  variant = "light",
+}: {
+  height?: number;
+  className?: string;
+  variant?: "light" | "dark";
+}) {
   const width = Math.round((height * MARK_W) / MARK_H);
+  const src = variant === "dark" ? "/brand/veridic-mark.png" : "/brand/veridic-mark-ink.png";
   return (
     <Image
-      src="/brand/veridic-mark.png"
+      src={src}
       alt=""
       width={width}
       height={height}

@@ -13,7 +13,7 @@ export async function SiteHeader() {
   const nonce = headersList.get("x-nonce") ?? undefined;
 
   return (
-    <header className="header-solidify sticky top-0 z-50 border-b border-hair bg-ink/72 backdrop-blur-xl backdrop-saturate-150">
+    <header className="header-solidify sticky top-0 z-50 border-b border-hair bg-ink/85 backdrop-blur-md">
       {/* Runs while the header is still parsing — before the lockup appears —
           so the draw starts at first paint instead of after hydration. Once
           per session; if storage is unavailable nothing is hidden and the
@@ -37,9 +37,9 @@ export async function SiteHeader() {
         <Link
           href="/"
           className="inline-flex shrink-0 items-center py-2"
-          aria-label={`${"Veridic"} — home`}
+          aria-label="Veridic — home"
         >
-          <Logo height={30} className="logo-lockup" />
+          <Logo height={30} className="logo-lockup" variant="light" />
         </Link>
 
         <NavLinks />
@@ -48,12 +48,10 @@ export async function SiteHeader() {
           <HeaderCta />
         </div>
 
-        {/* Mobile: no JavaScript required.
-            Deliberately not `relative`: the panel must anchor to the Container
-            and span the viewport, not shrink to the width of this button. */}
+        {/* Mobile: no JavaScript required. */}
         <details className="group md:hidden">
           <summary
-            className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-hair-strong px-4 text-sm text-fg [&::-webkit-details-marker]:hidden"
+            className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-hair-strong px-4 text-sm font-medium text-fg hover:border-accent hover:bg-accent-wash/50 transition-colors [&::-webkit-details-marker]:hidden"
           >
             <span aria-hidden="true" className="relative block h-3 w-3">
               <span className="absolute left-0 top-1/2 h-px w-3 -translate-y-1/2 bg-fg" />
@@ -62,9 +60,7 @@ export async function SiteHeader() {
             Menu
           </summary>
 
-          {/* Opaque on purpose: at 97% the page headline underneath still read
-              through the menu on a phone. There is nothing worth blurring. */}
-          <div className="menu-panel absolute inset-x-0 top-full border-b border-hair bg-ink px-6 pb-8 pt-6">
+          <div className="menu-panel absolute inset-x-0 top-full border-b border-hair bg-ink px-6 pb-8 pt-6 shadow-warm-lg">
             <MobileNavLinks />
           </div>
         </details>

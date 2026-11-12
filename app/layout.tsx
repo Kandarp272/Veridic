@@ -2,12 +2,20 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { absoluteUrl, site } from "@/lib/site";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+  axes: ["opsz"],
+});
 
 const title = `${site.name} — ${site.tagline}`;
 
@@ -54,8 +62,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050506",
-  colorScheme: "dark",
+  themeColor: "#F7F3EB",
+  colorScheme: "light",
 };
 
 const organisation = {
@@ -64,7 +72,7 @@ const organisation = {
   name: site.name,
   legalName: site.legalName,
   url: site.url,
-  logo: absoluteUrl("/brand/veridic-mark.png"),
+  logo: absoluteUrl("/brand/veridic-mark-ink.png"),
   description: site.description,
   email: site.contact.email,
   address: {
@@ -88,14 +96,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const nonce = headersList.get("x-nonce") ?? undefined;
 
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${fraunces.variable}`}>
       <head>
-        <link rel="preload" href="/brand/veridic-lockup.png" as="image" type="image/png" />
+        <link rel="preload" href="/brand/veridic-lockup-ink.png" as="image" type="image/png" />
       </head>
-      <body className="flex min-h-dvh flex-col bg-ink text-fg antialiased">
+      <body className="relative flex min-h-dvh flex-col bg-ink text-fg antialiased selection:bg-accent-soft selection:text-fg">
+        <div className="paper-grain" aria-hidden="true" />
         <a
           href="#main-content"
-          className="sr-only rounded-full bg-fg px-4 py-2 text-sm font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100"
+          className="sr-only rounded-full bg-accent-deep px-4 py-2 text-sm font-medium text-[#FBF8F1] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100"
         >
           Skip to content
         </a>

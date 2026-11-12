@@ -30,16 +30,13 @@ FONT_LIGHT = "C:/Windows/Fonts/segoeuil.ttf"
 FONT_REGULAR = "C:/Windows/Fonts/segoeui.ttf"
 
 
-def luminance_alpha(image: Image.Image) -> Image.Image:
+def luminance_alpha(image: Image.Image, color: tuple = (243, 244, 246, 255)) -> Image.Image:
     """Black background becomes transparent; brightness becomes opacity."""
     grey = image.convert("L")
     # Flatten the near-black field to true zero, then lift mid-tones slightly so
     # the chrome gradient keeps its shape at small sizes.
     alpha = grey.point(lambda v: 0 if v < 10 else min(255, int(((v - 10) / 245) ** 0.85 * 255)))
-    out = Image.new("RGBA", image.size, (255, 255, 255, 0))
-    out.putalpha(alpha)
-    # Re-tint to neutral white/silver so it composites cleanly on any dark ground.
-    tint = Image.new("RGBA", image.size, (243, 244, 246, 255))
+    tint = Image.new("RGBA", image.size, color)
     tint.putalpha(alpha)
     return tint
 
@@ -171,6 +168,16 @@ def main() -> None:
     mark.save(BRAND / "veridic-mark.png", optimize=True)
     word.save(BRAND / "veridic-wordmark.png", optimize=True)
     lockup.save(BRAND / "veridic-lockup.png", optimize=True)
+
+    # Ink versions for light/cream paper backgrounds (#211B14)
+    INK_COLOR = (33, 27, 20, 255)
+    mark_ink = trim(luminance_alpha(src.crop(MARK_BOX), INK_COLOR), pad=2)
+    word_ink = trim(luminance_alpha(src.crop(WORD_BOX), INK_COLOR), pad=2)
+    lockup_ink = trim(luminance_alpha(src.crop(LOCKUP_BOX), INK_COLOR), pad=6)
+
+    mark_ink.save(BRAND / "veridic-mark-ink.png", optimize=True)
+    word_ink.save(BRAND / "veridic-wordmark-ink.png", optimize=True)
+    lockup_ink.save(BRAND / "veridic-lockup-ink.png", optimize=True)
 
     # Next.js app icons.
     icon = build_icon(mark, 512)

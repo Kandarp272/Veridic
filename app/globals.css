@@ -1,100 +1,183 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Veridic design tokens
-   Black ground, chrome as the only accent, hairline rules, generous air.
-   Colour is deliberately absent: the brand lives in the logo's silver ramp.
+   Veridic — Editorial Warm Design Tokens
+   Warm cream paper canvas, serif display headlines, muted terracotta accent,
+   and hairline structure.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #050506;
-  --color-ink-raised: #0b0b0e;
-  --color-ink-sunken: #030304;
-  --color-ink-soft: #111114;
+  --color-ink: #F7F3EB;
+  --color-ink-sunken: #EFE7D8;
+  --color-ink-soft: #FBF8F1;
+  --color-ink-raised: #FFFFFF;
 
-  --color-fg: #f4f5f7;
-  --color-fg-secondary: #a9adb6;
-  /* 4.6:1 on the page ground — AA at small sizes, and only just. Do not mute
-     this further: it is already the floor for labels and hints. */
-  --color-fg-muted: #7e838d;
-  /* Placeholders sit inside a field, so they get a step of their own: 5.3:1.
-     At 60% of fg-muted they had dropped to roughly 2:1, which is invisible on
-     a dim screen and fails AA outright. */
-  --color-fg-placeholder: #8d929c;
+  --color-fg: #211B14;
+  --color-fg-secondary: #5D554A;
+  --color-fg-muted: #8B8172;
+  --color-fg-placeholder: #A89E8E;
 
-  --color-hair: rgb(255 255 255 / 8%);
-  --color-hair-strong: rgb(255 255 255 / 16%);
+  --color-hair: #E7DFCD;
+  --color-hair-strong: #D8CCB2;
+  --color-danger: #B3402A;
 
-  /* Form errors. One warm hue, used for the message and the field border, and
-     never as the only signal: the copy always names the problem. */
-  --color-danger: #ffb4a8;
-
-  --color-silver-1: #ffffff;
-  --color-silver-2: #dde1e7;
-  --color-silver-3: #a8aeb8;
-  --color-silver-4: #6c727c;
+  --color-accent: #BC5A28;
+  --color-accent-deep: #96431C;
+  --color-accent-soft: #F3E2D3;
+  --color-accent-wash: #FAF1E7;
+  --color-espresso: #211B14;
+  --color-espresso-fg: #F1EAE0;
+  --color-espresso-hair: rgba(241, 234, 224, 0.14);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-display), "Playfair Display", Georgia, serif;
 
-  /* Motion tokens. Names, not numbers, at every call site.
-     Entrances decelerate into rest; exits accelerate away; repositioning is
-     symmetric. Nothing that reads as a discrete event is ever linear. */
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* --------------------------------- type ---------------------------------- */
-@utility text-display-1 {
-  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 600;
+/* --------------------------------- typography ---------------------------- */
+@utility font-display {
+  font-family: var(--font-display);
 }
 
-@utility text-display-2 {
-  font-size: clamp(1.85rem, 3.5vw, 2.9rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.1rem + 6.2vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  font-weight: 480;
+  font-optical-sizing: auto;
 }
 
-@utility text-display-3 {
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  line-height: 1.22;
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1rem + 4vw, 3.5rem);
+  line-height: 1.07;
   letter-spacing: -0.02em;
-  font-weight: 600;
+  font-weight: 480;
+  font-optical-sizing: auto;
 }
 
-@utility text-lede {
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-  line-height: 1.62;
-  letter-spacing: -0.005em;
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 480;
+  font-optical-sizing: auto;
 }
 
-@utility text-micro {
+@utility text-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-optical-sizing: auto;
+}
+
+@utility text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+@utility text-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@utility text-small {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@utility text-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   line-height: 1.4;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 500;
 }
 
-/* --------------------------------- effects ------------------------------- */
-@utility silver-text {
-  background-image: linear-gradient(178deg, #ffffff 8%, #e6e9ee 42%, #a9afb9 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+/* Backwards-compatible aliases */
+@utility text-display-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.1rem + 6.2vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  font-weight: 480;
+  font-optical-sizing: auto;
 }
 
-@utility grain {
-  background-image: url("/grain.png");
-  background-repeat: repeat;
+@utility text-display-2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1rem + 4vw, 3.5rem);
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  font-weight: 480;
+  font-optical-sizing: auto;
 }
 
-/* 3D perspective & surface primitives */
+@utility text-display-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 480;
+  font-optical-sizing: auto;
+}
+
+@utility text-lede {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+@utility text-micro {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* --------------------------------- shadows & surfaces -------------------- */
+@utility shadow-warm-sm {
+  box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 4px 12px rgba(33, 27, 20, 0.04);
+}
+
+@utility shadow-warm-md {
+  box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 8px 24px rgba(33, 27, 20, 0.06);
+}
+
+@utility shadow-warm-lg {
+  box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 8px 24px rgba(33, 27, 20, 0.06), 0 24px 64px rgba(33, 27, 20, 0.08);
+}
+
+@utility shadow-terracotta {
+  box-shadow: 0 6px 24px -2px rgba(188, 90, 40, 0.28);
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='noise'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23noise)' opacity='1'/></svg>");
+}
+
+/* 3D perspective primitives */
 @utility perspective-1000 {
   perspective: 1000px;
 }
@@ -111,35 +194,7 @@
   backface-visibility: hidden;
 }
 
-@utility metallic-sheen {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 42%,
-    rgba(255, 255, 255, 0) 58%,
-    rgba(255, 255, 255, 0.06) 100%
-  );
-}
-
-@utility glass-card {
-  background-color: rgba(11, 11, 14, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-hair);
-}
-
-/* --------------------------------- motion --------------------------------
-   Three layers, deliberately unequal:
-     primary   — the hero arriving, the one thing the eye follows
-     secondary — what settles just after it (eyebrows, stagger order, arrows)
-     ambient   — life that never asks for attention (horizon breath, status dot)
-
-   Only transform, opacity and clip-path are animated, so no frame here
-   touches layout. Every entrance ends at the element's normal state, and every
-   reveal is progressive enhancement: if the animation never runs, the content
-   is simply there. Nothing waits for JavaScript.
--------------------------------------------------------------------------- */
-
+/* --------------------------------- motion -------------------------------- */
 @keyframes enter-rise {
   from {
     opacity: 0;
@@ -160,7 +215,6 @@
   }
 }
 
-/* A hairline drawing itself out from the left. */
 @keyframes draw-x {
   from {
     transform: scaleX(0);
@@ -170,8 +224,6 @@
   }
 }
 
-/* The lockup being traced in from the left. clip-path rather than a transform:
-   the name has to be revealed through itself, not slid across the header. */
 @keyframes draw-lockup {
   from {
     clip-path: inset(0 100% 0 0);
@@ -179,38 +231,6 @@
   }
   to {
     clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
-}
-
-/* The horizon coming up: a shallow lift, not a scale from nothing. */
-@keyframes bloom-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Ambient. Eleven seconds, so the eye never finds the loop. */
-@keyframes breathe {
-  from {
-    opacity: 0.78;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes dot-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
     opacity: 1;
   }
 }
@@ -226,18 +246,27 @@
   }
 }
 
-/* Primary entrance: 700ms, decelerating. Long enough for a large element to
-   feel heavy, short enough that the page is never waiting on itself. */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
 @utility animate-rise {
   animation: enter-rise 700ms var(--ease-enter) both;
 }
 
-/* The headline, which is larger and therefore gets a little longer. */
 @utility animate-rise-lg {
   animation: enter-rise 820ms var(--ease-enter) both;
 }
 
-/* Secondary: panels and state changes. Short enough to read as feedback. */
 @utility animate-rise-ui {
   animation: enter-rise 420ms var(--ease-enter) both;
 }
@@ -250,40 +279,15 @@
   animation: enter-fade 260ms var(--ease-enter) both;
 }
 
-@utility animate-bloom {
-  animation: bloom-in 1200ms var(--ease-enter) both;
-}
-
-@utility breathe {
-  animation: breathe 11s var(--ease-move) infinite alternate;
-}
-
-@utility dot-pulse {
-  animation: dot-pulse 3.2s var(--ease-move) infinite;
-}
-
-/* Eyebrow rules draw themselves as they are reached, rather than appearing
-   with the text. Secondary, and tied to the same scroll timeline as .reveal. */
 .hairline {
   transform-origin: left center;
 }
 
-/* The header lockup draws itself on the first visit of a session, then stays
-   still. The class is added by an inline script that runs before the image is
-   parsed (see site-header.tsx), so the draw starts at first paint rather than
-   after hydration. No JavaScript, or no storage, means no class and a static
-   mark — which is the exact frame the animation ends on. */
 .logo-draw .logo-lockup {
   animation: draw-lockup 680ms var(--ease-enter) both;
 }
 
-/* Scroll-linked reveals, progressively enhanced.
-   Browsers without animation-timeline never run the animation, so content is
-   visible by default. Nothing here depends on JavaScript to become readable.
-
-   Stagger is expressed as a shift in the animation range rather than a delay:
-   scroll timelines ignore delays, and ranges are what the eye actually reads
-   as sequence. Four to six items land inside roughly half a second. */
+/* Scroll-linked reveals */
 @supports (animation-timeline: view()) {
   .reveal {
     animation: enter-rise 620ms var(--ease-enter) both;
@@ -317,8 +321,7 @@
   }
 }
 
-/* The header gains weight as the page moves under it. Scroll-linked, so it
-   tracks the finger exactly and costs nothing to run. */
+/* The header gains weight as the page moves under it */
 @supports (animation-timeline: scroll()) {
   .header-solidify::after {
     content: "";
@@ -326,15 +329,14 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: rgb(5 5 6 / 55%);
+    background: rgba(247, 243, 235, 0.85);
     opacity: 0;
     animation: enter-fade linear both;
     animation-timeline: scroll(root block);
-    animation-range: 0 200px;
+    animation-range: 0 160px;
   }
 }
 
-/* The mobile panel is a native <details>; this animates its arrival. */
 details[open] .menu-panel {
   animation: menu-in 220ms var(--ease-enter) both;
 }
@@ -342,11 +344,11 @@ details[open] .menu-panel {
 /* --------------------------------- base ---------------------------------- */
 html {
   background-color: var(--color-ink);
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  /* Anchor targets and keyboard focus clear the sticky header. Without this,
-     /contact#schools lands with the section heading fully behind the bar. */
   scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--color-hair-strong) transparent;
+  scrollbar-width: thin;
 }
 
 body {
@@ -358,52 +360,45 @@ body {
   overflow-x: hidden;
 }
 
-/* Browser surfaces ship with defaults that belong to no design system. These
-   are the cheap signals that the page was built rather than assembled. */
-html {
-  scrollbar-color: rgb(255 255 255 / 18%) transparent;
-  scrollbar-width: thin;
-}
-
 input,
 textarea,
 select {
-  caret-color: var(--color-fg);
+  caret-color: var(--color-accent);
 }
 
 ::selection {
-  background: rgb(255 255 255 / 88%);
-  color: #050506;
+  background: var(--color-accent-soft);
+  color: var(--color-fg);
 }
 
 :focus-visible {
-  outline: 2px solid rgb(255 255 255 / 65%);
-  outline-offset: 3px;
-  border-radius: 3px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Long-form pages (privacy, terms). At full container width these paragraphs
-   ran to about 87 characters. Measured in rem, not ch: Geist's wide zero makes
-   66ch resolve to 700px, which buys nothing. 34rem lands near 70 characters. */
+/* Long-form editorial pages */
 .rich-text {
   font-size: 1rem;
   line-height: 1.75;
-  max-width: 34rem;
+  max-width: 36rem;
   color: var(--color-fg-secondary);
 }
 .rich-text h2 {
+  font-family: var(--font-display);
   margin-top: 3rem;
   margin-bottom: 0.85rem;
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--color-fg);
 }
 .rich-text h3 {
+  font-family: var(--font-display);
   margin-top: 2rem;
   margin-bottom: 0.6rem;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 500;
   color: var(--color-fg);
 }
 .rich-text p,
@@ -411,8 +406,6 @@ select {
 .rich-text ol {
   margin-bottom: 1.1rem;
 }
-
-/* Long-form copy avoids a stranded last word where the engine supports it. */
 .rich-text p,
 .rich-text li {
   text-wrap: pretty;
@@ -431,17 +424,30 @@ select {
   margin-bottom: 0.45rem;
 }
 .rich-text a {
-  color: var(--color-fg);
+  color: var(--color-accent);
   text-decoration: underline;
-  text-decoration-color: var(--color-hair-strong);
+  text-decoration-color: var(--color-accent-soft);
   text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
 }
 .rich-text a:hover {
-  text-decoration-color: var(--color-fg);
+  text-decoration-color: var(--color-accent);
 }
 .rich-text strong {
   color: var(--color-fg);
   font-weight: 600;
+}
+
+/* Drop cap utility for editorial longform */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4rem;
+  line-height: 0.85;
+  margin-top: 0.15em;
+  margin-right: 0.15em;
+  color: var(--color-accent);
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -450,16 +456,11 @@ select {
   *::after {
     animation-duration: 0.001ms !important;
     animation-delay: 0ms !important;
-    /* Without this, an infinitely looping ambient would spin at 1000fps. */
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
 
-  /* Scroll-driven animations take their progress from the timeline, not from
-     animation-duration, so the override above never reaches them: a reveal
-     would still slide and fade for exactly the people who asked it not to.
-     Turn them off outright and leave every element in its final state. */
   .reveal,
   .hairline,
   .stagger > *,
