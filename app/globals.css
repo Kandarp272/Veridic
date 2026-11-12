@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Veridic design tokens
+   Black ground, chrome as the only accent, hairline rules, generous air.
+   Colour is deliberately absent: the brand lives in the logo's silver ramp.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #050506;
+  --color-ink-raised: #0b0b0e;
+  --color-ink-sunken: #030304;
+  --color-ink-soft: #111114;
+
+  --color-fg: #f4f5f7;
+  --color-fg-secondary: #a9adb6;
+  /* 4.6:1 on the page ground — AA at small sizes, and only just. Do not mute
+     this further: it is already the floor for labels and hints. */
+  --color-fg-muted: #7e838d;
+  /* Placeholders sit inside a field, so they get a step of their own: 5.3:1.
+     At 60% of fg-muted they had dropped to roughly 2:1, which is invisible on
+     a dim screen and fails AA outright. */
+  --color-fg-placeholder: #8d929c;
+
+  --color-hair: rgb(255 255 255 / 8%);
+  --color-hair-strong: rgb(255 255 255 / 16%);
+
+  /* Form errors. One warm hue, used for the message and the field border, and
+     never as the only signal: the copy always names the problem. */
+  --color-danger: #ffb4a8;
+
+  --color-silver-1: #ffffff;
+  --color-silver-2: #dde1e7;
+  --color-silver-3: #a8aeb8;
+  --color-silver-4: #6c727c;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Motion tokens. Names, not numbers, at every call site.
+     Entrances decelerate into rest; exits accelerate away; repositioning is
+     symmetric. Nothing that reads as a discrete event is ever linear. */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* --------------------------------- type ---------------------------------- */
+@utility text-display-1 {
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+@utility text-display-2 {
+  font-size: clamp(1.85rem, 3.5vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@utility text-display-3 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@utility text-lede {
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+}
+
+@utility text-micro {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* --------------------------------- effects ------------------------------- */
+@utility silver-text {
+  background-image: linear-gradient(178deg, #ffffff 8%, #e6e9ee 42%, #a9afb9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility grain {
+  background-image: url("/grain.png");
+  background-repeat: repeat;
+}
+
+/* --------------------------------- motion --------------------------------
+   Three layers, deliberately unequal:
+     primary   — the hero arriving, the one thing the eye follows
+     secondary — what settles just after it (eyebrows, stagger order, arrows)
+     ambient   — life that never asks for attention (horizon breath, status dot)
+
+   Only transform, opacity and clip-path are animated, so no frame here
+   touches layout. Every entrance ends at the element's normal state, and every
+   reveal is progressive enhancement: if the animation never runs, the content
+   is simply there. Nothing waits for JavaScript.
+-------------------------------------------------------------------------- */
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A hairline drawing itself out from the left. */
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The lockup being traced in from the left. clip-path rather than a transform:
+   the name has to be revealed through itself, not slid across the header. */
+@keyframes draw-lockup {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.6;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+/* The horizon coming up: a shallow lift, not a scale from nothing. */
+@keyframes bloom-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ambient. Eleven seconds, so the eye never finds the loop. */
+@keyframes breathe {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Primary entrance: 700ms, decelerating. Long enough for a large element to
+   feel heavy, short enough that the page is never waiting on itself. */
+@utility animate-rise {
+  animation: enter-rise 700ms var(--ease-enter) both;
+}
+
+/* The headline, which is larger and therefore gets a little longer. */
+@utility animate-rise-lg {
+  animation: enter-rise 820ms var(--ease-enter) both;
+}
+
+/* Secondary: panels and state changes. Short enough to read as feedback. */
+@utility animate-rise-ui {
+  animation: enter-rise 420ms var(--ease-enter) both;
+}
+
+@utility animate-fade {
+  animation: enter-fade 600ms var(--ease-enter) both;
+}
+
+@utility animate-fade-ui {
+  animation: enter-fade 260ms var(--ease-enter) both;
+}
+
+@utility animate-bloom {
+  animation: bloom-in 1200ms var(--ease-enter) both;
+}
+
+@utility breathe {
+  animation: breathe 11s var(--ease-move) infinite alternate;
+}
+
+@utility dot-pulse {
+  animation: dot-pulse 3.2s var(--ease-move) infinite;
+}
+
+/* Eyebrow rules draw themselves as they are reached, rather than appearing
+   with the text. Secondary, and tied to the same scroll timeline as .reveal. */
+.hairline {
+  transform-origin: left center;
+}
+
+/* The header lockup draws itself on the first visit of a session, then stays
+   still. The class is added by an inline script that runs before the image is
+   parsed (see site-header.tsx), so the draw starts at first paint rather than
+   after hydration. No JavaScript, or no storage, means no class and a static
+   mark — which is the exact frame the animation ends on. */
+.logo-draw .logo-lockup {
+  animation: draw-lockup 680ms var(--ease-enter) both;
+}
+
+/* Scroll-linked reveals, progressively enhanced.
+   Browsers without animation-timeline never run the animation, so content is
+   visible by default. Nothing here depends on JavaScript to become readable.
+
+   Stagger is expressed as a shift in the animation range rather than a delay:
+   scroll timelines ignore delays, and ranges are what the eye actually reads
+   as sequence. Four to six items land inside roughly half a second. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: enter-rise 620ms var(--ease-enter) both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 26%;
+  }
+
+  .hairline {
+    animation: draw-x 620ms var(--ease-enter) both;
+    animation-timeline: view();
+    animation-range: entry 18% cover 34%;
+  }
+
+  .stagger > .reveal {
+    animation-range: entry 2% cover 22%;
+  }
+  .stagger > :nth-child(2) {
+    animation-range: entry 5.5% cover 25.5%;
+  }
+  .stagger > :nth-child(3) {
+    animation-range: entry 9% cover 29%;
+  }
+  .stagger > :nth-child(4) {
+    animation-range: entry 12.5% cover 32.5%;
+  }
+  .stagger > :nth-child(5) {
+    animation-range: entry 16% cover 36%;
+  }
+  .stagger > :nth-child(6) {
+    animation-range: entry 19.5% cover 39.5%;
+  }
+}
+
+/* The header gains weight as the page moves under it. Scroll-linked, so it
+   tracks the finger exactly and costs nothing to run. */
+@supports (animation-timeline: scroll()) {
+  .header-solidify::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: rgb(5 5 6 / 55%);
+    opacity: 0;
+    animation: enter-fade linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 200px;
+  }
+}
+
+/* The mobile panel is a native <details>; this animates its arrival. */
+details[open] .menu-panel {
+  animation: menu-in 220ms var(--ease-enter) both;
+}
+
+/* --------------------------------- base ---------------------------------- */
+html {
+  background-color: var(--color-ink);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  /* Anchor targets and keyboard focus clear the sticky header. Without this,
+     /contact#schools lands with the section heading fully behind the bar. */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Browser surfaces ship with defaults that belong to no design system. These
+   are the cheap signals that the page was built rather than assembled. */
+html {
+  scrollbar-color: rgb(255 255 255 / 18%) transparent;
+  scrollbar-width: thin;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-fg);
+}
+
+::selection {
+  background: rgb(255 255 255 / 88%);
+  color: #050506;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 65%);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Long-form pages (privacy, terms). At full container width these paragraphs
+   ran to about 87 characters. Measured in rem, not ch: Geist's wide zero makes
+   66ch resolve to 700px, which buys nothing. 34rem lands near 70 characters. */
+.rich-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 34rem;
+  color: var(--color-fg-secondary);
+}
+.rich-text h2 {
+  margin-top: 3rem;
+  margin-bottom: 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+}
+.rich-text h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+.rich-text p,
+.rich-text ul,
+.rich-text ol {
+  margin-bottom: 1.1rem;
+}
+
+/* Long-form copy avoids a stranded last word where the engine supports it. */
+.rich-text p,
+.rich-text li {
+  text-wrap: pretty;
+}
+.rich-text ul,
+.rich-text ol {
+  padding-left: 1.15rem;
+}
+.rich-text ul {
+  list-style: disc;
+}
+.rich-text ol {
+  list-style: decimal;
+}
+.rich-text li {
+  margin-bottom: 0.45rem;
+}
+.rich-text a {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--color-hair-strong);
+  text-underline-offset: 3px;
+}
+.rich-text a:hover {
+  text-decoration-color: var(--color-fg);
+}
+.rich-text strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    /* Without this, an infinitely looping ambient would spin at 1000fps. */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Scroll-driven animations take their progress from the timeline, not from
+     animation-duration, so the override above never reaches them: a reveal
+     would still slide and fade for exactly the people who asked it not to.
+     Turn them off outright and leave every element in its final state. */
+  .reveal,
+  .hairline,
+  .stagger > *,
+  .header-solidify::after,
+  .logo-draw .logo-lockup {
+    animation: none !important;
+  }
+}
