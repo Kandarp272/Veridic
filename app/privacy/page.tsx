@@ -14,9 +14,9 @@ const updated = "November 2026";
 export default function PrivacyPage() {
   return (
     <Container className="py-16 md:py-24">
-      <Eyebrow>Legal</Eyebrow>
-      <h1 className="text-display-1 mt-8 max-w-3xl text-balance">Privacy notice</h1>
-      <p className="text-lede mt-6 max-w-2xl text-fg-secondary">
+      <Eyebrow>LEGAL</Eyebrow>
+      <h1 className="font-display text-display-lg mt-6 max-w-3xl text-balance text-fg">Privacy notice</h1>
+      <p className="text-body-lg mt-6 max-w-2xl text-fg-secondary leading-relaxed">
         This site is run by {site.legalName} in {site.location.label}. It does not track you. Here is exactly what
         it does collect, and what happens to it.
       </p>

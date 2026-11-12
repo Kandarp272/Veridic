@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowLink, ButtonLink, Container, Eyebrow, Section, SectionHeading, StatusPill } from "@/components/ui";
-import { Horizon } from "@/components/horizon";
+import { ArrowLink, ButtonLink, Container, Eyebrow, IndexRow, Section, StatusPill } from "@/components/ui";
+import { Reveal } from "@/components/motion";
 import { product } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -29,100 +29,137 @@ const shippingTests = [
 export default function ProductsPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-hair">
-        <Horizon strength={0.7} />
-        <Container className="relative z-10 pb-28 pt-20 md:pt-28">
-          <Eyebrow className="animate-rise">Products</Eyebrow>
-          <h1 className="text-display-1 animate-rise mt-8 max-w-3xl text-balance" style={{ animationDelay: "80ms" }}>
-            Built to be used, not demonstrated.
-          </h1>
-          <p className="text-lede animate-rise mt-7 max-w-2xl text-fg-secondary" style={{ animationDelay: "160ms" }}>
-            Research leaves this lab as software. We would rather have one product running in fifty real
-            classrooms than five that look impressive in a deck.
-          </p>
+      {/* ---------------------------------------------------------------- head */}
+      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+        <Container className="relative z-10">
+          <Reveal>
+            <Eyebrow className="mb-6">PRODUCTS</Eyebrow>
+            <h1 className="font-display text-display-lg text-fg max-w-3xl text-balance">
+              Built to be used, not demonstrated.
+            </h1>
+            <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
+              Research leaves this lab as software. We would rather have one product running in fifty real
+              classrooms than five that look impressive in a deck.
+            </p>
+          </Reveal>
         </Container>
       </section>
 
-      <Section>
+      {/* ---------------------------------------------------------------- shipping test */}
+      <Section bordered>
         <Container>
-          <div className="grid gap-10 md:grid-cols-[0.7fr_1fr] md:gap-20">
-            <div className="reveal">
-              <Eyebrow className="mb-7">Shipping test</Eyebrow>
-              <h2 className="text-display-2 text-balance">Three questions before anything ships.</h2>
-            </div>
-            <div className="reveal">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <Reveal>
+              <Eyebrow className="mb-4">01 · SHIPPING TEST</Eyebrow>
+              <h2 className="font-display text-display-md text-fg text-balance">
+                Three questions before anything ships.
+              </h2>
+              <p className="mt-4 text-body text-fg-secondary leading-relaxed max-w-md">
+                The standard for what leaves the lab is not technical elegance. It is whether the people in the room are better off for it being there.
+              </p>
+            </Reveal>
+
+            <div>
               {shippingTests.map((test, i) => (
-                <div key={test.title} className="grid gap-3 border-t border-hair py-7 last:border-b md:grid-cols-[3rem_1fr]">
-                  <p className="text-micro text-fg-muted">{String(i + 1).padStart(2, "0")}</p>
-                  <div>
-                    <h3 className="text-base font-medium text-fg">{test.title}</h3>
-                    <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-fg-secondary">{test.body}</p>
-                  </div>
-                </div>
+                <Reveal key={test.title} delay={i * 70}>
+                  <IndexRow
+                    index={String(i + 1).padStart(2, "0")}
+                    title={test.title}
+                  >
+                    <p className="text-body text-fg-secondary leading-relaxed">{test.body}</p>
+                  </IndexRow>
+                </Reveal>
               ))}
             </div>
           </div>
         </Container>
       </Section>
 
+      {/* ---------------------------------------------------------------- shikshak sahayak */}
       <Section bordered>
         <Container>
-          <SectionHeading eyebrow="Shipped" title="The first one out." className="reveal" />
-
-          <article className="reveal mt-12 overflow-hidden rounded-2xl border border-hair-strong bg-ink-raised">
-            <div className="grid gap-10 p-8 md:p-12 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <StatusPill>{product.status}</StatusPill>
-                  <p className="text-micro text-fg-muted">{product.statusDetail}</p>
-                </div>
-
-                <h3 className="text-display-2 mt-6">{product.name}</h3>
-                <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-fg-secondary">{product.summary}</p>
-
-                <div className="mt-9 flex flex-wrap items-center gap-6">
-                  <ArrowLink href="/products/shikshak-sahayak">How it works</ArrowLink>
-                  <ArrowLink href={site.product.url} external>
-                    Visit the live site
-                  </ArrowLink>
-                </div>
-              </div>
-
-              <ul className="grid content-start gap-px self-start overflow-hidden rounded-xl bg-hair">
-                {product.capabilities.map((capability) => (
-                  <li key={capability.title} className="bg-ink px-5 py-4">
-                    <p className="text-sm font-medium text-fg">{capability.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-fg-muted">{capability.body}</p>
-                  </li>
-                ))}
-              </ul>
+          <Reveal>
+            <Eyebrow className="mb-4">02 · SHIPPED</Eyebrow>
+            <div className="flex flex-wrap items-center gap-3">
+              <StatusPill>ALPHA · 50 PILOT SCHOOLS · GUJARAT PRIORITY</StatusPill>
             </div>
-          </article>
+            <h2 className="font-display text-display-lg text-fg mt-5">{product.name}</h2>
+            <p className="font-display italic text-lg text-accent mt-2">{product.byline}</p>
+            <p className="mt-4 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
+              {product.summary}
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-6">
+              <ArrowLink href="/products/shikshak-sahayak">How it works</ArrowLink>
+              <ArrowLink href={site.product.url} external>
+                Visit the live site
+              </ArrowLink>
+            </div>
+          </Reveal>
+
+          {/* Capabilities feature definition list */}
+          <div className="mt-14 divide-y divide-hair border-y border-hair">
+            {product.capabilities.map((cap, i) => (
+              <Reveal key={cap.title} delay={i * 60}>
+                <div className="py-7 md:py-8 group transition-colors duration-200 hover:bg-accent-wash/30 px-4 -mx-4 rounded-lg">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display text-title text-fg group-hover:text-accent-deep transition-colors">
+                      {cap.title}
+                    </h3>
+                    <span className="font-mono text-eyebrow text-fg-muted uppercase">0{i + 1}</span>
+                  </div>
+                  <p className="mt-2.5 text-body text-fg-secondary leading-relaxed">
+                    {cap.body}
+                  </p>
+                  <p className="mt-3 text-small text-fg-muted italic border-l-2 border-hair-strong pl-3">
+                    {cap.detail}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </Container>
       </Section>
 
+      {/* ---------------------------------------------------------------- in development */}
       <Section bordered>
         <Container>
-          <div className="reveal grid gap-8 md:grid-cols-[0.7fr_1fr] md:gap-20">
-            <div>
-              <Eyebrow className="mb-7">In the lab</Eyebrow>
-              <h2 className="text-display-2 text-balance">The next one is not public yet.</h2>
-            </div>
-            <div className="space-y-5 text-[1.0625rem] leading-relaxed text-fg-secondary">
-              <p>
-                There is a second product in development, and it stays unnamed until it does something useful
-                reliably. We are not going to put a logo on a promise.
-              </p>
-              <p>
-                If you want to know when that changes, or you are working on a problem that belongs on our list,
-                write to us.
-              </p>
-              <div className="pt-2">
-                <ButtonLink href="/contact" variant="secondary">
-                  Get in touch
-                </ButtonLink>
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20 items-start">
+            <Reveal>
+              <Eyebrow className="mb-4">03 · IN THE LAB</Eyebrow>
+              <h2 className="font-display text-display-md text-fg text-balance">
+                The next one is not public yet.
+              </h2>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <div className="rounded-2xl border border-hair bg-ink-soft p-8 md:p-10 shadow-warm-sm">
+                <div className="flex items-center justify-between border-b border-hair pb-4">
+                  <StatusPill>IN DEVELOPMENT</StatusPill>
+                  <span className="font-mono text-xs text-fg-muted uppercase">CONFIDENTIAL</span>
+                </div>
+
+                <div className="my-6">
+                  <div className="font-display text-2xl tracking-widest text-fg-muted flex items-center gap-2 select-none">
+                    <span>••••••••••</span>
+                    <span className="text-xs font-mono uppercase text-fg-placeholder tracking-normal">(Name redacted)</span>
+                  </div>
+                  <p className="mt-4 text-body text-fg-secondary leading-relaxed">
+                    There is a second product in development, and it stays unnamed until it does something useful
+                    reliably. We are not going to put a logo on a promise.
+                  </p>
+                  <p className="mt-3 text-body text-fg-secondary leading-relaxed">
+                    If you want to know when that changes, or you are working on a problem that belongs on our list,
+                    write to us.
+                  </p>
+                </div>
+
+                <div className="pt-2">
+                  <ButtonLink href="/contact" variant="secondary">
+                    Get in touch
+                  </ButtonLink>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </Section>

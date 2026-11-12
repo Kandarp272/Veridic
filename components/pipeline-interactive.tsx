@@ -431,7 +431,7 @@ export function PipelineInteractive() {
 
   return (
     <div
-      className="relative rounded-2xl border border-hair-strong bg-ink-raised/70 p-5 md:p-8 backdrop-blur-xl shadow-2xl"
+      className="relative rounded-2xl border border-hair bg-ink-soft p-5 md:p-8 shadow-warm-md"
       onKeyDown={handleKeyDown}
       tabIndex={0}
       aria-label="Interactive 4-Stage Architecture Pipeline Visualizer"
@@ -440,10 +440,10 @@ export function PipelineInteractive() {
       <div className="flex flex-col gap-4 border-b border-hair pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex size-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex size-2 rounded-full bg-accent animate-pulse" />
             <span className="text-micro font-mono text-fg-muted">Pipeline Explorer // Architecture Deep Dive</span>
           </div>
-          <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-fg md:text-xl">
+          <h3 className="mt-1.5 font-display text-lg font-semibold tracking-tight text-fg md:text-xl">
             On-Device Execution Topology
           </h3>
         </div>
@@ -456,15 +456,15 @@ export function PipelineInteractive() {
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono font-medium transition-all duration-200 border",
               isSimulating
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                : "border-hair bg-ink-soft text-fg-secondary hover:border-white/20 hover:text-fg"
+                ? "border-accent/40 bg-accent-soft text-accent-deep shadow-warm-sm"
+                : "border-hair-strong bg-ink-raised text-fg-secondary hover:border-accent hover:text-accent-deep"
             )}
             aria-pressed={isSimulating}
           >
             <span
               className={cn(
                 "size-1.5 rounded-full",
-                isSimulating ? "bg-emerald-400 animate-ping" : "bg-fg-muted"
+                isSimulating ? "bg-accent animate-ping" : "bg-fg-muted"
               )}
             />
             {isSimulating ? "Simulating Feed..." : "Simulate Flow"}
@@ -478,7 +478,7 @@ export function PipelineInteractive() {
                 setSelectedNodeIndex(0);
               }}
               disabled={activeStageIndex === 0}
-              className="inline-flex size-8 items-center justify-center rounded-lg border border-hair bg-ink-soft text-fg-secondary transition hover:border-white/20 hover:text-fg disabled:opacity-30 disabled:pointer-events-none"
+              className="inline-flex size-8 items-center justify-center rounded-lg border border-hair-strong bg-ink-raised text-fg-secondary transition hover:border-accent hover:text-accent-deep disabled:opacity-30 disabled:pointer-events-none"
               aria-label="Previous pipeline stage"
             >
               ←
@@ -490,7 +490,7 @@ export function PipelineInteractive() {
                 setSelectedNodeIndex(0);
               }}
               disabled={activeStageIndex === PIPELINE_STAGES.length - 1}
-              className="inline-flex size-8 items-center justify-center rounded-lg border border-hair bg-ink-soft text-fg-secondary transition hover:border-white/20 hover:text-fg disabled:opacity-30 disabled:pointer-events-none"
+              className="inline-flex size-8 items-center justify-center rounded-lg border border-hair-strong bg-ink-raised text-fg-secondary transition hover:border-accent hover:text-accent-deep disabled:opacity-30 disabled:pointer-events-none"
               aria-label="Next pipeline stage"
             >
               →
@@ -507,11 +507,11 @@ export function PipelineInteractive() {
 
           {/* Animated Glowing Data Pulse along the rail */}
           <div
-            className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-white to-transparent transition-all duration-500 ease-out pointer-events-none"
+            className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent transition-all duration-500 ease-out pointer-events-none opacity-80"
             style={{
               left: `${Math.max(0, pulsePosition - 10)}%`,
               width: "20%",
-              boxShadow: "0 0 16px rgba(255, 255, 255, 0.8)",
+              boxShadow: "0 0 12px rgba(188, 90, 40, 0.5)",
             }}
           />
 
@@ -531,7 +531,7 @@ export function PipelineInteractive() {
                   }}
                   className={cn(
                     "group relative flex flex-col items-center text-center transition-all duration-200 focus:outline-none",
-                    isActive ? "scale-100" : "opacity-70 hover:opacity-100"
+                    isActive ? "scale-100" : "opacity-75 hover:opacity-100"
                   )}
                   aria-selected={isActive}
                   role="tab"
@@ -541,10 +541,10 @@ export function PipelineInteractive() {
                     className={cn(
                       "flex size-9 items-center justify-center rounded-full border text-xs font-mono font-semibold transition-all duration-300 md:size-10",
                       isActive
-                        ? "border-white bg-fg text-ink shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-110"
+                        ? "border-accent bg-accent-deep text-[#FBF8F1] shadow-warm-sm scale-110"
                         : isPast
-                        ? "border-white/40 bg-ink-soft text-fg-secondary"
-                        : "border-hair-strong bg-ink-sunken text-fg-muted group-hover:border-white/30"
+                        ? "border-accent/40 bg-accent-wash text-accent-deep"
+                        : "border-hair-strong bg-ink-sunken text-fg-muted group-hover:border-accent/40"
                     )}
                   >
                     {stage.stepNumber}
@@ -564,7 +564,7 @@ export function PipelineInteractive() {
                       className={cn(
                         "mt-1 inline-block rounded-full px-2 py-0.5 text-[0.625rem] font-mono tracking-wider uppercase border",
                         isActive
-                          ? "border-white/30 bg-white/10 text-fg"
+                          ? "border-accent/30 bg-accent-soft text-accent-deep"
                           : "border-hair bg-transparent text-fg-muted"
                       )}
                     >
@@ -589,30 +589,30 @@ export function PipelineInteractive() {
       </div>
 
       {/* Main Stage Detail Container */}
-      <div className="mt-8 rounded-xl border border-hair bg-ink-sunken/80 p-5 md:p-7 backdrop-blur-md">
+      <div className="mt-8 rounded-xl border border-hair bg-ink-raised p-5 md:p-7 shadow-warm-sm">
         {/* Stage Title and Summary */}
         <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="text-micro font-mono text-fg-muted">STAGE {activeStage.stepNumber}</span>
               <span className="text-fg-muted">/</span>
-              <span className="text-micro font-mono text-emerald-400">{activeStage.badge}</span>
+              <span className="text-micro font-mono text-accent-deep font-semibold">{activeStage.badge}</span>
             </div>
-            <h4 className="mt-1 text-xl font-semibold text-fg md:text-2xl">{activeStage.title}</h4>
-            <p className="mt-1 text-sm font-medium text-fg-secondary">{activeStage.tagline}</p>
-            <p className="mt-3 text-sm leading-relaxed text-fg-secondary/90">{activeStage.summary}</p>
+            <h4 className="mt-1 font-display text-xl font-semibold text-fg md:text-2xl">{activeStage.title}</h4>
+            <p className="mt-1 text-sm font-medium text-accent italic">{activeStage.tagline}</p>
+            <p className="mt-3 text-sm leading-relaxed text-fg-secondary">{activeStage.summary}</p>
           </div>
 
           {/* Quick Platform Badge */}
-          <div className="mt-3 flex shrink-0 items-center gap-2 rounded-lg border border-hair bg-ink-raised px-3 py-2 text-xs font-mono text-fg-muted md:mt-0">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
+          <div className="mt-3 flex shrink-0 items-center gap-2 rounded-lg border border-hair bg-ink-soft px-3 py-2 text-xs font-mono text-fg-muted md:mt-0">
+            <span className="size-1.5 rounded-full bg-accent" />
             <span>Target: ₹8,000 Android SoC</span>
           </div>
         </div>
 
         {/* Live Stage Metrics Grid */}
         <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4">
-          <div className="rounded-xl border border-hair bg-ink-raised/60 p-4 transition-all duration-200 hover:border-white/20">
+          <div className="rounded-xl border border-hair bg-ink-soft p-4 transition-all duration-200 hover:border-hair-strong hover:shadow-warm-sm">
             <p className="text-[0.6875rem] font-mono tracking-wider uppercase text-fg-muted">Processing Latency</p>
             <div className="mt-1.5 flex items-baseline gap-1.5">
               <span className="text-2xl font-bold tracking-tight text-fg font-mono">{activeStage.metrics.latency.value}</span>
@@ -621,7 +621,7 @@ export function PipelineInteractive() {
             <p className="mt-1 text-xs text-fg-secondary">{activeStage.metrics.latency.desc}</p>
           </div>
 
-          <div className="rounded-xl border border-hair bg-ink-raised/60 p-4 transition-all duration-200 hover:border-white/20">
+          <div className="rounded-xl border border-hair bg-ink-soft p-4 transition-all duration-200 hover:border-hair-strong hover:shadow-warm-sm">
             <p className="text-[0.6875rem] font-mono tracking-wider uppercase text-fg-muted">Memory Footprint</p>
             <div className="mt-1.5 flex items-baseline gap-1.5">
               <span className="text-2xl font-bold tracking-tight text-fg font-mono">{activeStage.metrics.memory.value}</span>
@@ -630,7 +630,7 @@ export function PipelineInteractive() {
             <p className="mt-1 text-xs text-fg-secondary">{activeStage.metrics.memory.desc}</p>
           </div>
 
-          <div className="rounded-xl border border-hair bg-ink-raised/60 p-4 transition-all duration-200 hover:border-white/20">
+          <div className="rounded-xl border border-hair bg-ink-soft p-4 transition-all duration-200 hover:border-hair-strong hover:shadow-warm-sm">
             <p className="text-[0.6875rem] font-mono tracking-wider uppercase text-fg-muted">Data Payload Size</p>
             <div className="mt-1.5 flex items-baseline gap-1.5">
               <span className="text-2xl font-bold tracking-tight text-fg font-mono">{activeStage.metrics.payload.value}</span>
@@ -639,7 +639,7 @@ export function PipelineInteractive() {
             <p className="mt-1 text-xs text-fg-secondary">{activeStage.metrics.payload.desc}</p>
           </div>
 
-          <div className="rounded-xl border border-hair bg-ink-raised/60 p-4 transition-all duration-200 hover:border-white/20">
+          <div className="rounded-xl border border-hair bg-ink-soft p-4 transition-all duration-200 hover:border-hair-strong hover:shadow-warm-sm">
             <p className="text-[0.6875rem] font-mono tracking-wider uppercase text-fg-muted">Compute Acceleration</p>
             <div className="mt-1.5 flex items-baseline gap-1.5">
               <span className="text-2xl font-bold tracking-tight text-fg font-mono">{activeStage.metrics.compute.value}</span>
@@ -650,7 +650,7 @@ export function PipelineInteractive() {
         </div>
 
         {/* Visual Architectural Node Diagram */}
-        <div className="mt-8 rounded-xl border border-hair-strong bg-ink-raised/90 p-5 md:p-6">
+        <div className="mt-8 rounded-xl border border-hair bg-ink-soft p-5 md:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-hair pb-4">
             <div>
               <p className="text-micro font-mono text-fg-muted">Node Topology // Interactive Inspection</p>
@@ -670,10 +670,10 @@ export function PipelineInteractive() {
                   type="button"
                   onClick={() => setSelectedNodeIndex(nIdx)}
                   className={cn(
-                    "relative flex flex-col rounded-lg border p-4 text-left transition-all duration-200 focus:outline-none",
+                    "relative flex flex-col rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none",
                     isSelected
-                      ? "border-white bg-white/[0.08] shadow-[0_0_20px_rgba(255,255,255,0.1)] ring-1 ring-white/30"
-                      : "border-hair bg-ink-sunken/60 hover:border-white/25 hover:bg-white/[0.03]"
+                      ? "border-accent bg-accent-wash ring-1 ring-accent/30 shadow-warm-sm"
+                      : "border-hair bg-ink-raised hover:border-hair-strong hover:bg-accent-wash/30"
                   )}
                 >
                   {/* Top indicator tag */}
@@ -682,7 +682,7 @@ export function PipelineInteractive() {
                     <span
                       className={cn(
                         "rounded px-1.5 py-0.5 text-[0.625rem] font-mono",
-                        isSelected ? "bg-white text-ink font-semibold" : "bg-ink-soft text-fg-muted"
+                        isSelected ? "bg-accent-deep text-[#FBF8F1] font-semibold" : "bg-ink-sunken text-fg-muted"
                       )}
                     >
                       {node.type}
@@ -694,9 +694,9 @@ export function PipelineInteractive() {
                     {node.description}
                   </p>
 
-                  <div className="mt-3 pt-3 border-t border-hair/50 flex items-center justify-between text-[0.6875rem] font-mono text-emerald-400">
+                  <div className="mt-3 pt-3 border-t border-hair/50 flex items-center justify-between text-[0.6875rem] font-mono text-accent-deep">
                     <span className="truncate">{node.guarantee}</span>
-                    <span className="ml-1 text-fg-muted">›</span>
+                    <span className="ml-1 text-accent font-bold">›</span>
                   </div>
                 </button>
               );
@@ -705,14 +705,14 @@ export function PipelineInteractive() {
 
           {/* Node Inspector Callout Drawer */}
           {selectedNode && (
-            <div className="mt-5 rounded-lg border border-hair-strong bg-ink-sunken p-4 font-mono text-xs">
+            <div className="mt-5 rounded-xl border border-hair-strong bg-ink-sunken p-4 font-mono text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-emerald-400">●</span>
+                  <span className="text-accent">●</span>
                   <span className="font-semibold text-fg">{selectedNode.step} {selectedNode.name}</span>
                   <span className="text-fg-muted">// {selectedNode.type}</span>
                 </div>
-                <span className="rounded bg-white/10 px-2 py-0.5 text-[0.6875rem] text-fg">
+                <span className="rounded bg-accent-soft px-2 py-0.5 text-[0.6875rem] text-accent-deep font-semibold">
                   Guarantee: {selectedNode.guarantee}
                 </span>
               </div>
@@ -726,7 +726,7 @@ export function PipelineInteractive() {
                 </div>
                 <div>
                   <p className="text-[0.6875rem] uppercase text-fg-muted tracking-wider">Telemetry Signature</p>
-                  <div className="mt-1 overflow-x-auto rounded bg-ink-soft/90 p-2 text-[0.6875rem] text-silver-2 border border-hair">
+                  <div className="mt-1 overflow-x-auto rounded bg-ink-raised p-2 text-[0.6875rem] text-fg-secondary border border-hair">
                     <code>{selectedNode.sampleData}</code>
                   </div>
                 </div>
@@ -739,25 +739,25 @@ export function PipelineInteractive() {
         <div className="mt-8">
           <div className="mb-4">
             <p className="text-micro font-mono text-fg-muted">Architectural Contrast</p>
-            <h4 className="text-base font-semibold text-fg md:text-lg">
+            <h4 className="font-display text-base font-semibold text-fg md:text-lg">
               Cloud Reliance vs. On-Device Reality
             </h4>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             {/* Conventional Cloud Approach Card */}
-            <div className="rounded-xl border border-red-500/20 bg-gradient-to-b from-red-950/10 to-transparent p-5">
-              <div className="flex items-center justify-between border-b border-red-500/20 pb-3">
+            <div className="rounded-xl border border-danger/25 bg-danger/[0.04] p-5">
+              <div className="flex items-center justify-between border-b border-danger/20 pb-3">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase text-red-400">
-                    <span className="size-1.5 rounded-full bg-red-400" />
+                  <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase text-danger font-semibold">
+                    <span className="size-1.5 rounded-full bg-danger" />
                     {activeStage.contrast.conventional.heading}
                   </span>
                   <p className="mt-0.5 text-xs text-fg-muted">
                     {activeStage.contrast.conventional.subheading}
                   </p>
                 </div>
-                <span className="rounded bg-red-500/10 px-2 py-0.5 text-[0.625rem] font-mono text-red-300">
+                <span className="rounded bg-danger/10 px-2 py-0.5 text-[0.625rem] font-mono text-danger font-semibold">
                   FRAGILE
                 </span>
               </div>
@@ -765,7 +765,7 @@ export function PipelineInteractive() {
               <ul className="mt-4 space-y-2.5">
                 {activeStage.contrast.conventional.points.map((pt, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs leading-relaxed text-fg-secondary">
-                    <span className="mt-1 text-red-400/80">✕</span>
+                    <span className="mt-1 text-danger font-bold">✕</span>
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -773,18 +773,18 @@ export function PipelineInteractive() {
             </div>
 
             {/* Shikshak Sahayak On-Device Card */}
-            <div className="rounded-xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950/15 to-transparent p-5 shadow-[0_0_30px_rgba(16,185,129,0.05)]">
-              <div className="flex items-center justify-between border-b border-emerald-500/30 pb-3">
+            <div className="rounded-xl border border-accent/30 bg-accent-wash/50 p-5 shadow-warm-sm">
+              <div className="flex items-center justify-between border-b border-accent/25 pb-3">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase text-emerald-400">
-                    <span className="size-1.5 rounded-full bg-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase text-accent-deep font-semibold">
+                    <span className="size-1.5 rounded-full bg-accent" />
                     {activeStage.contrast.onDevice.heading}
                   </span>
                   <p className="mt-0.5 text-xs text-fg-muted">
                     {activeStage.contrast.onDevice.subheading}
                   </p>
                 </div>
-                <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[0.625rem] font-mono text-emerald-300">
+                <span className="rounded bg-accent-soft px-2 py-0.5 text-[0.625rem] font-mono text-accent-deep font-semibold">
                   AIR-GAPPED
                 </span>
               </div>
@@ -792,7 +792,7 @@ export function PipelineInteractive() {
               <ul className="mt-4 space-y-2.5">
                 {activeStage.contrast.onDevice.points.map((pt, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs leading-relaxed text-fg">
-                    <span className="mt-1 text-emerald-400">✓</span>
+                    <span className="mt-1 text-accent font-bold">✓</span>
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -806,7 +806,7 @@ export function PipelineInteractive() {
           <p className="text-micro font-mono text-fg-muted mb-4">Hardware Specifications & Benchmarks</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {activeStage.technicalSpecs.map((spec, sIdx) => (
-              <div key={sIdx} className="rounded-lg border border-hair bg-ink-raised/40 p-3">
+              <div key={sIdx} className="rounded-lg border border-hair bg-ink-soft p-3">
                 <p className="text-[0.6875rem] font-mono text-fg-muted">{spec.label}</p>
                 <p className="mt-1 text-xs font-semibold text-fg">{spec.value}</p>
                 <p className="mt-0.5 text-[0.6875rem] text-fg-secondary">{spec.hint}</p>

@@ -6,8 +6,12 @@ import { cn } from "@/lib/cn";
 type Status = "idle" | "sending" | "sent" | "error";
 type FieldErrors = Record<string, string>;
 
+/**
+ * Editorial input base: transparent background, bottom hairline border only,
+ * transitions to terracotta accent on focus.
+ */
 const inputBase =
-  "w-full rounded-lg border bg-ink/70 px-4 py-3 text-sm text-fg transition-colors duration-150 ease-enter placeholder:text-fg-placeholder focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+  "w-full bg-transparent border-0 border-b border-hair-strong px-0 py-3 text-base sm:text-sm text-fg placeholder:text-fg-placeholder transition-colors duration-200 ease-enter focus:outline-none focus:border-accent focus:ring-0";
 
 function FieldShell({
   id,
@@ -25,8 +29,8 @@ function FieldShell({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className="text-xs uppercase tracking-[0.12em] text-fg-secondary">
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <label htmlFor={id} className="font-mono text-[0.72rem] tracking-[0.18em] uppercase text-fg-muted">
         {label}
       </label>
       {children}
@@ -36,7 +40,7 @@ function FieldShell({
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-danger">
+        <p id={`${id}-error`} className="text-xs text-danger font-medium">
           {error}
         </p>
       ) : null}
@@ -45,14 +49,14 @@ function FieldShell({
 }
 
 function borderClass(error?: string) {
-  return error ? "border-danger/60" : "border-hair-strong focus:border-white/40";
+  return error ? "border-danger focus:border-danger" : "border-hair-strong focus:border-accent";
 }
 
 /**
  * Failed validation announces itself once, at the top of the form, and takes
  * focus so a keyboard or screen-reader user is not left on the submit button
  * guessing. Each line links to the field it belongs to; the inline errors stay
- * exactly where they were. The summary is orientation, not a replacement.
+ * exactly where they were.
  */
 function ErrorSummary({
   refEl,
@@ -74,7 +78,7 @@ function ErrorSummary({
       tabIndex={-1}
       role="alert"
       aria-labelledby={`${uid}-summary`}
-      className="rounded-lg border border-danger/40 bg-danger/[0.06] p-4"
+      className="rounded-xl border border-danger/30 bg-danger/[0.05] p-5 focus:outline-none focus:ring-2 focus:ring-danger/30"
     >
       <h3 id={`${uid}-summary`} className="text-sm font-medium text-fg">
         {entries.length === 1 ? "One field needs attention" : `${entries.length} fields need attention`}
@@ -84,7 +88,7 @@ function ErrorSummary({
           <li key={key}>
             <a
               href={`#${uid}-${key}`}
-              className="text-sm text-fg-secondary underline decoration-danger/60 underline-offset-4 transition-colors hover:text-fg"
+              className="text-sm text-fg-secondary underline decoration-danger/50 underline-offset-4 transition-colors hover:text-danger"
             >
               {errors[key]}
             </a>
@@ -155,11 +159,11 @@ function SubmitButton({ status }: { status: Status }) {
     <button
       type="submit"
       disabled={sending}
-      className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-ink transition duration-200 ease-enter hover:bg-silver-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+      className="group relative inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] bg-accent-deep px-7 py-3.5 text-[15px] font-medium text-[#FBF8F1] shadow-warm-sm transition-all duration-200 ease-enter hover:bg-[#7C3512] hover:shadow-terracotta hover:-translate-y-px active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {sending ? "Sending…" : "Send message"}
       {!sending ? (
-        <span aria-hidden="true" className="translate-y-px transition-transform duration-200 group-hover:translate-x-0.5">
+        <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
           →
         </span>
       ) : null}
@@ -174,7 +178,7 @@ function StatusLine({ status, message }: { status: Status; message: string | nul
       role="status"
       aria-live="polite"
       className={cn(
-        "animate-fade-ui min-h-5 text-sm",
+        "min-h-5 text-sm transition-opacity duration-200",
         status === "error" ? "text-danger" : "text-fg-secondary",
       )}
     >
@@ -185,10 +189,20 @@ function StatusLine({ status, message }: { status: Status; message: string | nul
 
 function SentPanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="animate-rise-ui rounded-2xl border border-hair-strong bg-ink-raised p-8" role="status">
-      <p className="text-micro text-fg-muted">Received</p>
-      <h3 className="text-display-3 mt-4">{title}</h3>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-fg-secondary">{children}</p>
+    <div className="rounded-2xl border border-hair bg-ink-soft p-8 md:p-10 shadow-warm-sm" role="status">
+      <p className="font-mono text-[0.72rem] tracking-[0.18em] uppercase text-accent">RECEIVED</p>
+      <h3 className="font-display text-display-md text-fg mt-3">{title}</h3>
+      <p className="mt-3 max-w-md text-body leading-relaxed text-fg-secondary">{children}</p>
+    </div>
+  );
+}
+
+function SelectChevron() {
+  return (
+    <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-accent" aria-hidden="true">
+      <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </div>
   );
 }
@@ -214,16 +228,16 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot />
       <ErrorSummary
         refEl={summaryRef}
         errors={errors}
-        order={["name", "email", "message"]}
+        order={["name", "email", "organisation", "reason", "message"]}
         uid={uid}
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <FieldShell id={`${uid}-name`} label="Your name" error={errors.name}>
           <input
             id={`${uid}-name`}
@@ -253,7 +267,7 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
         </FieldShell>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <FieldShell id={`${uid}-organisation`} label="School or organisation" hint="Optional">
           <input
             id={`${uid}-organisation`}
@@ -267,20 +281,23 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
         </FieldShell>
 
         <FieldShell id={`${uid}-reason`} label="Reason for writing" error={errors.reason}>
-          <select
-            id={`${uid}-reason`}
-            name="reason"
-            defaultValue={defaultReason ?? "Pilot a product"}
-            aria-invalid={Boolean(errors.reason)}
-            aria-describedby={errors.reason ? `${uid}-reason-error` : undefined}
-            className={cn(inputBase, borderClass(errors.reason), "appearance-none pr-10")}
-          >
-            {REASONS.map((reason) => (
-              <option key={reason} value={reason} className="bg-ink text-fg">
-                {reason}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id={`${uid}-reason`}
+              name="reason"
+              defaultValue={defaultReason ?? "Pilot a product"}
+              aria-invalid={Boolean(errors.reason)}
+              aria-describedby={errors.reason ? `${uid}-reason-error` : undefined}
+              className={cn(inputBase, borderClass(errors.reason), "appearance-none pr-8 cursor-pointer")}
+            >
+              {REASONS.map((reason) => (
+                <option key={reason} value={reason} className="bg-ink-soft text-fg">
+                  {reason}
+                </option>
+              ))}
+            </select>
+            <SelectChevron />
+          </div>
         </FieldShell>
       </div>
 
@@ -297,16 +314,14 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
         />
       </FieldShell>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4 pt-2">
         <SubmitButton status={status} />
-        {/* The summary already announced these errors; this line is for the
-            failures that have no field to point at. */}
         {Object.keys(errors).length === 0 ? <StatusLine status={status} message={message} /> : null}
       </div>
 
       <p className="text-xs leading-relaxed text-fg-muted">
         We use what you send only to reply to you. See the{" "}
-        <a href="/privacy" className="text-fg-secondary underline decoration-white/25 underline-offset-4 hover:text-fg">
+        <a href="/privacy" className="text-fg-secondary underline decoration-hair-strong underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">
           privacy notice
         </a>
         .
@@ -336,7 +351,7 @@ export function ApplyForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot />
       <ErrorSummary
         refEl={summaryRef}
@@ -345,7 +360,7 @@ export function ApplyForm() {
         uid={uid}
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <FieldShell id={`${uid}-name`} label="Your name" error={errors.name}>
           <input
             id={`${uid}-name`}
@@ -375,22 +390,25 @@ export function ApplyForm() {
         </FieldShell>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <FieldShell id={`${uid}-area`} label="Where you fit" error={errors.area}>
-          <select
-            id={`${uid}-area`}
-            name="area"
-            defaultValue="Applied ML"
-            aria-invalid={Boolean(errors.area)}
-            aria-describedby={errors.area ? `${uid}-area-error` : undefined}
-            className={cn(inputBase, borderClass(errors.area), "appearance-none pr-10")}
-          >
-            {AREAS.map((area) => (
-              <option key={area} value={area} className="bg-ink text-fg">
-                {area}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id={`${uid}-area`}
+              name="area"
+              defaultValue="Applied ML"
+              aria-invalid={Boolean(errors.area)}
+              aria-describedby={errors.area ? `${uid}-area-error` : undefined}
+              className={cn(inputBase, borderClass(errors.area), "appearance-none pr-8 cursor-pointer")}
+            >
+              {AREAS.map((area) => (
+                <option key={area} value={area} className="bg-ink-soft text-fg">
+                  {area}
+                </option>
+              ))}
+            </select>
+            <SelectChevron />
+          </div>
         </FieldShell>
 
         <FieldShell
@@ -430,16 +448,14 @@ export function ApplyForm() {
         />
       </FieldShell>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4 pt-2">
         <SubmitButton status={status} />
-        {/* The summary already announced these errors; this line is for the
-            failures that have no field to point at. */}
         {Object.keys(errors).length === 0 ? <StatusLine status={status} message={message} /> : null}
       </div>
 
       <p className="text-xs leading-relaxed text-fg-muted">
         Applications are read by the team, kept for six months, and used for nothing else. See the{" "}
-        <a href="/privacy" className="text-fg-secondary underline decoration-white/25 underline-offset-4 hover:text-fg">
+        <a href="/privacy" className="text-fg-secondary underline decoration-hair-strong underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">
           privacy notice
         </a>
         .

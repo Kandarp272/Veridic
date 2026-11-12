@@ -253,21 +253,24 @@ export function StatCell({
   className,
 }: {
   label: string;
-  value?: string;
+  value?: string | number;
   numericValue?: number;
   prefix?: string;
   suffix?: string;
   footnote: string;
   className?: string;
 }) {
+  const num = numericValue ?? (typeof value === "number" ? value : undefined);
+  const str = typeof value === "string" ? value : undefined;
+
   return (
     <div className={cn("p-6 md:p-8 flex flex-col justify-between", className)}>
       <p className="text-eyebrow text-fg-muted font-mono">{label}</p>
       <div className="my-5 font-display text-display-lg text-fg font-medium tracking-tight">
-        {numericValue !== undefined ? (
-          <CountUp value={numericValue} prefix={prefix} suffix={suffix} />
+        {num !== undefined ? (
+          <CountUp value={num} prefix={prefix} suffix={suffix} />
         ) : (
-          <span>{value}</span>
+          <span>{str}</span>
         )}
       </div>
       <p className="text-small text-fg-secondary leading-relaxed">{footnote}</p>

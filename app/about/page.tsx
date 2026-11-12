@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowLink, ButtonLink, Container, DetailRow, Eyebrow, Section, SectionHeading } from "@/components/ui";
-import { Horizon } from "@/components/horizon";
+import { ArrowLink, ButtonLink, Container, Eyebrow, IndexRow, Section } from "@/components/ui";
+import { Reveal } from "@/components/motion";
 import { principles } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -19,98 +19,148 @@ const facts = [
   ["Writing", site.contact.email],
 ];
 
+const whoWeHearFrom = [
+  {
+    index: "01",
+    title: "Schools",
+    body: "Schools who want their classrooms to work better. We deploy alongside teachers and build for low-cost hardware.",
+  },
+  {
+    index: "02",
+    title: "Researchers",
+    body: "Researchers with a problem that our constraints would make more interesting. Datasets, edge perception, and Indian-language speech.",
+  },
+  {
+    index: "03",
+    title: "Engineers",
+    body: "Engineers who would rather see their model in a real room than on a leaderboard.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-hair">
-        <Horizon strength={0.75} />
-        <Container className="relative z-10 pb-28 pt-20 md:pt-28">
-          <Eyebrow className="animate-rise">About</Eyebrow>
-          <h1 className="text-display-1 animate-rise mt-8 max-w-4xl text-balance" style={{ animationDelay: "80ms" }}>
-            A small lab with a shipping habit.
-          </h1>
-          <p className="text-lede animate-rise mt-7 max-w-2xl text-fg-secondary" style={{ animationDelay: "160ms" }}>
-            {site.name} is an applied AI research lab in {site.location.label}. We build for the conditions that
-            exist here — the hardware, the bandwidth, the languages — and we treat shipping as part of the method
-            rather than the reward for it.
-          </p>
+      {/* ---------------------------------------------------------------- head */}
+      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+        <Container className="relative z-10">
+          <Reveal>
+            <Eyebrow className="mb-6">ABOUT</Eyebrow>
+            <h1 className="font-display text-display-lg text-fg max-w-4xl text-balance">
+              A small lab with a shipping habit.
+            </h1>
+            <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
+              {site.name} is an applied AI research lab in {site.location.label}. We build for the conditions that
+              exist here — the hardware, the bandwidth, the languages — and we treat shipping as part of the method
+              rather than the reward for it.
+            </p>
+          </Reveal>
         </Container>
       </section>
 
+      {/* ---------------------------------------------------------------- story & facts */}
       <Section>
         <Container>
-          <div className="grid gap-12 md:grid-cols-[1fr_0.8fr] md:gap-20">
-            <div className="reveal space-y-6 text-[1.0625rem] leading-relaxed text-fg-secondary">
-              <p>
-                The lab began with a straightforward observation: a great deal of applied AI in India is built
-                somewhere else, for someone else, and then adapted on arrival. The adaptation is where the value
-                leaks out — a model tuned on ideal footage, an interface that assumes a fast connection, a product
-                that assumes the user reads English comfortably.
-              </p>
-              <p>
-                So we inverted it. Our research threads start from a place and a problem, and the constraint is
-                never negotiable. That is why on-device inference is a research topic here rather than an
-                optimisation pass, and why speech work includes the way people actually switch languages
-                mid-sentence.
-              </p>
-              <p>
-                The commercial side follows the same logic. We sell products to the people who use them, not
-                research hours to whoever will fund them. It keeps the work honest: if it does not survive contact
-                with a real room, it does not survive here either.
-              </p>
-            </div>
+          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 items-start">
+            <Reveal>
+              <div className="space-y-6 text-body-lg leading-relaxed text-fg-secondary max-w-[64ch]">
+                <p className="drop-cap">
+                  The lab began with a straightforward observation: a great deal of applied AI in India is built
+                  somewhere else, for someone else, and then adapted on arrival. The adaptation is where the value
+                  leaks out — a model tuned on ideal footage, an interface that assumes a fast connection, a product
+                  that assumes the user reads English comfortably.
+                </p>
+                <p>
+                  So we inverted it. Our research threads start from a place and a problem, and the constraint is
+                  never negotiable. That is why on-device inference is a research topic here rather than an
+                  optimisation pass, and why speech work includes the way people actually switch languages
+                  mid-sentence.
+                </p>
+                <p>
+                  The commercial side follows the same logic. We sell products to the people who use them, not
+                  research hours to whoever will fund them. It keeps the work honest: if it does not survive contact
+                  with a real room, it does not survive here either.
+                </p>
+              </div>
+            </Reveal>
 
-            <div className="reveal">
-              <dl className="rounded-xl border border-hair bg-ink-raised p-7">
-                <p className="text-micro text-fg-muted">Company</p>
-                <div className="mt-5 space-y-5">
+            <Reveal delay={120}>
+              <div className="rounded-2xl border border-hair bg-ink-soft p-8 shadow-warm-sm">
+                <p className="font-mono text-eyebrow text-fg-muted uppercase tracking-wider">Company Information</p>
+                <dl className="mt-6 divide-y divide-hair">
                   {facts.map(([label, value]) => (
-                    <div key={label} className="grid gap-1 border-t border-hair pt-5 first:border-0 first:pt-0">
-                      <dt className="text-xs uppercase tracking-[0.14em] text-fg-muted">{label}</dt>
-                      <dd className="text-sm leading-relaxed text-fg-secondary">{value}</dd>
+                    <div key={label} className="py-4 first:pt-0 last:pb-0 grid grid-cols-[6rem_1fr] gap-4 items-baseline">
+                      <dt className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">{label}</dt>
+                      <dd className="text-body font-medium text-fg">{value}</dd>
                     </div>
                   ))}
-                </div>
-              </dl>
-              <p className="mt-4 text-xs leading-relaxed text-fg-muted">
-                Company registration details are available on request and appear on every invoice we issue.
-              </p>
-            </div>
+                </dl>
+                <p className="mt-6 pt-4 border-t border-hair text-xs leading-relaxed text-fg-muted">
+                  Company registration details are available on request and appear on every invoice we issue.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </Section>
 
+      {/* ---------------------------------------------------------------- principles */}
       <Section bordered>
         <Container>
-          <SectionHeading eyebrow="Operating principles" title="What we hold to." className="reveal" />
+          <Reveal>
+            <Eyebrow className="mb-4">02 · OPERATING PRINCIPLES</Eyebrow>
+            <h2 className="font-display text-display-md text-fg text-balance">What we hold to.</h2>
+          </Reveal>
 
-          <div className="mt-14">
+          <div className="mt-14 grid gap-px bg-hair sm:grid-cols-2 rounded-2xl overflow-hidden border border-hair">
             {principles.map((principle, i) => (
-              <DetailRow key={principle.title} index={String(i + 1).padStart(2, "0")} title={principle.title}>
-                {principle.body}
-              </DetailRow>
+              <Reveal key={principle.title} delay={i * 70}>
+                <div className="bg-ink p-8 md:p-10 h-full flex flex-col justify-between hover:bg-ink-soft transition-colors duration-200">
+                  <div>
+                    <span className="font-display text-4xl text-accent font-light">
+                      0{i + 1}
+                    </span>
+                    <h3 className="font-display text-title text-fg mt-4">{principle.title}</h3>
+                    <p className="mt-3 text-body text-fg-secondary leading-relaxed">
+                      {principle.body}
+                    </p>
+                  </div>
+                  <div className="mt-8 pt-4 border-t border-hair font-mono text-eyebrow text-fg-muted flex items-center justify-between">
+                    <span>OPERATING PRINCIPLE</span>
+                    <span className="text-accent font-semibold">NON-NEGOTIABLE</span>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </Container>
       </Section>
 
+      {/* ---------------------------------------------------------------- working with us */}
       <Section bordered>
         <Container>
-          <div className="reveal grid gap-10 md:grid-cols-[0.75fr_1fr] md:gap-20">
-            <div>
-              <Eyebrow className="mb-7">Working with us</Eyebrow>
-              <h2 className="text-display-2 text-balance">The people we want to hear from.</h2>
-            </div>
-            <div className="space-y-5 text-[1.0625rem] leading-relaxed text-fg-secondary">
-              <p>
-                Schools who want their classrooms to work better. Researchers with a problem that our constraints
-                would make more interesting. Engineers who would rather see their model in a real room than on a
-                leaderboard.
-              </p>
-              <div className="flex flex-wrap items-center gap-6 pt-2">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
+            <Reveal>
+              <Eyebrow className="mb-4">03 · WORKING WITH US</Eyebrow>
+              <h2 className="font-display text-display-md text-fg text-balance">
+                The people we want to hear from.
+              </h2>
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <ButtonLink href="/contact">Talk to us</ButtonLink>
                 <ArrowLink href="/careers">Open positions</ArrowLink>
               </div>
+            </Reveal>
+
+            <div>
+              {whoWeHearFrom.map((item, i) => (
+                <Reveal key={item.title} delay={i * 70}>
+                  <IndexRow
+                    index={item.index}
+                    title={item.title}
+                  >
+                    <p className="text-body text-fg-secondary leading-relaxed">{item.body}</p>
+                  </IndexRow>
+                </Reveal>
+              ))}
             </div>
           </div>
         </Container>

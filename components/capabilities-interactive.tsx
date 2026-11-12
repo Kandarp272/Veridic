@@ -147,7 +147,7 @@ export function CapabilitiesInteractive() {
   };
 
   return (
-    <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {CAPABILITIES_DATA.map((capability) => {
         const isExpanded = expandedId === capability.id;
 
@@ -155,11 +155,10 @@ export function CapabilitiesInteractive() {
           <div
             key={capability.id}
             className={cn(
-              "group relative flex flex-col justify-between rounded-xl border p-6 md:p-7 transition-all duration-300 backdrop-blur-md",
-              "before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent",
+              "group relative flex flex-col justify-between rounded-2xl border p-6 md:p-7 transition-all duration-300",
               isExpanded
-                ? "border-white/40 bg-ink-raised/90 shadow-[0_0_30px_rgba(255,255,255,0.08)] ring-1 ring-white/20"
-                : "border-hair bg-gradient-to-b from-white/[0.04] via-ink-raised/60 to-ink-sunken/80 hover:border-white/25 hover:bg-white/[0.03]"
+                ? "border-accent/40 bg-ink-raised shadow-warm-md ring-1 ring-accent/20"
+                : "border-hair bg-ink-soft hover:border-hair-strong hover:shadow-warm-sm hover:-translate-y-0.5"
             )}
           >
             <div>
@@ -169,20 +168,20 @@ export function CapabilitiesInteractive() {
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-mono tracking-wider uppercase border",
                     capability.badgeTone === "emerald"
-                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                      ? "border-emerald-700/25 bg-emerald-50 text-emerald-800"
                       : capability.badgeTone === "amber"
-                      ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                      : "border-white/20 bg-white/5 text-fg-secondary"
+                      ? "border-amber-700/25 bg-amber-50 text-amber-900"
+                      : "border-hair-strong bg-ink-sunken text-fg-secondary"
                   )}
                 >
                   <span
                     className={cn(
                       "size-1.5 rounded-full",
                       capability.badgeTone === "emerald"
-                        ? "bg-emerald-400"
+                        ? "bg-emerald-600"
                         : capability.badgeTone === "amber"
-                        ? "bg-amber-400"
-                        : "bg-silver-2"
+                        ? "bg-amber-600"
+                        : "bg-accent"
                     )}
                   />
                   {capability.badge}
@@ -191,7 +190,7 @@ export function CapabilitiesInteractive() {
                 <button
                   type="button"
                   onClick={() => toggleExpand(capability.id)}
-                  className="text-micro font-mono text-fg-muted transition hover:text-fg focus:outline-none"
+                  className="text-micro font-mono text-fg-muted transition hover:text-accent-deep focus:outline-none"
                   aria-expanded={isExpanded}
                 >
                   {isExpanded ? "Close Spec [-]" : "Inspect Spec [+]"}
@@ -199,18 +198,18 @@ export function CapabilitiesInteractive() {
               </div>
 
               {/* Title & Core Copy */}
-              <h3 className="mt-4 text-base font-semibold tracking-tight text-fg group-hover:text-silver-1 transition-colors">
+              <h3 className="mt-4 font-display text-title text-fg group-hover:text-accent-deep transition-colors">
                 {capability.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-fg-secondary">{capability.body}</p>
-              <p className="mt-3 text-xs leading-relaxed text-fg-muted border-l border-hair-strong pl-3">
+              <p className="mt-3 text-xs leading-relaxed text-fg-muted border-l-2 border-hair-strong pl-3">
                 {capability.detail}
               </p>
 
               {/* Live Metric Badges */}
               <div className="mt-5 grid grid-cols-3 gap-2 border-t border-hair pt-4 text-center">
                 {capability.telemetry.map((t, idx) => (
-                  <div key={idx} className="rounded bg-ink-soft/80 p-2 border border-hair/50">
+                  <div key={idx} className="rounded-lg bg-ink-sunken p-2 border border-hair">
                     <p className="text-[0.625rem] font-mono text-fg-muted uppercase tracking-wider">{t.label}</p>
                     <p className="mt-0.5 text-xs font-semibold text-fg font-mono">{t.value}</p>
                   </div>
@@ -220,8 +219,8 @@ export function CapabilitiesInteractive() {
 
             {/* Interactive Technical Inspection Drawer */}
             {isExpanded && (
-              <div className="mt-5 rounded-lg border border-hair-strong bg-ink-sunken p-4 text-xs font-mono animate-rise">
-                <p className="text-[0.6875rem] uppercase text-emerald-400 tracking-wider mb-2.5">
+              <div className="mt-5 rounded-xl border border-hair-strong bg-ink-sunken p-4 text-xs font-mono animate-rise">
+                <p className="text-[0.6875rem] uppercase text-accent font-semibold tracking-wider mb-2.5">
                   // Architecture Guarantee Spec
                 </p>
 
@@ -236,11 +235,11 @@ export function CapabilitiesInteractive() {
                   </div>
                   <div>
                     <span className="text-fg-muted">Privacy Boundary: </span>
-                    <span className="text-emerald-300 font-medium">{capability.specSheet.privacy}</span>
+                    <span className="text-accent-deep font-medium">{capability.specSheet.privacy}</span>
                   </div>
                   <div>
                     <span className="text-fg-muted">Field Constraint: </span>
-                    <span className="text-silver-2 font-medium">{capability.specSheet.fieldConstraint}</span>
+                    <span className="text-fg-secondary font-medium">{capability.specSheet.fieldConstraint}</span>
                   </div>
                 </div>
               </div>
@@ -251,7 +250,7 @@ export function CapabilitiesInteractive() {
               <button
                 type="button"
                 onClick={() => toggleExpand(capability.id)}
-                className="w-full rounded-md border border-hair bg-ink-raised/50 py-1.5 text-center text-xs font-mono text-fg-secondary transition hover:border-white/30 hover:bg-white/[0.05] hover:text-fg"
+                className="w-full rounded-lg border border-hair-strong bg-ink-raised py-2 text-center text-xs font-mono text-fg-secondary transition hover:border-accent hover:bg-accent-wash hover:text-accent-deep"
               >
                 {isExpanded ? "Collapse Technical Detail" : "Inspect Architectural Guarantee →"}
               </button>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Eyebrow, Section } from "@/components/ui";
-import { Horizon } from "@/components/horizon";
+import { Reveal } from "@/components/motion";
 import { ContactForm } from "@/components/forms";
 import { mailtoHref, site, whatsappHref } from "@/lib/site";
 
@@ -47,81 +47,101 @@ const audiences = [
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-hair">
-        <Horizon strength={0.75} />
-        <Container className="relative z-10 pb-24 pt-20 md:pt-28">
-          <Eyebrow className="animate-rise">Contact</Eyebrow>
-          <h1 className="text-display-1 animate-rise mt-8 max-w-3xl text-balance" style={{ animationDelay: "80ms" }}>
-            Tell us what you are trying to do.
-          </h1>
-          <p className="text-lede animate-rise mt-7 max-w-2xl text-fg-secondary" style={{ animationDelay: "160ms" }}>
-            A real person reads everything that arrives here. {site.contact.responseTime}
-          </p>
+      {/* ---------------------------------------------------------------- head */}
+      <section className="relative overflow-hidden border-b border-hair pt-20 pb-20 md:pt-28 md:pb-28">
+        <Container className="relative z-10">
+          <Reveal>
+            <Eyebrow className="mb-6">CONTACT</Eyebrow>
+            <h1 className="font-display text-display-lg text-fg max-w-3xl text-balance">
+              Tell us what you are trying to do.
+            </h1>
+            <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
+              A real person reads everything that arrives here. {site.contact.responseTime}
+            </p>
+          </Reveal>
         </Container>
       </section>
 
+      {/* ---------------------------------------------------------------- form & channels */}
       <Section>
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-            <div className="reveal">
-              <h2 className="text-display-3">Send a message</h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-fg-secondary">
-                The form goes straight to our inbox. If you would rather use your own mail client, the direct
-                addresses are beside it.
-              </p>
-              <div className="mt-9">
-                <ContactForm />
+          <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 items-start">
+            {/* Form Column */}
+            <Reveal>
+              <div>
+                <h2 className="font-display text-display-md text-fg">Send a message</h2>
+                <p className="mt-3 max-w-lg text-body text-fg-secondary leading-relaxed">
+                  The form goes straight to our inbox. If you would rather use your own mail client, the direct
+                  addresses are beside it.
+                </p>
+                <div className="mt-9 rounded-2xl border border-hair bg-ink-soft p-8 md:p-10 shadow-warm-sm">
+                  <ContactForm />
+                </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="reveal">
-              <h2 className="text-display-3">Direct</h2>
-              {/* One system for the whole column: hairline rows, no box. Mixing
-                  a bordered panel in here made a second, competing frame. */}
-              <dl className="mt-5">
-                {channels.map((channel) => (
-                  <div key={channel.label} className="border-t border-hair py-6">
-                    <dt className="text-micro text-fg-muted">{channel.label}</dt>
-                    <dd className="mt-3">
-                      <a
-                        href={channel.href}
-                        {...(channel.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                        className="text-[1.0625rem] text-fg transition-colors hover:text-silver-2"
-                      >
-                        {channel.value}
-                      </a>
+            {/* Direct Channels Column */}
+            <Reveal delay={120}>
+              <div>
+                <h2 className="font-display text-display-md text-fg">Direct</h2>
+                <p className="mt-3 text-body text-fg-secondary leading-relaxed">
+                  Reach out through whichever medium you prefer.
+                </p>
+
+                <dl className="mt-8 divide-y divide-hair border-y border-hair">
+                  {channels.map((channel) => (
+                    <div key={channel.label} className="py-6">
+                      <dt className="font-mono text-eyebrow text-fg-muted uppercase">{channel.label}</dt>
+                      <dd className="mt-2">
+                        <a
+                          href={channel.href}
+                          {...(channel.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                          className="font-display text-lg text-fg hover:text-accent-deep transition-colors"
+                        >
+                          {channel.value}
+                        </a>
+                      </dd>
+                    </div>
+                  ))}
+
+                  <div className="py-6">
+                    <dt className="font-mono text-eyebrow text-fg-muted uppercase">Where we are</dt>
+                    <dd className="mt-2">
+                      <span className="block font-display text-lg text-fg">{site.location.label}</span>
+                      <span className="mt-2 block text-small leading-relaxed text-fg-muted">
+                        We work IST (UTC+5:30). Visits to the lab are welcome by arrangement.
+                      </span>
                     </dd>
                   </div>
-                ))}
-
-                <div className="border-y border-hair py-6">
-                  <dt className="text-micro text-fg-muted">Where we are</dt>
-                  <dd className="mt-3">
-                    <span className="block text-[1.0625rem] text-fg">{site.location.label}</span>
-                    <span className="mt-3 block text-xs leading-relaxed text-fg-muted">
-                      We work IST (UTC+5:30). Visits to the lab are welcome by arrangement.
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+                </dl>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </Section>
 
+      {/* ---------------------------------------------------------------- what to expect */}
       <Section bordered>
         <Container>
-          <div className="reveal grid gap-10 md:grid-cols-[0.7fr_1fr] md:gap-20">
-            <div>
-              <Eyebrow className="mb-7">What to expect</Eyebrow>
-              <h2 className="text-display-2 text-balance">Pick the closest door.</h2>
-            </div>
-            <div>
-              {audiences.map((audience) => (
-                <div key={audience.id} id={audience.id} className="border-t border-hair py-7 last:border-b">
-                  <h3 className="text-base font-medium text-fg">{audience.title}</h3>
-                  <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-fg-secondary">{audience.body}</p>
-                </div>
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
+            <Reveal>
+              <Eyebrow className="mb-4">WHAT TO EXPECT</Eyebrow>
+              <h2 className="font-display text-display-md text-fg text-balance">Pick the closest door.</h2>
+            </Reveal>
+
+            <div className="divide-y divide-hair border-y border-hair">
+              {audiences.map((audience, i) => (
+                <Reveal key={audience.id} delay={i * 70}>
+                  <div id={audience.id} className="py-7 md:py-8 group transition-colors duration-200 hover:bg-accent-wash/30 px-4 -mx-4 rounded-lg">
+                    <div className="flex items-baseline justify-between">
+                      <h3 className="font-display text-title text-fg group-hover:text-accent-deep transition-colors">
+                        {audience.title}
+                      </h3>
+                      <span className="font-mono text-eyebrow text-accent uppercase">0{i + 1}</span>
+                    </div>
+                    <p className="mt-2.5 max-w-xl text-body text-fg-secondary leading-relaxed">{audience.body}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
