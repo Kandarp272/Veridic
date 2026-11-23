@@ -13,4 +13,5 @@ next-env.d.ts
 dev.log
 .hallmark/
 tasks/
+scripts/screenshots/
 

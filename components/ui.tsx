@@ -61,17 +61,17 @@ export function ButtonLink({
   external,
 }: ButtonProps) {
   const base =
-    "group relative inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] px-6 py-3 font-sans text-[15px] font-medium whitespace-nowrap transition-[color,transform] duration-[var(--dur-hover)] ease-enter active:translate-y-px active:duration-[var(--dur-press)]";
+    "group relative inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-[10px] px-6 py-2.5 font-sans text-[15px] font-medium whitespace-nowrap border transition-colors duration-150 active:translate-y-px motion-reduce:active:translate-y-0 focus-visible:outline-2 focus-visible:outline-accent-deep focus-visible:outline-offset-2";
 
   const sizeClass = size === "small"
-    ? "min-h-[38px] px-4 text-[13px] py-2"
+    ? "min-h-[40px] px-4 text-[13px] py-2"
     : "";
 
   const styles = {
-    primary: "bg-accent-deep text-[#FBF8F1] can-hover:hover:bg-[#8E3F18]",
+    primary: "border-accent-deep bg-accent-deep text-[#FBF8F1] can-hover:hover:border-[#8E3F18] can-hover:hover:bg-[#8E3F18]",
     secondary:
-      "border border-hair-strong bg-transparent text-fg can-hover:hover:border-accent can-hover:hover:bg-accent-wash can-hover:hover:text-accent-deep",
-    quiet: "px-0 text-fg-secondary can-hover:hover:text-fg",
+      "border-hair-strong bg-transparent text-fg can-hover:hover:border-accent can-hover:hover:bg-accent-wash can-hover:hover:text-accent-deep",
+    quiet: "border-transparent px-0 text-fg-secondary can-hover:hover:text-fg",
   }[variant];
 
   const content = (

@@ -24,7 +24,7 @@ export function SiteHeader() {
 
         {/* Right Side: CTA + Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <div className="hidden lg:block">
+          <div className="hidden md:block">
             <HeaderCta />
           </div>
           <MobileMenu />

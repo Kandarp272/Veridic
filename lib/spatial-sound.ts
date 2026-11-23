@@ -1,11 +1,11 @@
 "use client";
 
 // Web Audio API micro-sound engine.
-// 100% synthesized in memory. Zero external audio files. Zero bandwidth overhead.
+// 100% synthesized in memory. Audio is used solely for the classroom audio specimen.
 
 let audioCtx: AudioContext | null = null;
 
-function getAudioContext(): AudioContext | null {
+export function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!audioCtx) {
     const AudioContextClass =
@@ -13,48 +13,23 @@ function getAudioContext(): AudioContext | null {
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (AudioContextClass) {
       audioCtx = new AudioContextClass();
+      (window as unknown as { __veridicAudioCtx?: AudioContext }).__veridicAudioCtx = audioCtx;
     }
   }
   if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
+    audioCtx.resume().catch(() => {});
   }
   return audioCtx;
 }
 
-/** Precision mechanical micro-click (6ms mechanical transient) */
-export function playClick(volume = 0.04): void {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  try {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const filter = ctx.createBiquadFilter();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(1600, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.008);
-
-    filter.type = "bandpass";
-    filter.frequency.value = 1800;
-    filter.Q.value = 3;
-
-    gain.gain.setValueAtTime(volume, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.008);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime + 0.009);
-  } catch {
-    // Fail silently if browser audio policy prevents autoplay
+export function suspendAudioContext(): void {
+  if (audioCtx && audioCtx.state === "running") {
+    audioCtx.suspend().catch(() => {});
   }
 }
 
 /**
- * Synthesizes classroom acoustic noise and formants (40 dB acoustic specimen stream).
+ * Synthesizes classroom acoustic noise and formants (simulated classroom noise).
  * Returns a teardown function to stop audio immediately.
  */
 export function startClassroomSpecimenAudio(): () => void {
@@ -82,7 +57,7 @@ export function startClassroomSpecimenAudio(): () => void {
     whiteNoise.buffer = noiseBuffer;
     whiteNoise.loop = true;
 
-    // Filter to simulate 40 dB classroom acoustics (room resonance)
+    // Filter to simulate classroom acoustics (simulated classroom noise)
     const bandpass = ctx.createBiquadFilter();
     bandpass.type = "bandpass";
     bandpass.frequency.value = 500;
@@ -105,6 +80,9 @@ export function startClassroomSpecimenAudio(): () => void {
           try {
             whiteNoise.stop();
             whiteNoise.disconnect();
+            if (ctx.state === "running") {
+              ctx.suspend().catch(() => {});
+            }
           } catch {}
         }, 100);
       } catch {}

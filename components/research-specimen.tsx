@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { startClassroomSpecimenAudio } from "@/lib/spatial-sound";
+import { startClassroomSpecimenAudio, suspendAudioContext } from "@/lib/spatial-sound";
 import { Play, Stop } from "@phosphor-icons/react";
 
 type SpecimenTab = "speech" | "edge" | "vision" | "privacy";
@@ -25,6 +25,7 @@ export function ResearchSpecimen() {
       audioCleanupRef.current();
       audioCleanupRef.current = null;
     }
+    suspendAudioContext();
     setIsAudioPlaying(false);
   }, []);
 
@@ -143,7 +144,7 @@ export function ResearchSpecimen() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hair pb-4">
               <div>
-                <p className="font-mono text-xs text-fg-muted uppercase tracking-wider">Acoustic Input · Classroom Noise (40 dB)</p>
+                <p className="font-mono text-xs text-fg-muted uppercase tracking-wider">Acoustic Input · Simulated Classroom Noise</p>
                 <p className="mt-0.5 font-mono text-xs text-accent-deep font-semibold">Tri-lingual Stream</p>
               </div>
 

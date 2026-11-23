@@ -437,7 +437,7 @@ html {
   background-color: var(--color-ink);
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
   scrollbar-color: var(--color-hair-strong) transparent;
   scrollbar-width: thin;
 }

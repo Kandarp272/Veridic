@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { nav, whatsappHref } from "@/lib/site";
-import { playClick } from "@/lib/spatial-sound";
 import { PaperPlaneTilt, ChatCircleDots } from "@phosphor-icons/react";
 
 function isHere(pathname: string, href: string) {
@@ -27,7 +26,6 @@ export function NavLinks() {
             key={item.href}
             href={item.href}
             aria-current={here ? "page" : undefined}
-            onClick={() => playClick()}
             className={cn(
               "relative flex h-full items-center px-3 font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-deep focus-visible:outline-offset-[-2px]",
               here ? "text-fg" : "text-fg-secondary hover:text-fg",
@@ -62,7 +60,6 @@ export function MobileNavLinks() {
             key={item.href}
             href={item.href}
             aria-current={here ? "page" : undefined}
-            onClick={() => playClick()}
             className={cn(
               "flex items-center justify-between rounded-xl px-4 py-3 font-sans text-sm font-medium transition-colors",
               here
@@ -86,11 +83,15 @@ export function MobileNavLinks() {
 }
 
 /**
- * Header Call to Action.
+ * Header Call to Action:
+ * Flat accent button, 1px border, color change only on hover, translateY(1px) active, min-h-[44px].
  */
 export function HeaderCta({ variant = "capsule" }: { variant?: "capsule" | "mobile" | "text" }) {
   const pathname = usePathname() ?? "";
   const onContact = isHere(pathname, "/contact");
+
+  const baseClasses =
+    "group relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-accent-deep bg-accent-deep px-5 py-2.5 font-sans text-xs font-semibold text-[#FBF8F1] transition-colors duration-150 hover:border-[#8E3F18] hover:bg-[#8E3F18] active:translate-y-px motion-reduce:active:translate-y-0 focus-visible:outline-2 focus-visible:outline-accent-deep focus-visible:outline-offset-2";
 
   if (onContact) {
     return (
@@ -98,11 +99,7 @@ export function HeaderCta({ variant = "capsule" }: { variant?: "capsule" | "mobi
         href={whatsappHref("Hello Veridic, I want to ask about a classroom pilot.")}
         target="_blank"
         rel="noreferrer noopener"
-        onClick={() => playClick()}
-        className={cn(
-          "group relative inline-flex items-center gap-2 rounded-full bg-accent-deep px-4 py-1.5 font-mono text-xs font-semibold text-[#FBF8F1] shadow-xs transition-all duration-200 hover:bg-accent hover:scale-[1.02] active:scale-[0.98]",
-          variant === "mobile" && "w-full justify-center py-3 text-sm",
-        )}
+        className={cn(baseClasses, variant === "mobile" && "w-full py-3 text-sm")}
       >
         <ChatCircleDots size={14} weight="bold" />
         <span>WhatsApp</span>
@@ -113,11 +110,7 @@ export function HeaderCta({ variant = "capsule" }: { variant?: "capsule" | "mobi
   return (
     <Link
       href="/contact"
-      onClick={() => playClick()}
-      className={cn(
-        "group relative inline-flex items-center gap-2 rounded-full bg-accent-deep px-4 py-1.5 font-mono text-xs font-semibold text-[#FBF8F1] shadow-xs transition-all duration-200 hover:bg-accent hover:scale-[1.02] active:scale-[0.98]",
-        variant === "mobile" && "w-full justify-center py-3 text-sm",
-      )}
+      className={cn(baseClasses, variant === "mobile" && "w-full py-3 text-sm")}
     >
       <PaperPlaneTilt size={14} weight="bold" />
       <span>Talk to us</span>

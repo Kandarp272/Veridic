@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Container, Section, StatusPill } from "@/components/ui";
 import {
   ClipReveal,
@@ -23,6 +24,10 @@ const rows = [
 ];
 
 export default function MotionLabPage() {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
   return (
     <div className="pb-24">
       <Section className="pt-8 pb-12 md:pt-16 md:pb-16">

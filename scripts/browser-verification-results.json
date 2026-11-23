@@ -1,0 +1,308 @@
+{
+  "measurements": [
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "route": "/",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 136,
+        "gapHeaderToH1": 72,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\mobile___scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\mobile___scroll600.png"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "route": "/research",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 146,
+        "gapHeaderToH1": 82,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\mobile__research_scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\mobile__research_scroll600.png"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 375,
+      "route": "/privacy",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 96,
+        "gapHeaderToH1": 32,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\mobile__privacy_scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0.0019031511230891299,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\mobile__privacy_scroll600.png"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "route": "/",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 168,
+        "gapHeaderToH1": 104,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\tablet___scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\tablet___scroll600.png"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "route": "/research",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 178,
+        "gapHeaderToH1": 114,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\tablet__research_scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0.02436736290110275,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\tablet__research_scroll600.png"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "route": "/privacy",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 128,
+        "gapHeaderToH1": 64,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\tablet__privacy_scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0.02360983875890573,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\tablet__privacy_scroll600.png"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "route": "/",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 168,
+        "gapHeaderToH1": 104,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\desktop___scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0.00022631283355838478,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\desktop___scroll600.png"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "route": "/research",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 178,
+        "gapHeaderToH1": 114,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\desktop__research_scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0.014565538194444446,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\desktop__research_scroll600.png"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "route": "/privacy",
+      "scroll0": {
+        "headerHeight": 64,
+        "headerBottom": 64,
+        "h1Top": 128,
+        "gapHeaderToH1": 64,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\desktop__privacy_scroll0.png"
+      },
+      "scroll600": {
+        "headerHeight": 64,
+        "cls": 0.007463268121999315,
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "screenshot": "C:\\Users\\admin\\Desktop\\Veridic\\scripts\\screenshots\\desktop__privacy_scroll600.png"
+      }
+    }
+  ],
+  "tabletHeaderFit": {
+    "at768px": {
+      "containerWidth": 768,
+      "logoWidth": 122,
+      "navWidth": 383.328125,
+      "ctaWidth": 119.546875,
+      "logoNavGap": 31.5625,
+      "navCtaGap": 31.5625,
+      "ctaVisible": true,
+      "mobileTriggerVisible": false,
+      "overlap": false,
+      "totalContentWidth": 624.875
+    },
+    "at767px": {
+      "mobileTriggerVisible": true,
+      "ctaInMobileMenu": true
+    }
+  },
+  "anchors": [
+    {
+      "hash": "#research",
+      "headerBottom": 64,
+      "targetTop": 79.859375,
+      "clearanceUnderBar": 15.859375
+    },
+    {
+      "hash": "#principles",
+      "headerBottom": 64,
+      "targetTop": 79.5625,
+      "clearanceUnderBar": 15.5625
+    }
+  ],
+  "keyboardNav": {
+    "linksTested": [
+      {
+        "text": "Products",
+        "href": "/products",
+        "ariaCurrent": null,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(94, 87, 78)",
+        "focusRingVisible": true
+      },
+      {
+        "text": "Research",
+        "href": "/research",
+        "ariaCurrent": "page",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(25, 23, 22)",
+        "focusRingVisible": true
+      },
+      {
+        "text": "About",
+        "href": "/about",
+        "ariaCurrent": null,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(94, 87, 78)",
+        "focusRingVisible": true
+      },
+      {
+        "text": "Careers",
+        "href": "/careers",
+        "ariaCurrent": null,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(94, 87, 78)",
+        "focusRingVisible": true
+      },
+      {
+        "text": "Contact",
+        "href": "/contact",
+        "ariaCurrent": null,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(94, 87, 78)",
+        "focusRingVisible": true
+      }
+    ]
+  },
+  "mobileMenu": {
+    "isOpenBefore": true,
+    "isOpenAfterEscape": false,
+    "focusReturnedToTrigger": true
+  },
+  "audioSpecimen": {
+    "buttonFound": true,
+    "playingState": {
+      "ariaPressed": "true",
+      "audioContextState": "running"
+    },
+    "stoppedAfterVisibilityChange": {
+      "ariaPressed": "false",
+      "audioContextState": "suspended"
+    }
+  }
+}
