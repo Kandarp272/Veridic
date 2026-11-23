@@ -3,8 +3,9 @@
 The parent company site for Veridic — an applied AI research lab in Ahmedabad — and
 the home of its first product, Shikshak Sahayak.
 
-Static-rendered, dark, monochrome. No tracking, no hotlinked assets, no JavaScript
-required to read a single page.
+Warm, editorial, light. One serif display voice, one sans prose voice, and hairline
+structure. No tracking pixels, no hotlinked assets, and no JavaScript required to
+read a single page.
 
 ## Stack
 
@@ -12,7 +13,7 @@ required to read a single page.
 |---|---|
 | Framework | Next.js 15 (App Router), React 19 |
 | Styling | Tailwind CSS 4 with tokens in `app/globals.css` |
-| Type | Geist Sans / Geist Mono, self-hosted via the `geist` package |
+| Type | Newsreader (display, via `next/font`) plus Geist Sans / Geist Mono (`geist`) |
 | Email | Resend REST API (no SDK dependency) |
 | Deploy | Vercel |
 
@@ -58,39 +59,34 @@ npm run brand      # python scripts/build-brand-assets.py
 ```
 
 The script treats luminance as alpha, so the artwork carries no black field and sits
-cleanly on any dark ground. It also generates `public/grain.png` — the film grain is
-self-hosted precisely because the previous third-party texture URL returned 402 and
-silently killed the effect sitewide.
+cleanly on any ground. Nothing on the site uses the old film-grain texture any more;
+the script may still write `public/grain.png`, and it is safe to leave unused.
 
 Regenerate after replacing `veridic_4k.png`. Requires Python with Pillow.
 
 ## Motion
 
-The whole system lives in the `motion` block of `app/globals.css`, and it costs
-zero JavaScript. Three named easings (`--ease-enter`, `--ease-exit`, `--ease-move`)
-and three layers, ranked by what earns motion:
+Motion is deliberately small: CSS only, no animation library. The system lives in
+the motion block of `app/globals.css`.
 
-| Layer | Where | How |
-|---|---|---|
-| Primary | Page heroes | `.animate-rise` / `.animate-rise-lg`, 560–820ms, staggered by 70–80ms so the eye is led |
-| Secondary | Section entrances, hover, state changes | `.reveal` (scroll-linked), `.stagger` (sequenced children), `.animate-rise-ui` |
-| Ambient | Horizon bloom, status dot | `.breathe` (11s), `.dot-pulse` (3.2s) |
+| Where | How |
+|---|---|
+| Home hero | `.animate-enter` with a per-element `--enter-delay`, one authored entrance for the whole page |
+| Header lockup | `.logo-draw` clipping the logo in on the first visit of a session |
+| Question ticker | `.animate-marquee`, 60s linear loop, pauses on hover |
+| Panels and menus | `.animate-fade-ui` (240ms) when an interactive panel or the mobile menu opens |
 
 Rules worth keeping if you extend it:
 
 - **Only transform and opacity.** No frame here touches layout.
-- **Entrances decelerate, exits accelerate.** Never `linear` except scroll-tracked opacity.
-- **Reveals are progressive enhancement.** `.reveal` sits inside
-  `@supports (animation-timeline: view())`; without support the content is just there.
-  Nothing is hidden behind JavaScript.
-- **Stagger is a range shift, not a delay** — scroll timelines ignore delays.
-  Add `stagger` to a parent whose children carry `reveal`; six children are covered.
-- **`prefers-reduced-motion` kills all of it**, including infinite ambient loops
-  (`animation-iteration-count: 1`), so nothing spins invisibly at 1000fps.
+- **One authored entrance per view.** There are no scroll-reveal observers and no
+  per-section stagger; content below the fold is simply present.
+- **`prefers-reduced-motion` kills all of it**, including the marquee, which becomes
+  a static wrapped list with the duplicate track removed.
 - **The header lockup draws itself on the first visit of a session.** An inline
   script in `site-header.tsx` adds `.logo-draw` to `<html>` while the header is
-  still parsing, so the draw starts at first paint rather than after hydration;
-  it removes the class on `animationend` and records `sessionStorage["veridic:logo"]`
+  still parsing, so the draw starts at first paint rather than after hydration; it
+  removes the class on `animationend` and records `sessionStorage["veridic:logo"]`
   so it never replays within the session. No JavaScript, or blocked storage, means
   no class and a static mark. To watch it again, clear that one key.
 
@@ -127,8 +123,8 @@ then point the domain at the deployment and update `NEXT_PUBLIC_SITE_URL`.
 
 ## Deliberate omissions
 
-- **No analytics.** Nothing loads on this site that reports anywhere. Add a provider
-  before outreach starts if you want funnel visibility.
+- **No advertising or cross-site tracking.** Page views are counted with Vercel
+  Analytics and Speed Insights, which neither set cookies nor build visitor profiles.
 - **No invented social proof.** There are no testimonials, logos, team photos or
   customer counts, because none were supplied. Add them when they are real.
 - **No blog posts.** `/insights` ships with an honest empty state rather than filler.

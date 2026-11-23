@@ -13,9 +13,13 @@
     "brand": "python scripts/build-brand-assets.py"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
+    "cobe": "^2.0.1",
     "geist": "^1.3.1",
+    "lenis": "^1.3.27",
+    "motion": "^14.14.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

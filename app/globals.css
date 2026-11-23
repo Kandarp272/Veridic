@@ -1,205 +1,164 @@
 @import "tailwindcss";
 
+/* Pointer-only hover. Touch devices keep the resting state instead of a
+   sticky :hover after a tap. */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
 /* ---------------------------------------------------------------------------
-   Veridic - Editorial Warm Design Tokens
-   Warm cream paper canvas, serif display headlines, muted terracotta accent,
-   and hairline structure.
+   Veridic — Editorial Warm
+   One serif display voice, one sans prose voice, mono only for data.
+   Two creams. Hairlines, not borders. No cards carrying the page.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #FAF8F5;
-  --color-ink-sunken: #F3EFE8;
-  --color-ink-soft: #F6F2EB;
-  --color-ink-raised: #FFFFFF;
+  /* Surfaces: the page, the band that interrupts it, and one paper white that
+     is only ever used where a control has to read as a field. */
+  --color-ink: #faf8f5;
+  --color-ink-sunken: #f2ede4;
+  --color-ink-soft: #fbf8f1;
+  --color-ink-raised: #ffffff;
+  --color-paper: #ffffff;
 
   --color-fg: #191716;
-  --color-fg-secondary: #5E574E;
-  --color-fg-muted: #8C8479;
-  --color-fg-placeholder: #A9A196;
+  --color-fg-secondary: #5e574e;
+  /* #6b6357 clears 4.5:1 on both creams. The old #8c8479 was 3.48:1. */
+  --color-fg-muted: #6b6357;
+  --color-fg-placeholder: #736b5e;
 
-  --color-hair: #E7E0D5;
-  --color-hair-strong: #D9D1C3;
-  --color-danger: #B3402A;
+  --color-hair: #e7e0d5;
+  --color-hair-strong: #d5ccbc;
+  --color-danger: #b3402a;
 
-  --color-accent: #C36437;
-  --color-accent-deep: #A04A20;
-  --color-accent-soft: #F4E7DD;
-  --color-accent-wash: #FAF3EC;
-  --color-espresso: #181615;
-  --color-espresso-fg: #F3EFEA;
-  --color-espresso-hair: rgba(243, 239, 234, 0.14);
+  /* accent is a mark colour (rules, dots, large numerals): 3.81:1.
+     accent-deep is the only accent allowed to carry small text: 5.67:1. */
+  --color-accent: #c36437;
+  --color-accent-deep: #a04a20;
+  --color-accent-soft: #f4e7dd;
+  --color-accent-wash: #faf3ec;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
-  --font-serif: var(--font-display), "Newsreader", "Playfair Display", Georgia, serif;
-  --font-display: var(--font-serif);
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
 
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Motion scale. Mirrors lib/motion.ts: CSS in ms, Motion in seconds. */
+  --dur-press: 120ms;
+  --dur-hover: 180ms;
+  --dur-panel: 240ms;
+  --dur-route: 420ms;
+  --dur-beat: 560ms;
+  --dur-rise: 760ms;
+  --dur-signature: 1050ms;
+  --stagger-tight: 40ms;
+  --stagger-base: 55ms;
+  --stagger-loose: 80ms;
 }
 
 /* --------------------------------- typography ---------------------------- */
-@utility font-display {
-  font-family: var(--font-display);
-}
 
-@utility font-serif {
+/* Semantic alias for the display voice. Set via `font-display`. */
+@utility font-display {
   font-family: var(--font-serif);
 }
 
-@utility font-sans {
-  font-family: var(--font-sans);
-}
-
 @utility text-display-xl {
-  font-size: clamp(2.5rem, 1.1rem + 5vw, 4.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.3rem + 4.1vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
   font-optical-sizing: auto;
 }
 
 @utility text-display-lg {
-  font-size: clamp(2rem, 1rem + 3.2vw, 3.25rem);
-  line-height: 1.14;
-  letter-spacing: -0.015em;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   font-optical-sizing: auto;
 }
 
 @utility text-display-md {
-  font-size: clamp(1.65rem, 1.1rem + 1.8vw, 2.35rem);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   font-optical-sizing: auto;
 }
 
 @utility text-title {
-  font-size: 1.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.008em;
   font-optical-sizing: auto;
+}
+
+/* The second register of the display voice: the line that qualifies the
+   headline. Serif italic, one step down, never below 1.125rem. */
+@utility text-lede {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
 }
 
 @utility text-body-lg {
   font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.68;
 }
 
 @utility text-body {
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 @utility text-small {
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-@utility text-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.4;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-
-/* Backwards-compatible aliases */
-@utility text-display-1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 1.1rem + 6.2vw, 5rem);
-  line-height: 1.03;
-  letter-spacing: -0.025em;
-  font-weight: 480;
-  font-optical-sizing: auto;
-}
-
-@utility text-display-2 {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 1rem + 4vw, 3.5rem);
-  line-height: 1.07;
-  letter-spacing: -0.02em;
-  font-weight: 480;
-  font-optical-sizing: auto;
-}
-
-@utility text-display-3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  font-weight: 480;
-  font-optical-sizing: auto;
-}
-
-@utility text-lede {
+/* Small structural label. Sans, not mono: mono is reserved for data. */
+@utility text-label {
   font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.65;
-}
-
-@utility text-micro {
-  font-family: var(--font-mono);
   font-size: 0.72rem;
-  line-height: 1.4;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-/* --------------------------------- shadows & surfaces -------------------- */
+/* Numbers, code, payloads. The only place monospace belongs. */
+@utility text-data {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+
+/* --------------------------------- surfaces ------------------------------ */
 @utility shadow-warm-sm {
   box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 4px 12px rgba(33, 27, 20, 0.04);
 }
 
 @utility shadow-warm-md {
-  box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 8px 24px rgba(33, 27, 20, 0.06);
-}
-
-@utility shadow-warm-lg {
-  box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 8px 24px rgba(33, 27, 20, 0.06), 0 24px 64px rgba(33, 27, 20, 0.08);
-}
-
-@utility shadow-terracotta {
-  box-shadow: 0 6px 24px -2px rgba(188, 90, 40, 0.28);
-}
-
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.04;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='noise'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23noise)' opacity='1'/></svg>");
-}
-
-/* 3D perspective primitives */
-@utility perspective-1000 {
-  perspective: 1000px;
-}
-
-@utility perspective-500 {
-  perspective: 500px;
-}
-
-@utility preserve-3d {
-  transform-style: preserve-3d;
-}
-
-@utility backface-hidden {
-  backface-visibility: hidden;
+  box-shadow: 0 1px 2px rgba(33, 27, 20, 0.05), 0 10px 28px rgba(33, 27, 20, 0.07);
 }
 
 /* --------------------------------- motion -------------------------------- */
 @keyframes enter-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -213,15 +172,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes draw-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -247,99 +197,239 @@
   }
 }
 
+@keyframes menu-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
 @keyframes marquee {
-  0% {
+  from {
     transform: translate3d(0, 0, 0);
   }
-  100% {
+  to {
     transform: translate3d(-100%, 0, 0);
   }
 }
 
-.animate-marquee {
-  animation: marquee 45s linear infinite;
-}
-
-@utility animate-rise {
-  animation: enter-rise 700ms var(--ease-enter) both;
-}
-
-@utility animate-rise-lg {
-  animation: enter-rise 820ms var(--ease-enter) both;
-}
-
-@utility animate-rise-ui {
-  animation: enter-rise 420ms var(--ease-enter) both;
-}
-
-@utility animate-fade {
-  animation: enter-fade 600ms var(--ease-enter) both;
+/* The one authored entrance on the site, used only in the home hero.
+   Set --enter-delay per element to sequence it. */
+@utility animate-enter {
+  animation: enter-rise var(--dur-rise) var(--ease-enter) both;
+  animation-delay: var(--enter-delay, 0ms);
 }
 
 @utility animate-fade-ui {
-  animation: enter-fade 260ms var(--ease-enter) both;
+  animation: enter-fade var(--dur-panel) var(--ease-enter) both;
 }
 
-.hairline {
-  transform-origin: left center;
+.animate-marquee {
+  animation: marquee 60s linear infinite;
 }
 
-.logo-draw .logo-lockup {
-  animation: draw-lockup 680ms var(--ease-enter) both;
-}
-
-/* Scroll-linked reveals */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: enter-rise 620ms var(--ease-enter) both;
-    animation-timeline: view();
-    animation-range: entry 4% cover 26%;
-  }
-
-  .hairline {
-    animation: draw-x 620ms var(--ease-enter) both;
-    animation-timeline: view();
-    animation-range: entry 18% cover 34%;
-  }
-
-  .stagger > .reveal {
-    animation-range: entry 2% cover 22%;
-  }
-  .stagger > :nth-child(2) {
-    animation-range: entry 5.5% cover 25.5%;
-  }
-  .stagger > :nth-child(3) {
-    animation-range: entry 9% cover 29%;
-  }
-  .stagger > :nth-child(4) {
-    animation-range: entry 12.5% cover 32.5%;
-  }
-  .stagger > :nth-child(5) {
-    animation-range: entry 16% cover 36%;
-  }
-  .stagger > :nth-child(6) {
-    animation-range: entry 19.5% cover 39.5%;
-  }
-}
-
-/* The header gains weight as the page moves under it */
-@supports (animation-timeline: scroll()) {
-  .header-solidify::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: rgba(247, 243, 235, 0.85);
+/* Home hero. The H1 moves but never fades: it is the LCP text and must be
+   legible on the first paint, without waiting for hydration. */
+@keyframes hero-fade {
+  from {
     opacity: 0;
-    animation: enter-fade linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0 160px;
+    transform: translate3d(0, 8px, 0);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-clip {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-eyebrow {
+  animation: hero-fade 420ms var(--ease-enter) both;
+}
+
+.hero-mark {
+  transform-origin: left;
+  animation: hero-rule 620ms var(--ease-enter) 240ms both;
+}
+
+.hero-lede {
+  animation: hero-fade 540ms var(--ease-enter) 300ms both;
+}
+
+.hero-body {
+  animation: hero-fade 540ms var(--ease-enter) 380ms both;
+}
+
+.hero-actions {
+  animation: hero-fade 500ms var(--ease-enter) 460ms both;
+}
+
+.hero-specimen {
+  animation: hero-clip 780ms var(--ease-enter) 120ms both;
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow,
+  .hero-mark,
+  .hero-lede,
+  .hero-body,
+  .hero-actions,
+  .hero-specimen {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Founder intro — first-visit title card. CSS only. The pre-hydration gate in
+   components/founder-intro.tsx injects a style tag rather than mutating the
+   <html> class React is about to hydrate.
+--------------------------------------------------------------------------- */
+
+/* Hidden by default. The pre-hydration gate injects a tiny style that flips
+   display and starts the exit animation; it never touches React's html class. */
+
+
+/* A sheet, not a dropdown: the open menu owns the space under the header so
+   the page beneath is never left sliced mid-sentence. Native <details> still
+   controls it, so this reads the same with JavaScript off. */
+.menu-panel {
+  height: calc(100vh - 4rem - env(safe-area-inset-top, 0px));
+  height: calc(100dvh - 4rem - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
 }
 
 details[open] .menu-panel {
   animation: menu-in 220ms var(--ease-enter) both;
+}
+
+.menu-panel[data-closing="true"] {
+  animation: menu-out 180ms var(--ease-exit) both;
+}
+
+/* Two rules that close into an X. CSS owns this so the mark is correct with
+   JavaScript off and needs no icon asset. */
+.menu-icon {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.menu-icon span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-panel) var(--ease-enter);
+}
+
+.menu-icon span:last-child {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.group[open] .menu-icon span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.group[open] .menu-icon span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* The header tightens on scroll in optics only: no height change, so the page
+   below never shifts. The logo and CTA are transform-only. */
+.site-header {
+  background-color: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  border-bottom-color: var(--color-hair);
+  transition:
+    background-color var(--dur-panel) var(--ease-enter),
+    border-color var(--dur-panel) var(--ease-enter);
+}
+
+.site-header[data-scrolled="true"] {
+  background-color: color-mix(in srgb, var(--color-ink) 96%, transparent);
+  border-bottom-color: var(--color-hair-strong);
+}
+
+.site-header .logo-lockup,
+.site-header .header-cta {
+  transform-origin: center;
+  transition: transform var(--dur-panel) var(--ease-enter);
+}
+
+.site-header .logo-lockup {
+  transform-origin: left center;
+}
+
+.site-header[data-scrolled="true"] .logo-lockup {
+  transform: scale(0.94);
+}
+
+.site-header[data-scrolled="true"] .header-cta {
+  transform: scale(0.97);
+}
+
+/* Route transition. A sheet of the page's own paper closes over the old route,
+   then lifts off the new one. Transform only; the founder intro sits above it
+   at z-200, and it is inert when motion is reduced. */
+.route-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  background-color: var(--color-ink);
+  border-top: 1px solid var(--color-hair-strong);
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.route-veil[data-phase="closing"] {
+  transform: translate3d(0, 0, 0);
+  transition: transform calc(var(--dur-route) * 0.66) var(--ease-exit);
+}
+
+.route-veil[data-phase="closed"] {
+  transform: translate3d(0, 0, 0);
+}
+
+.route-veil[data-phase="opening"] {
+  transform: translate3d(0, -100%, 0);
+  transition: transform var(--dur-route) var(--ease-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-veil {
+    display: none;
+  }
 }
 
 /* --------------------------------- base ---------------------------------- */
@@ -347,7 +437,7 @@ html {
   background-color: var(--color-ink);
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6rem;
   scrollbar-color: var(--color-hair-strong) transparent;
   scrollbar-width: thin;
 }
@@ -356,15 +446,43 @@ body {
   background-color: var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
+/* Lenis adds these classes to <html>. Keep native sizing, hand smooth scroll
+   to Lenis, and let panels opt out with data-lenis-prevent. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 input,
 textarea,
 select {
-  caret-color: var(--color-accent);
+  caret-color: var(--color-accent-deep);
 }
 
 ::selection {
@@ -373,81 +491,124 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
-/* Long-form editorial pages */
+/* --------------------------------- longform ------------------------------ */
 .rich-text {
-  font-size: 1rem;
-  line-height: 1.75;
-  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  max-width: 66ch;
   color: var(--color-fg-secondary);
 }
+
 .rich-text h2 {
-  font-family: var(--font-display);
-  margin-top: 3rem;
+  font-family: var(--font-serif);
+  margin-top: 3.25rem;
   margin-bottom: 0.85rem;
-  font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
   color: var(--color-fg);
+  text-wrap: balance;
 }
+
+.rich-text h2:first-child {
+  margin-top: 0;
+}
+
 .rich-text h3 {
-  font-family: var(--font-display);
-  margin-top: 2rem;
-  margin-bottom: 0.6rem;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  margin-top: 2.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.175rem;
   font-weight: 500;
   color: var(--color-fg);
 }
+
 .rich-text p,
 .rich-text ul,
 .rich-text ol {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
 }
-.rich-text p,
-.rich-text li {
-  text-wrap: pretty;
-}
+
 .rich-text ul,
 .rich-text ol {
-  padding-left: 1.15rem;
+  padding-left: 1.2rem;
 }
+
 .rich-text ul {
   list-style: disc;
 }
+
 .rich-text ol {
   list-style: decimal;
 }
+
 .rich-text li {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.2rem;
 }
-.rich-text a {
+
+.rich-text li::marker {
   color: var(--color-accent);
+}
+
+.rich-text a {
+  color: var(--color-accent-deep);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-soft);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease;
 }
-.rich-text a:hover {
-  text-decoration-color: var(--color-accent);
+
+@media (hover: hover) and (pointer: fine) {
+  .rich-text a:hover {
+    text-decoration-color: var(--color-accent-deep);
+  }
 }
+
+/* A one-pixel underline that draws from the left on pointer devices. */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-hover) var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
 .rich-text strong {
   color: var(--color-fg);
   font-weight: 600;
 }
 
-/* Drop cap utility for editorial longform */
+/* Editorial opening: the first letter holds the column. */
 .drop-cap::first-letter {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   float: left;
-  font-size: 4rem;
-  line-height: 0.85;
-  margin-top: 0.15em;
-  margin-right: 0.15em;
-  color: var(--color-accent);
+  font-size: 3.75rem;
+  line-height: 0.82;
+  margin-top: 0.14em;
+  margin-right: 0.12em;
+  color: var(--color-accent-deep);
   font-weight: 500;
 }
 
@@ -462,14 +623,31 @@ select {
     scroll-behavior: auto !important;
   }
 
-  .reveal,
-  .hairline,
-  .stagger > *,
-  .header-solidify::after,
-  .logo-draw .logo-lockup,
-  [data-tilt-card],
-  .tilt-card-inner {
+  .animate-enter {
     animation: none !important;
     transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+
+  /* The ticker becomes a static, wrapped list. The duplicate track exists only
+     to make the loop seamless, so it is removed rather than read twice. */
+  .marquee {
+    overflow: visible;
+    padding-block: 1rem;
+  }
+
+  .marquee-track {
+    flex-wrap: wrap;
+    white-space: normal;
+    row-gap: 0.75rem;
+  }
+
+  .marquee-track > div {
+    white-space: normal;
+  }
+
+  .marquee-track[aria-hidden="true"] {
+    display: none;
   }
 }

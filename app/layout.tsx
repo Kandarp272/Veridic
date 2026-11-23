@@ -8,11 +8,13 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { MotionProvider } from "@/components/motion-provider";
+import { PageTransition } from "@/components/page-transition";
 import { absoluteUrl, site } from "@/lib/site";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-newsreader",
   display: "swap",
   style: ["normal", "italic"],
 });
@@ -62,8 +64,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F3EB",
+  themeColor: "#FAF8F5",
   colorScheme: "light",
+  viewportFit: "cover",
 };
 
 const organisation = {
@@ -97,27 +100,32 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`}>
-      <head>
-        <link rel="preload" href="/brand/veridic-lockup-ink.png" as="image" type="image/png" />
-      </head>
+      <head />
       <body className="relative flex min-h-dvh flex-col bg-ink text-fg antialiased selection:bg-accent-soft selection:text-fg">
-        <div className="paper-grain" aria-hidden="true" />
         <a
           href="#main-content"
           className="sr-only rounded-full bg-accent-deep px-4 py-2 text-sm font-medium text-[#FBF8F1] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100"
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <MotionProvider>
+          <PageTransition />
+          <SiteHeader />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 pt-[calc(4rem+env(safe-area-inset-top,0px))] focus:outline-none"
+          >
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
         <script
           nonce={nonce}
           type="application/ld+json"
+          suppressHydrationWarning
           // Static, build-time JSON. No user input reaches this string.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
         />

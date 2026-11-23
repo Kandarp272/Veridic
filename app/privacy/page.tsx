@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { mailtoHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,23 +13,19 @@ const updated = "November 2026";
 
 export default function PrivacyPage() {
   return (
-    <Container className="py-14 md:py-20">
-      <Eyebrow>LEGAL</Eyebrow>
-      <h1 className="text-display-lg mt-6 max-w-3xl text-balance text-fg leading-[1.1]">
-        <span className="font-sans font-bold text-fg">Privacy</span>{" "}
-        <span className="font-serif font-normal text-fg/85">notice.</span>
-      </h1>
-      <p className="text-body-lg mt-6 max-w-2xl text-fg-secondary leading-relaxed">
+    <Container className="pt-8 pb-16 md:pt-16 md:pb-24">
+      <h1 className="max-w-[14ch] text-display-lg text-balance text-fg">Privacy notice.</h1>
+      <p className="mt-7 max-w-[58ch] text-body-lg text-fg-secondary">
         This site is run by {site.legalName} in {site.location.label}. It does not track you. Here is exactly what
         it does collect, and what happens to it.
       </p>
-      <p className="mt-4 text-sm text-fg-muted">Last updated: {updated}</p>
-      <p className="mt-3 text-xs italic leading-relaxed text-fg-muted">
+      <p className="mt-6 text-small text-fg-muted">Last updated: {updated}</p>
+      <p className="mt-3 max-w-[62ch] text-small italic leading-relaxed text-fg-muted">
         This notice has been written in good faith and is accurate for the technology described. It has not yet been
         formally reviewed by legal counsel.
       </p>
 
-      <article className="rich-text mt-14 max-w-2xl">
+      <article className="rich-text mt-14">
         <h2>Short version</h2>
         <ul>
           <li>We collect what you type into the contact and careers forms, and nothing else.</li>

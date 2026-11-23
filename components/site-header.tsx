@@ -1,70 +1,35 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { Container } from "@/components/ui";
 import { Logo } from "@/components/logo";
-import { HeaderCta, MobileNavLinks, NavLinks } from "@/components/nav-links";
+import { HeaderCta, NavLinks } from "@/components/nav-links";
+import { HeaderScroll } from "@/components/header-scroll";
+import { MobileMenu } from "@/components/mobile-menu";
 
-/**
- * Sticky header. The mobile menu is a native <details> element, so navigation
- * works with JavaScript disabled and there is no hydration cost.
- */
-export async function SiteHeader() {
-  const headersList = await headers();
-  const nonce = headersList.get("x-nonce") ?? undefined;
-
+export function SiteHeader() {
   return (
-    <header className="header-solidify sticky top-0 z-50 border-b border-hair bg-ink/85 backdrop-blur-md">
-      {/* Runs while the header is still parsing - before the lockup appears -
-          so the draw starts at first paint instead of after hydration. Once
-          per session; if storage is unavailable nothing is hidden and the
-          static mark simply renders. */}
-      <script
-        nonce={nonce}
-        dangerouslySetInnerHTML={{
-          __html:
-            '(function(){try{if(sessionStorage.getItem("veridic:logo"))return;' +
-            'sessionStorage.setItem("veridic:logo","1")}catch(e){return}' +
-            'var d=document.documentElement;d.classList.add("logo-draw");' +
-            'var end=function(e){if(e.animationName!=="draw-lockup")return;' +
-            'document.removeEventListener("animationend",end);d.classList.remove("logo-draw")};' +
-            'document.addEventListener("animationend",end)})()',
-        }}
-      />
+    <header
+      data-site-header
+      className="site-header fixed inset-x-0 top-0 z-50 h-[calc(4rem+env(safe-area-inset-top,0px))] border-b border-hair/80 backdrop-blur-xl transition-[background-color,border-color] duration-300"
+      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+    >
+      <HeaderScroll />
 
-      <Container className="relative z-10 flex h-16 items-center justify-between gap-6">
-        {/* Padding, not size: the mark stays 30px while the link itself becomes
-            a 46px target. Invisible in a 64px header, easier on a thumb. */}
-        <Link
-          href="/"
-          className="inline-flex shrink-0 items-center py-2"
-          aria-label="Veridic - home"
-        >
-          <Logo height={30} className="logo-lockup" variant="light" />
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-6 sm:gap-4 md:px-10">
+        {/* Left Side: Brand Lockup */}
+        <Link href="/" className="inline-flex shrink-0 items-center py-1.5" aria-label="Veridic - home">
+          <Logo height={24} className="logo-lockup" variant="light" />
         </Link>
 
+        {/* Center: Broadsheet Navigation */}
         <NavLinks />
 
-        <div className="hidden md:block">
-          <HeaderCta />
-        </div>
-
-        {/* Mobile: no JavaScript required. */}
-        <details className="group md:hidden">
-          <summary
-            className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-hair-strong px-4 text-sm font-medium text-fg hover:border-accent hover:bg-accent-wash/50 transition-colors [&::-webkit-details-marker]:hidden"
-          >
-            <span aria-hidden="true" className="relative block h-3 w-3">
-              <span className="absolute left-0 top-1/2 h-px w-3 -translate-y-1/2 bg-fg" />
-              <span className="absolute left-1/2 top-0 h-3 w-px -translate-x-1/2 bg-fg transition-transform duration-200 group-open:rotate-90 group-open:opacity-0" />
-            </span>
-            Menu
-          </summary>
-
-          <div className="menu-panel absolute inset-x-0 top-full border-b border-hair bg-ink px-6 pb-8 pt-6 shadow-warm-lg">
-            <MobileNavLinks />
+        {/* Right Side: CTA + Mobile Menu */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="hidden lg:block">
+            <HeaderCta />
           </div>
-        </details>
-      </Container>
+          <MobileMenu />
+        </div>
+      </div>
     </header>
   );
 }

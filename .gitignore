@@ -8,3 +8,9 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Dev artifacts and tasks
+dev.log
+.hallmark/
+tasks/
+

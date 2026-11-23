@@ -8,7 +8,8 @@ const MARK_H = 472;
 
 /**
  * Full lockup: chrome mark, divider and wordmark, as drawn in the source art.
- * Supports "light" (warm ink for paper) and "dark" (silver for espresso footer).
+ * Supports "light" (warm ink for the cream canvas) and "dark" (silver, for a
+ * dark ground if one is ever used again).
  */
 export function Logo({
   height = 32,

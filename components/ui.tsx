@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { CountUp } from "@/components/motion";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-[1180px] px-6 md:px-10", className)}>{children}</div>;
@@ -18,70 +17,61 @@ export function Section({
   className?: string;
   id?: string;
   bordered?: boolean;
-  band?: "default" | "soft" | "sunken";
+  band?: "default" | "sunken";
 }) {
-  const bandClass = {
-    default: "",
-    soft: "bg-ink-soft",
-    sunken: "bg-ink-sunken",
-  }[band];
+  const bandClass = band === "sunken" ? "bg-ink-sunken" : "";
 
   return (
     <section
       id={id}
-      className={cn(
-        "relative py-16 md:py-24",
-        bordered && "border-t border-hair",
-        bandClass,
-        className,
-      )}
+      className={cn("relative py-20 md:py-28", bordered && "border-t border-hair", bandClass, className)}
     >
       {children}
     </section>
   );
 }
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={cn("text-eyebrow flex items-center gap-2.5 text-fg-muted font-mono font-medium", className)}>
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
-      {children}
-    </p>
-  );
-}
-
-export function Rule({ className }: { className?: string }) {
-  return <div aria-hidden="true" className={cn("h-px w-full bg-hair", className)} />;
-}
-
-/** Status badge, e.g. the product's alpha state. */
+/** A real state, stated plainly: terracotta dot, sentence case, no pill, no border. */
 export function StatusPill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3.5 py-1 text-eyebrow font-mono font-medium text-accent-deep">
+    <span className="inline-flex items-center gap-2 font-sans text-small font-medium text-accent-deep">
       <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
       {children}
     </span>
   );
 }
 
+type ButtonSize = "default" | "small";
+
 type ButtonProps = {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "quiet";
+  size?: ButtonSize;
   className?: string;
   external?: boolean;
 };
 
-export function ButtonLink({ href, children, variant = "primary", className, external }: ButtonProps) {
+export function ButtonLink({
+  href,
+  children,
+  variant = "primary",
+  size = "default",
+  className,
+  external,
+}: ButtonProps) {
   const base =
-    "group relative inline-flex whitespace-nowrap min-h-[46px] items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-[15px] font-sans font-medium transition-all duration-200 ease-enter active:translate-y-px";
+    "group relative inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] px-6 py-3 font-sans text-[15px] font-medium whitespace-nowrap transition-[color,transform] duration-[var(--dur-hover)] ease-enter active:translate-y-px active:duration-[var(--dur-press)]";
+
+  const sizeClass = size === "small"
+    ? "min-h-[38px] px-4 text-[13px] py-2"
+    : "";
 
   const styles = {
-    primary:
-      "bg-accent-deep text-[#FBF8F1] shadow-warm-sm hover:bg-[#7C3512] hover:shadow-terracotta hover:-translate-y-0.5",
+    primary: "bg-accent-deep text-[#FBF8F1] can-hover:hover:bg-[#8E3F18]",
     secondary:
-      "border border-hair-strong bg-transparent text-fg hover:border-accent hover:text-accent-deep hover:bg-accent-wash hover:-translate-y-0.5",
-    quiet: "text-fg-secondary hover:text-fg",
+      "border border-hair-strong bg-transparent text-fg can-hover:hover:border-accent can-hover:hover:bg-accent-wash can-hover:hover:text-accent-deep",
+    quiet: "px-0 text-fg-secondary can-hover:hover:text-fg",
   }[variant];
 
   const content = (
@@ -89,7 +79,7 @@ export function ButtonLink({ href, children, variant = "primary", className, ext
       <span>{children}</span>
       <span
         aria-hidden="true"
-        className="transition-transform duration-200 ease-enter group-hover:translate-x-1"
+        className="transition-transform duration-[var(--dur-hover)] ease-enter can-hover:group-hover:translate-x-1"
       >
         →
       </span>
@@ -98,14 +88,14 @@ export function ButtonLink({ href, children, variant = "primary", className, ext
 
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noreferrer noopener" className={cn(base, styles, className)}>
+      <a href={href} target="_blank" rel="noreferrer noopener" className={cn(base, sizeClass, styles, className)}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={cn(base, styles, className)}>
+    <Link href={href} className={cn(base, sizeClass, styles, className)}>
       {content}
     </Link>
   );
@@ -124,7 +114,7 @@ export function ArrowLink({
   className?: string;
 }) {
   const cls = cn(
-    "group inline-flex items-center gap-1.5 text-[15px] font-medium text-fg transition-colors duration-200 hover:text-accent-deep",
+    "group inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-fg transition-colors duration-[var(--dur-hover)] can-hover:hover:text-accent-deep",
     className,
   );
   const inner = (
@@ -133,12 +123,12 @@ export function ArrowLink({
         {children}
         <span
           aria-hidden="true"
-          className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-200 ease-out group-hover:scale-x-100"
+          className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-accent-deep transition-transform duration-[var(--dur-hover)] ease-enter can-hover:group-hover:scale-x-100"
         />
       </span>
       <span
         aria-hidden="true"
-        className="transition-transform duration-200 ease-enter group-hover:translate-x-1 text-accent"
+        className="text-accent-deep transition-transform duration-[var(--dur-hover)] ease-enter can-hover:group-hover:translate-x-1"
       >
         →
       </span>
@@ -159,141 +149,61 @@ export function ArrowLink({
   );
 }
 
-/** Section heading pair: title plus optional supporting line. */
-export function SectionHeading({
-  title,
-  lede,
-  eyebrow,
-  align = "left",
-  className,
-}: {
-  title: ReactNode;
-  lede?: ReactNode;
-  eyebrow?: string;
-  align?: "left" | "center";
-  className?: string;
-}) {
+/** A question, set as the thing the section is about rather than as a callout. */
+export function PullQuote({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn(align === "center" && "mx-auto max-w-3xl text-center", className)}>
-      {eyebrow ? (
-        <div className={cn(align === "center" && "flex justify-center")}>
-          <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
-        </div>
-      ) : null}
-      <h2 className="text-display-lg text-balance text-fg font-display">{title}</h2>
-      {lede ? <p className="text-body-lg mt-5 max-w-2xl text-fg-secondary font-sans leading-relaxed">{lede}</p> : null}
-    </div>
-  );
-}
-
-/** Pull quote component in literary Newsreader serif italic with terracotta left rule. */
-export function PullQuote({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <blockquote className={cn("border-l-2 border-accent pl-6 py-2 my-5", className)}>
-      <p className="font-display italic text-display-md text-fg leading-snug pb-1">
-        &ldquo;{children}&rdquo;
-      </p>
+    <blockquote className={cn("max-w-[38ch]", className)}>
+      <p className="text-display-md font-display italic leading-snug text-fg text-balance">{children}</p>
     </blockquote>
   );
 }
 
-/** Index row component for numbered editorial lists. */
+/** Two-column editorial row: title holds the left rail, the reading sits right. */
 export function IndexRow({
-  index,
   title,
-  subtitle,
+  meta,
   children,
   action,
   className,
+  rule = "static",
 }: {
-  index: string;
   title: ReactNode;
-  subtitle?: ReactNode;
+  meta?: ReactNode;
   children?: ReactNode;
   action?: ReactNode;
   className?: string;
+  rule?: "static" | "none";
 }) {
   return (
     <div
       className={cn(
-        "group grid gap-4 border-t border-hair py-8 transition-colors duration-200 hover:bg-accent-wash/60 px-4 -mx-4 rounded-xl md:grid-cols-[5rem_1fr] md:gap-8",
+        "group grid gap-3 py-8 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-12 md:py-10",
+        rule === "static" && "border-t border-hair",
         className,
       )}
     >
-      <p className="font-display text-display-md text-accent font-medium leading-none self-start pt-1">
-        {index}
-      </p>
-      <div className="grid gap-3">
-        <h3 className="font-display text-title text-fg group-hover:text-accent-deep transition-colors">
+      <div className="flex flex-col gap-2">
+        <h3 className="text-title font-display text-fg transition-colors duration-[var(--dur-hover)] can-hover:group-hover:text-accent-deep">
           {title}
         </h3>
-        {subtitle ? <div className="text-sm text-fg-muted">{subtitle}</div> : null}
-        {children ? <div className="text-body text-fg-secondary leading-relaxed max-w-2xl">{children}</div> : null}
-        {action ? <div className="pt-2">{action}</div> : null}
+        {meta ? <div className="text-data text-fg-muted">{meta}</div> : null}
       </div>
-    </div>
-  );
-}
-
-/** Stat cell component with numerical count-up. */
-export function StatCell({
-  label,
-  value,
-  numericValue,
-  prefix,
-  suffix,
-  footnote,
-  className,
-}: {
-  label: string;
-  value?: string | number;
-  numericValue?: number;
-  prefix?: string;
-  suffix?: string;
-  footnote: string;
-  className?: string;
-}) {
-  const num = numericValue ?? (typeof value === "number" ? value : undefined);
-  const str = typeof value === "string" ? value : undefined;
-
-  return (
-    <div className={cn("p-6 md:p-8 flex flex-col justify-between", className)}>
-      <p className="text-eyebrow text-fg-muted font-mono">{label}</p>
-      <div className="my-5 font-display text-display-lg text-fg font-medium tracking-tight">
-        {num !== undefined ? (
-          <CountUp value={num} prefix={prefix} suffix={suffix} />
-        ) : (
-          <span>{str}</span>
-        )}
+      <div className="grid gap-4">
+        {children ? (
+          <div className="max-w-[62ch] font-sans text-body leading-relaxed text-fg-secondary">{children}</div>
+        ) : null}
+        {action ? <div className="pt-1">{action}</div> : null}
       </div>
-      <p className="text-small text-fg-secondary leading-relaxed">{footnote}</p>
     </div>
   );
 }
 
 /** Two-column definition row. */
-export function DetailRow({
-  index,
-  title,
-  children,
-}: {
-  index?: string;
-  title: string;
-  children: ReactNode;
-}) {
+export function DetailRow({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="grid gap-3 border-t border-hair py-7 md:grid-cols-[10rem_1fr] md:gap-10">
-      <div className="flex items-baseline gap-3">
-        {index ? <span className="text-eyebrow text-accent font-mono">{index}</span> : null}
-        <h3 className="text-sm font-medium text-fg font-sans">{title}</h3>
-      </div>
-      <div className="max-w-xl text-body text-fg-secondary leading-relaxed">{children}</div>
+    <div className="grid gap-2 border-t border-hair py-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+      <h3 className="font-sans text-small font-medium text-fg">{title}</h3>
+      <div className="max-w-[62ch] font-sans text-body leading-relaxed text-fg-secondary">{children}</div>
     </div>
   );
 }

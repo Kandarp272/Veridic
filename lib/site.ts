@@ -10,8 +10,13 @@ export const site = {
   // TODO: registered entity name, e.g. "Veridic Technologies Private Limited".
   legalName: "Veridic",
   tagline: "Applied AI research, shipped as products.",
+
+  founder: {
+    name: "Kandarp Trivedi",
+    title: "Founder & CEO",
+  },
   description:
-    "Veridic is an applied AI research lab in Ahmedabad working on computer vision, on-device inference and Indian-language speech. Our first product, Shikshak Sahayak, runs in Indian classrooms.",
+    "Veridic is an applied AI research lab in Ahmedabad working on computer vision, on-device inference and Indian-language speech. Its first product, Shikshak Sahayak, runs in Indian classrooms.",
 
   // TODO: confirm the production domain.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://veridic.in",
@@ -27,7 +32,7 @@ export const site = {
   contact: {
     // TODO: confirm the mailbox that should receive form submissions.
     email: "hello@veridic.in",
-    // TODO: reused from the Shikshak Sahayak site. Point this at Veridic's own
+      // Veridic's own product URL. The product has its own site, demo console and privacy policy.
     // line if there is one.
     whatsapp: "917990680690",
     whatsappLabel: "+91 79906 80690",

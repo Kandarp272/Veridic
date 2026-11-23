@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { mailtoHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,22 +12,18 @@ const updated = "November 2026";
 
 export default function TermsPage() {
   return (
-    <Container className="py-14 md:py-20">
-      <Eyebrow>LEGAL</Eyebrow>
-      <h1 className="text-display-lg mt-6 max-w-3xl text-balance text-fg leading-[1.1]">
-        <span className="font-sans font-bold text-fg">Terms</span>{" "}
-        <span className="font-serif font-normal text-fg/85">of use.</span>
-      </h1>
-      <p className="text-body-lg mt-6 max-w-2xl text-fg-secondary leading-relaxed">
+    <Container className="pt-8 pb-16 md:pt-16 md:pb-24">
+      <h1 className="max-w-[10ch] text-display-lg text-balance text-fg">Terms of use.</h1>
+      <p className="mt-7 max-w-[58ch] text-body-lg text-fg-secondary">
         These terms cover this website only. Using a {site.name} product is governed by a separate agreement.
       </p>
-      <p className="mt-4 text-sm text-fg-muted">Last updated: {updated}</p>
-      <p className="mt-3 text-xs italic leading-relaxed text-fg-muted">
+      <p className="mt-6 text-small text-fg-muted">Last updated: {updated}</p>
+      <p className="mt-3 max-w-[62ch] text-small italic leading-relaxed text-fg-muted">
         These terms have been written in good faith and are accurate for this site. They have not yet been formally
         reviewed by legal counsel.
       </p>
 
-      <article className="rich-text mt-14 max-w-2xl">
+      <article className="rich-text mt-14">
         <h2>Using this site</h2>
         <p>
           This website is operated by {site.legalName}. By using it you accept these terms. If you do not accept

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowLink, ButtonLink, Container, Eyebrow, IndexRow, PullQuote, Section } from "@/components/ui";
-import { Reveal } from "@/components/motion";
+import { ArrowLink, ButtonLink, Container, PullQuote, Section } from "@/components/ui";
+import { DrawRule, MaskLine, Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
+import { ResearchSpecimen } from "@/components/research-specimen";
 import { researchThreads } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -30,15 +31,18 @@ export default function ResearchPage() {
   return (
     <>
       {/* ---------------------------------------------------------------- head */}
-      <section className="relative overflow-hidden border-b border-hair pt-14 pb-14 md:pt-20 md:pb-20">
-        <Container className="relative z-10">
-          <Reveal>
-            <Eyebrow className="mb-6">RESEARCH</Eyebrow>
-            <h1 className="text-display-lg text-fg max-w-4xl text-balance leading-[1.1]">
-              <span className="font-sans font-bold text-fg">Four problems</span>{" "}
-              <span className="font-serif font-normal text-fg/85">our products keep forcing us to answer properly.</span>
+      <section className="relative overflow-hidden border-b border-hair pt-8 pb-16 md:pt-16 md:pb-20">
+        <Container>
+          <div className="inline-flex items-center gap-2 rounded-full border border-hair bg-ink-raised px-3.5 py-1 font-mono text-xs text-accent-deep mb-6">
+            <span>Applied AI Research</span>
+          </div>
+          <MaskLine>
+            <h1 className="max-w-[24ch] text-display-lg text-balance text-fg">
+              Four problems our products keep forcing us to answer.
             </h1>
-            <p className="mt-7 max-w-2xl text-body-lg text-fg-secondary leading-relaxed">
+          </MaskLine>
+          <Reveal delay={0.08}>
+            <p className="mt-7 max-w-[58ch] text-body-lg text-fg-secondary">
               We do not run a research agenda next to the product work. The threads below exist because something we
               shipped ran into them and could not get past.
             </p>
@@ -46,109 +50,116 @@ export default function ResearchPage() {
         </Container>
       </section>
 
-      {/* ---------------------------------------------------------------- areas */}
-      <Section>
+      {/* ------------------------------------------------------------ live specimen */}
+      <Section bordered band="sunken">
         <Container>
-          <Reveal>
-            <h2 className="text-display-md text-fg text-balance leading-[1.12]">
-              <span className="font-sans font-bold text-fg">The questions</span>{" "}
-              <span className="font-serif font-normal text-fg/85">that decide our roadmap.</span>
-            </h2>
+          <div className="flex flex-col gap-4 mb-8 sm:flex-row sm:items-baseline sm:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-accent-deep">The Laboratory Readout</p>
+              <h2 className="mt-2 text-title text-fg font-medium">Measuring where the models actually run.</h2>
+            </div>
+            <p className="text-small text-fg-muted max-w-[42ch]">
+              Every metric below is reported from low-cost Android hardware in live pilot classrooms, not cloud benchmarks.
+            </p>
+          </div>
+          <Reveal delay={0.1}>
+            <ResearchSpecimen />
           </Reveal>
+        </Container>
+      </Section>
 
-          <div className="mt-14 divide-y divide-hair">
-            {researchThreads.map((thread) => (
-              <Reveal key={thread.slug}>
-                <article id={thread.slug} className="py-12 md:py-16">
-                  <IndexRow
-                    index={thread.index}
-                    title={thread.title}
-                  >
-                    <div className="space-y-5">
-                      <PullQuote>&ldquo;{thread.question}&rdquo;</PullQuote>
-                      
-                      <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] pt-2">
-                        <p className="text-body text-fg-secondary leading-relaxed">
-                          {thread.body}
-                        </p>
-                        
-                        <div className="rounded-xl border border-hair bg-ink-soft p-5 self-start">
-                          <p className="font-mono text-eyebrow text-accent uppercase font-semibold">Where it shows up</p>
-                          <p className="mt-2 text-small text-fg-secondary leading-relaxed">
-                            {thread.inProduction}
-                          </p>
+      {/* ---------------------------------------------------------------- areas */}
+      <Section bordered>
+        <Container>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between mb-12">
+            <h2 className="max-w-[18ch] text-display-lg text-balance text-fg">
+              The questions that decide our roadmap.
+            </h2>
+            <p className="font-mono text-xs text-fg-muted">04 Active Core Threads</p>
+          </div>
+
+          <Stagger gap={0.08} className="border-t border-hair">
+            {researchThreads.map((thread, index) => (
+              <StaggerItem key={thread.slug} index={index} className="group">
+                <article id={thread.slug} className="py-10 md:py-14 border-b border-hair">
+                  <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs font-semibold text-accent-deep">{thread.index} /</span>
+                        <h3 className="font-mono text-xs uppercase tracking-wider text-fg-muted">{thread.title}</h3>
+                      </div>
+                      <PullQuote className="mt-6">{thread.question}</PullQuote>
+                    </div>
+
+                    <div className="space-y-6">
+                      <p className="text-body-lg text-fg-secondary leading-relaxed">{thread.body}</p>
+
+                      <div className="flex items-start gap-3 rounded-xl border border-hair bg-ink-raised p-4">
+                        <span aria-label="In production" className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" />
+                        <div>
+                          <p className="font-mono text-xs font-semibold text-fg uppercase">In Production</p>
+                          <p className="mt-1 text-small text-fg-secondary leading-relaxed">{thread.inProduction}</p>
                         </div>
                       </div>
                     </div>
-                  </IndexRow>
+                  </div>
                 </article>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </Container>
       </Section>
 
-      {/* ---------------------------------------------------------------- publishing */}
+      {/* ----------------------------------------------------------- publishing */}
       <Section bordered>
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
-            <Reveal>
-              <h2 className="text-display-md text-fg text-balance leading-[1.12]">
-                <span className="font-sans font-bold text-fg">We publish</span>{" "}
-                <span className="font-serif font-normal text-fg/85">when there is something to say.</span>
+          <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <h2 className="max-w-[14ch] text-display-lg text-balance text-fg">
+                We publish when there is something to say.
               </h2>
-            </Reveal>
+              <DrawRule className="mt-8" delay={0.1} />
+            </div>
 
-            <Reveal delay={100}>
-              <div className="space-y-6 text-body-lg leading-relaxed text-fg-secondary">
-                <p className="drop-cap">
-                  There is no paper-per-quarter quota here, and no preprint written to look busy. When a thread
-                  produces a result that is genuinely useful to someone outside {site.name} (a method, a dataset, a
-                  negative result worth knowing), we will put it out in full.
-                </p>
-                <p>
-                  In the meantime the honest record of our work is the software. Lab notes will appear on this site
-                  as they accumulate.
-                </p>
-                <div className="pt-2">
-                  <ArrowLink href="/insights">Lab notes</ArrowLink>
-                </div>
+            <div className="max-w-[60ch] space-y-6 text-body-lg text-fg-secondary">
+              <p className="drop-cap">
+                There is no paper-per-quarter quota here, and no preprint written to look busy. When a thread produces
+                a result that is useful to someone outside {site.name} (a method, a dataset, a negative
+                result worth knowing), we will put it out in full.
+              </p>
+              <p>
+                In the meantime the honest record of our work is the software. Lab notes will appear on this site as
+                they accumulate.
+              </p>
+              <div className="pt-2">
+                <ArrowLink href="/insights">Lab notes</ArrowLink>
               </div>
-            </Reveal>
+            </div>
           </div>
         </Container>
       </Section>
 
-      {/* ---------------------------------------------------------------- collaborate */}
-      <Section bordered>
+      {/* ---------------------------------------------------------- collaborate */}
+      <Section bordered band="sunken">
         <Container>
-          <Reveal>
-            <h2 className="text-display-md text-fg text-balance leading-[1.12]">
-              <span className="font-sans font-bold text-fg">Three ways</span>{" "}
-              <span className="font-serif font-normal text-fg/85">to work on this with us.</span>
+          <div className="flex flex-col gap-4 mb-12 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2 className="max-w-[18ch] text-display-lg text-balance text-fg">
+              Three ways to work on this with us.
             </h2>
-          </Reveal>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {collaboration.map((item, i) => (
-              <Reveal key={item.title} delay={i * 80}>
-                <div className="rounded-2xl border border-hair bg-ink-soft p-8 md:p-9 h-full flex flex-col justify-between hover:border-hair-strong hover:shadow-warm-sm hover:-translate-y-0.5 transition-all duration-200">
-                  <div>
-                    <h3 className="font-display text-title text-fg">{item.title}</h3>
-                    <p className="mt-3 text-body text-fg-secondary leading-relaxed">{item.body}</p>
-                  </div>
-                  <div className="mt-8 pt-4 border-t border-hair font-mono text-xs text-accent">
-                    COLLABORATION TRACK 0{i + 1}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+            <span className="font-mono text-xs text-fg-muted">Open Collaborations</span>
           </div>
 
-          <Reveal delay={250}>
-            <div className="mt-12">
-              <ButtonLink href="/contact">Start a conversation</ButtonLink>
-            </div>
+          <Stagger gap={0.06} className="grid gap-x-12 gap-y-12 md:grid-cols-3">
+            {collaboration.map((item, index) => (
+              <StaggerItem key={item.title} index={index} className="border-t border-hair pt-6">
+                <h3 className="text-title text-fg font-medium">{item.title}</h3>
+                <p className="mt-3 text-small leading-relaxed text-fg-secondary">{item.body}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <Reveal delay={0.14} className="mt-14">
+            <ButtonLink href="/contact">Start a conversation</ButtonLink>
           </Reveal>
         </Container>
       </Section>

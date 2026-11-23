@@ -11,7 +11,7 @@ type FieldErrors = Record<string, string>;
  * transitions to terracotta accent on focus.
  */
 const inputBase =
-  "w-full bg-transparent border-0 border-b border-hair-strong px-0 py-3 text-base sm:text-sm text-fg placeholder:text-fg-placeholder transition-colors duration-200 ease-enter focus:outline-none focus:border-accent focus:ring-0";
+  "w-full bg-transparent border-0 border-b border-hair-strong px-0 py-3 text-base sm:text-[15px] text-fg placeholder:text-fg-placeholder transition-colors duration-200 ease-enter focus:outline-none focus:border-accent-deep focus:ring-0";
 
 function FieldShell({
   id,
@@ -30,17 +30,17 @@ function FieldShell({
 }) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="font-mono text-[0.72rem] tracking-[0.18em] uppercase text-fg-muted">
+      <label htmlFor={id} className="text-label text-fg-muted">
         {label}
       </label>
       {children}
       {hint && !error ? (
-        <p id={`${id}-hint`} className="text-xs text-fg-muted">
+        <p id={`${id}-hint`} className="text-small text-fg-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-danger font-medium">
+        <p id={`${id}-error`} className="text-small font-medium text-danger">
           {error}
         </p>
       ) : null}
@@ -49,7 +49,7 @@ function FieldShell({
 }
 
 function borderClass(error?: string) {
-  return error ? "border-danger focus:border-danger" : "border-hair-strong focus:border-accent";
+  return error ? "border-danger focus:border-danger" : "border-hair-strong focus:border-accent-deep";
 }
 
 /**
@@ -78,9 +78,9 @@ function ErrorSummary({
       tabIndex={-1}
       role="alert"
       aria-labelledby={`${uid}-summary`}
-      className="rounded-xl border border-danger/30 bg-danger/[0.05] p-5 focus:outline-none focus:ring-2 focus:ring-danger/30"
+      className="border-t border-danger/40 pt-4 focus:outline-none"
     >
-      <h3 id={`${uid}-summary`} className="text-sm font-medium text-fg">
+      <h3 id={`${uid}-summary`} className="text-small font-medium text-fg">
         {entries.length === 1 ? "One field needs attention" : `${entries.length} fields need attention`}
       </h3>
       <ul className="mt-2 space-y-1">
@@ -88,7 +88,7 @@ function ErrorSummary({
           <li key={key}>
             <a
               href={`#${uid}-${key}`}
-              className="text-sm text-fg-secondary underline decoration-danger/50 underline-offset-4 transition-colors hover:text-danger"
+              className="text-small text-fg-secondary underline decoration-danger/50 underline-offset-4 transition-colors hover:text-danger"
             >
               {errors[key]}
             </a>
@@ -159,7 +159,7 @@ function SubmitButton({ status }: { status: Status }) {
     <button
       type="submit"
       disabled={sending}
-      className="group relative inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] bg-accent-deep px-7 py-3.5 text-[15px] font-medium text-[#FBF8F1] shadow-warm-sm transition-all duration-200 ease-enter hover:bg-[#7C3512] hover:shadow-terracotta hover:-translate-y-px active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+      className="group relative inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-accent-deep px-6 py-3 font-sans text-[15px] font-medium text-[#FBF8F1] transition-[color,transform] duration-200 ease-enter hover:bg-[#8E3F18] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
     >
       {sending ? "Sending…" : "Send message"}
       {!sending ? (
@@ -178,7 +178,7 @@ function StatusLine({ status, message }: { status: Status; message: string | nul
       role="status"
       aria-live="polite"
       className={cn(
-        "min-h-5 text-sm transition-opacity duration-200",
+        "min-h-5 text-small transition-opacity duration-200",
         status === "error" ? "text-danger" : "text-fg-secondary",
       )}
     >
@@ -189,17 +189,17 @@ function StatusLine({ status, message }: { status: Status; message: string | nul
 
 function SentPanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-hair bg-ink-soft p-8 md:p-10 shadow-warm-sm" role="status">
-      <p className="font-mono text-[0.72rem] tracking-[0.18em] uppercase text-accent">RECEIVED</p>
-      <h3 className="font-display text-display-md text-fg mt-3">{title}</h3>
-      <p className="mt-3 max-w-md text-body leading-relaxed text-fg-secondary">{children}</p>
+    <div className="border-t border-hair pt-6 animate-fade-ui" role="status">
+      <p className="text-small font-medium text-accent-deep">Received</p>
+      <h3 className="mt-3 text-display-md text-fg">{title}</h3>
+      <p className="mt-3 max-w-[48ch] text-body text-fg-secondary">{children}</p>
     </div>
   );
 }
 
 function SelectChevron() {
   return (
-    <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-accent" aria-hidden="true">
+    <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-accent-deep" aria-hidden="true">
       <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -291,7 +291,7 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
               className={cn(inputBase, borderClass(errors.reason), "appearance-none pr-8 cursor-pointer")}
             >
               {REASONS.map((reason) => (
-                <option key={reason} value={reason} className="bg-ink-soft text-fg">
+                <option key={reason} value={reason} className="bg-paper text-fg">
                   {reason}
                 </option>
               ))}
@@ -319,9 +319,9 @@ export function ContactForm({ defaultReason }: { defaultReason?: string }) {
         {Object.keys(errors).length === 0 ? <StatusLine status={status} message={message} /> : null}
       </div>
 
-      <p className="text-xs leading-relaxed text-fg-muted">
+      <p className="text-small leading-relaxed text-fg-muted">
         We use what you send only to reply to you. See the{" "}
-        <a href="/privacy" className="text-fg-secondary underline decoration-hair-strong underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">
+        <a href="/privacy" className="text-fg-secondary underline decoration-hair-strong underline-offset-4 hover:text-accent-deep hover:decoration-accent-deep transition-colors">
           privacy notice
         </a>
         .
@@ -402,7 +402,7 @@ export function ApplyForm() {
               className={cn(inputBase, borderClass(errors.area), "appearance-none pr-8 cursor-pointer")}
             >
               {AREAS.map((area) => (
-                <option key={area} value={area} className="bg-ink-soft text-fg">
+                <option key={area} value={area} className="bg-paper text-fg">
                   {area}
                 </option>
               ))}
@@ -453,9 +453,9 @@ export function ApplyForm() {
         {Object.keys(errors).length === 0 ? <StatusLine status={status} message={message} /> : null}
       </div>
 
-      <p className="text-xs leading-relaxed text-fg-muted">
+      <p className="text-small leading-relaxed text-fg-muted">
         Applications are read by the team, kept for six months, and used for nothing else. See the{" "}
-        <a href="/privacy" className="text-fg-secondary underline decoration-hair-strong underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">
+        <a href="/privacy" className="text-fg-secondary underline decoration-hair-strong underline-offset-4 hover:text-accent-deep hover:decoration-accent-deep transition-colors">
           privacy notice
         </a>
         .

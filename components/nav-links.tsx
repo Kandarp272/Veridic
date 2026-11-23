@@ -4,12 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { nav, whatsappHref } from "@/lib/site";
-
-/**
- * Navigation needs the current path to mark the section you are in. That is the
- * only reason these are client components: they render on the server with the
- * right path already resolved, so nothing shifts on hydration.
- */
+import { playClick } from "@/lib/spatial-sound";
+import { PaperPlaneTilt, ChatCircleDots } from "@phosphor-icons/react";
 
 function isHere(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -19,30 +15,33 @@ export function NavLinks() {
   const pathname = usePathname() ?? "";
 
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+    <nav
+      aria-label="Primary"
+      className="hidden h-full items-center gap-0 md:flex"
+    >
       {nav.map((item) => {
         const here = isHere(pathname, item.href);
+
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={here ? "page" : undefined}
+            onClick={() => playClick()}
             className={cn(
-              // py-1, not a taller look: a landscape phone gets this nav, and a
-              // 20px-tall link is under the 24px target minimum.
-              "relative py-1 text-sm transition-colors duration-200",
-              here ? "text-fg font-medium" : "text-fg-secondary hover:text-fg",
+              "relative flex h-full items-center px-3 font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-deep focus-visible:outline-offset-[-2px]",
+              here ? "text-fg" : "text-fg-secondary hover:text-fg",
             )}
           >
-            {item.label}
-            {/* The rule under the current section in terracotta */}
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute -bottom-1 left-0 h-0.5 w-full origin-left bg-accent transition-transform duration-200 ease-enter",
-                here ? "scale-x-100" : "scale-x-0",
-              )}
-            />
+            <span>{item.label}</span>
+
+            {/* Active bar: 2px accent bar at the bottom of the link, overlapping the header hairline */}
+            {here && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 -bottom-px h-0.5 bg-accent"
+              />
+            )}
           </Link>
         );
       })}
@@ -54,65 +53,74 @@ export function MobileNavLinks() {
   const pathname = usePathname() ?? "";
 
   return (
-    <nav aria-label="Mobile" className="flex flex-col">
+    <nav aria-label="Mobile" className="flex flex-col gap-2">
       {nav.map((item) => {
         const here = isHere(pathname, item.href);
+
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={here ? "page" : undefined}
+            onClick={() => playClick()}
             className={cn(
-              "flex items-center justify-between border-b py-4 text-base transition-colors",
-              here ? "border-accent text-fg font-medium" : "border-hair text-fg-secondary hover:text-fg",
+              "flex items-center justify-between rounded-xl px-4 py-3 font-sans text-sm font-medium transition-colors",
+              here
+                ? "bg-accent-wash text-accent-deep"
+                : "text-fg-secondary hover:bg-ink-soft hover:text-fg",
             )}
           >
-            {item.label}
-            {here ? (
-              <span aria-hidden="true" className="text-micro text-fg-muted">
-                Here
-              </span>
-            ) : null}
+            <span>{item.label}</span>
+            {here && (
+              <span className="size-1.5 rounded-full bg-accent" />
+            )}
           </Link>
         );
       })}
-      <div className="pt-6">
-        <HeaderCta variant="text" />
+
+      <div className="mt-4 border-t border-hair pt-4">
+        <HeaderCta variant="mobile" />
       </div>
     </nav>
   );
 }
 
 /**
- * The header call to action. On the contact page "Talk to us" pointed at the
- * page you were already on, so it becomes the faster channel instead.
+ * Header Call to Action.
  */
-export function HeaderCta({ variant = "pill" }: { variant?: "pill" | "text" }) {
+export function HeaderCta({ variant = "capsule" }: { variant?: "capsule" | "mobile" | "text" }) {
   const pathname = usePathname() ?? "";
   const onContact = isHere(pathname, "/contact");
-
-  const pill =
-    "inline-flex min-h-[42px] items-center rounded-[12px] bg-accent-deep px-5 py-2 text-sm font-sans font-medium text-[#FBF8F1] shadow-warm-sm transition-all duration-200 hover:bg-[#7C3512] hover:shadow-terracotta active:translate-y-px";
-  const text = "text-base font-medium text-accent transition-colors hover:text-accent-deep";
 
   if (onContact) {
     return (
       <a
-        href={whatsappHref("Hello Veridic - I would like to talk about a pilot.")}
+        href={whatsappHref("Hello Veridic, I want to ask about a classroom pilot.")}
         target="_blank"
         rel="noreferrer noopener"
-        className={variant === "pill" ? pill : text}
+        onClick={() => playClick()}
+        className={cn(
+          "group relative inline-flex items-center gap-2 rounded-full bg-accent-deep px-4 py-1.5 font-mono text-xs font-semibold text-[#FBF8F1] shadow-xs transition-all duration-200 hover:bg-accent hover:scale-[1.02] active:scale-[0.98]",
+          variant === "mobile" && "w-full justify-center py-3 text-sm",
+        )}
       >
-        WhatsApp us
-        {variant === "text" ? <span aria-hidden="true"> →</span> : null}
+        <ChatCircleDots size={14} weight="bold" />
+        <span>WhatsApp</span>
       </a>
     );
   }
 
   return (
-    <Link href="/contact" className={variant === "pill" ? pill : text}>
-      Talk to us
-      {variant === "text" ? <span aria-hidden="true"> →</span> : null}
+    <Link
+      href="/contact"
+      onClick={() => playClick()}
+      className={cn(
+        "group relative inline-flex items-center gap-2 rounded-full bg-accent-deep px-4 py-1.5 font-mono text-xs font-semibold text-[#FBF8F1] shadow-xs transition-all duration-200 hover:bg-accent hover:scale-[1.02] active:scale-[0.98]",
+        variant === "mobile" && "w-full justify-center py-3 text-sm",
+      )}
+    >
+      <PaperPlaneTilt size={14} weight="bold" />
+      <span>Talk to us</span>
     </Link>
   );
 }

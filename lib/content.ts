@@ -19,7 +19,7 @@ export const researchThreads: ResearchThread[] = [
     title: "Vision that survives a real room",
     question: "How little of a face do you need before recognition holds?",
     body: "Classroom cameras are badly placed, backlit by a window, and pointed at people who will not sit still. We work on recognition that degrades gracefully under those conditions instead of assuming a studio frame.",
-    inProduction: "Face-based attendance, at the back of the room, in daylight and in shadow.",
+    inProduction: "Partner-school deployments test recognition at the back of the room, in daylight and in shadow.",
   },
   {
     index: "02",
@@ -64,7 +64,7 @@ export const principles: Principle[] = [
   },
   {
     title: "Measure where it runs.",
-    body: "Benchmark accuracy is the beginning of a claim, not the claim. Field accuracy, on the hardware and in the rooms we actually deploy into, is what we report.",
+    body: "Benchmark accuracy is the beginning of a claim, not the claim. We report accuracy on the hardware and in the rooms we deploy into.",
   },
 ];
 
@@ -73,58 +73,6 @@ export const product = {
   byline: "A classroom operating layer for Indian schools.",
   status: "Alpha",
   statusDetail: "First cohort of 50 pilot schools, priority to Gujarat.",
-  summary:
-    "Shikshak Sahayak takes the administrative weight off a teacher's day (attendance, content, and a read on whether the room is following) and keeps working when the school's connection does not.",
-  capabilities: [
-    {
-      title: "Face-based attendance",
-      body: "A full class marked in under thirty seconds, from the camera already at the front of the room.",
-      detail: "Enrolment captures an embedding, not a photograph. Matching happens on the device.",
-    },
-    {
-      title: "Content generation",
-      body: "Notes, assignments and quizzes drafted from a topic name, aligned to the CBSE and GSEB syllabus a teacher is already following.",
-      detail: "Generated as a starting draft. The teacher edits; nothing reaches students unread.",
-    },
-    {
-      title: "Engagement signal",
-      body: "One indicator of whether the room is following, so a teacher can change pace while it still matters.",
-      detail: "Aggregate for the class. It is not a score attached to a child.",
-    },
-    {
-      title: "Lecture capture",
-      body: "Lessons transcribed and broken into searchable topics, available to students for revision.",
-      detail: "Students search by topic instead of scrubbing through a recording.",
-    },
-    {
-      title: "Offline-first sync",
-      body: "Attendance and signals are computed and stored locally, then reconciled when the network returns.",
-      detail: "A dropped connection is a normal day, not an outage.",
-    },
-    {
-      title: "Parent visibility",
-      body: "A short daily window into the classroom, with audio muted by default and control held by the school.",
-      detail: "Built for reassurance, scoped so it cannot become surveillance of children.",
-    },
-  ],
-  pipeline: [
-    {
-      step: "Capture",
-      body: "The existing classroom camera produces a frame. No additional hardware is installed.",
-    },
-    {
-      step: "Embed",
-      body: "An on-device model turns each detected face into a numeric representation. The frame is not retained.",
-    },
-    {
-      step: "Match and read",
-      body: "Embeddings are matched against the enrolled class, and aggregate engagement signals are computed locally.",
-    },
-    {
-      step: "Sync",
-      body: "Results reach the teacher's console when there is a connection: minutes later, or the next morning.",
-    },
-  ],
   // Framed as a design position rather than a legal guarantee; the binding text
   // lives in the product's own privacy policy.
   privacyPosition: [
